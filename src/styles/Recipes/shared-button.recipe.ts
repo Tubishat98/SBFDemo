@@ -1,0 +1,77 @@
+import { defineRecipe } from "@chakra-ui/react";
+
+export const SbfButtonRecipe = defineRecipe({
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "3",
+    fontWeight: "600",
+    borderRadius: "md",
+    transitionProperty: "common",
+    transitionDuration: "fast",
+    userSelect: "none",
+    whiteSpace: "nowrap",
+    lineHeight: "1",
+    touchAction: "manipulation",
+
+    _focusVisible: {
+      outline: "2px solid",
+      outlineColor: "buttonPrimary",
+      outlineOffset: "2px",
+    },
+
+    _disabled: {
+      opacity: 0.6,
+      cursor: "not-allowed",
+      pointerEvents: "none",
+    },
+  },
+
+  variants: {
+    variant: {
+      primary: {
+        backgroundColor: "buttonPrimary",
+        color: "white",
+        boxShadow: "inset 0 1px 0 #FFFFFF40, inset 0 -1px 0 #00000040",
+        _hover: { bg: "primary.700" },
+        _active: { bg: "primary.700" },
+      },
+      secondary: {
+        backgroundColor: "buttonSecondary",
+        color: "black",
+        borderWidth: "1px",
+        borderColor: "#E1E4EA",
+        _hover: { bg: "primary.50" },
+        _active: { bg: "primary.50" },
+      },
+      text: {
+        backgroundColor: "transparent",
+        color: "black",
+        borderWidth: "0",
+        paddingInline: "0",
+        height: "auto",
+        minHeight: "unset",
+        borderRadius: "0",
+        justifyContent: "center",
+      },
+    },
+
+    size: {
+      sm: { h: "11", px: "4", fontSize: "sm" },
+      md: { h: "12", px: "5", fontSize: "md" },
+      lg: { h: "14", px: "6", fontSize: "lg" },
+    },
+    justify: {
+      start: { justifyContent: "flex-start" },
+      center: { justifyContent: "center" },
+      end: { justifyContent: "flex-end" },
+      between: { justifyContent: "space-between" },
+    },
+  },
+
+  defaultVariants: {
+    variant: "primary",
+    size: "md",
+    justify: "center",
+  },
+});
