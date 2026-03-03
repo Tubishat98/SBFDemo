@@ -4,6 +4,7 @@ export const system = createSystem(defaultConfig, {
   theme: {
     tokens: {
       colors: {
+        
         brand: {
           500: { value: "#3182CE" },
         },
