@@ -7,11 +7,12 @@ import MapOutlineWadiHanifa1 from "../assets/images/map-page/map-outline-wadi-ha
 import MapOutlineWadiHanifa2 from "../assets/images/map-page/map-outline-wadi-hanifa-2.svg?react";
 import MapOutlineWadiHanifa3 from "../assets/images/map-page/map-outline-wadi-hanifa-3.svg?react";
 import { MapContainer, ImageOverlay } from 'react-leaflet';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import L, { type LatLngBoundsExpression } from 'leaflet';
 import "leaflet/dist/leaflet.css";
 import { useImageSize } from '../utils/image-utils';
 import { LeafletSVG } from '../components/LeafletSVG';
+import { useNavigate, useParams } from "react-router-dom";
 
 type AreaType = {
   x: number,
@@ -38,6 +39,11 @@ const AREAS: AreasType = {
 }
 
 export default function MapLayout() {
+  const navigate = useNavigate();
+  const { area } = useParams();
+
+  const mapRef = useRef<L.Map>(null);
+
   const imageUrl = MapImage;
   const { size, error } = useImageSize(imageUrl);
 
@@ -50,14 +56,27 @@ export default function MapLayout() {
     ];
   }, [size]);
 
+  useEffect(() => {
+    if (area) {
+      const details = AREAS[area];
+      mapRef.current?.flyToBounds([
+        [details.y * 1.1, details.x * 1.1],
+        [(details.y + details.h) * 0.9, (details.x + details.w) * 0.9],
+      ]);
+    } else if (bounds) {
+      mapRef.current?.flyToBounds(bounds);
+    }
+  }, [area, bounds]);
+
   if (error) return <div>{error}</div>;
   if (!bounds) return <div>Loading map…</div>;
 
   return (
     <MapContainer
+      ref={mapRef}
       crs={L.CRS.Simple}
       bounds={bounds}
-      style={{ height: "600px", width: "100%" }}
+      style={{ height: "100vh", width: "100%" }}
       maxBounds={bounds}
       maxBoundsViscosity={1.0}
       minZoom={-2}
@@ -67,9 +86,19 @@ export default function MapLayout() {
     >
       <ImageOverlay url={MapImage} bounds={bounds} />
 
-      <LeafletSVG {...AREAS.promenade} canvasH={size?.h ?? 0} onClick={() => console.log("promenade")} />
-      <LeafletSVG {...AREAS.urbanWadi} canvasH={size?.h ?? 0} onClick={() => console.log("urbanWadi")} />
-      <LeafletSVG {...AREAS.wadiHanifa} canvasH={size?.h ?? 0} onClick={() => console.log("wadiHanifa")} />
+      {!area ? (
+        Object.entries(AREAS).map(([area, value]) => {
+          return <LeafletSVG {...value} key={area} canvasH={size?.h ?? 0} onClick={() => navigate(`/map/${area}`)} />
+        })
+      ) : <>
+        <LeafletSVG {...AREAS[area]} key={area} canvasH={size?.h ?? 0} />
+        {AREAS[area]?.children && (
+          Object.entries(AREAS[area].children).map(([subarea, subvalue]) => {
+            return <LeafletSVG {...subvalue} key={subarea} canvasH={size?.h ?? 0} />
+          })
+        )}
+      </>}
+
     </MapContainer>
   );
 }
