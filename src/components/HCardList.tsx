@@ -39,7 +39,7 @@ const HCardList = (props: any) => {
       ))}
 
       {/* Butn */}
-      <SbfButton size="md" width={"100%"} my={"24px"} variant={"secondary"}>
+      <SbfButton size="md" width={"100%"} mt={"24px"} mb={'32px'} variant={"secondary"} borderColor={"#161616"}>
         Explore All Destinations{" "}
       </SbfButton>
     </Box>
