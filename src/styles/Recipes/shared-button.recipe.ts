@@ -32,7 +32,6 @@ export const SbfButtonRecipe = defineRecipe({
       primary: {
         backgroundColor: "buttonPrimary",
         color: "white",
-        boxShadow: "inset 0 1px 0 #FFFFFF40, inset 0 -1px 0 #00000040",
         _hover: { bg: "primary.700" },
         _active: { bg: "primary.700" },
       },
@@ -55,11 +54,19 @@ export const SbfButtonRecipe = defineRecipe({
         justifyContent: "center",
       },
     },
+    shadow: {
+      on: {
+        boxShadow: "inset 0 1px 0 #FFFFFF40, inset 0 -1px 0 #00000040",
+      },
+      off: {
+        boxShadow: "none",
+      },
+    },
 
     size: {
-      sm: { h: "11", px: "4", fontSize: "sm" },
-      md: { h: "12", px: "5", fontSize: "md" },
-      lg: { h: "14", px: "6", fontSize: "lg" },
+      sm: { h: "11", px: "8", fontSize: "sm" },
+      md: { h: "12", px: "9", fontSize: "md" },
+      lg: { h: "14", px: "10", fontSize: "lg" },
     },
     justify: {
       start: { justifyContent: "flex-start" },
