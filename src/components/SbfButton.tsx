@@ -2,12 +2,12 @@
 
 import * as React from "react";
 import { chakra } from "@chakra-ui/react";
-import type { RecipeVariantProps } from "@chakra-ui/react";
+import type { HTMLChakraProps, RecipeVariantProps } from "@chakra-ui/react";
 import { SbfButtonRecipe } from "../styles/Recipes/shared-button.recipe";
 
 const StyledButton = chakra("button", SbfButtonRecipe);
 
-type BaseProps = React.ComponentPropsWithoutRef<"button">;
+type BaseProps = HTMLChakraProps<"button">;
 type VariantProps = RecipeVariantProps<typeof SbfButtonRecipe>;
 
 export type SbfButtonProps = Omit<BaseProps, "disabled"> &

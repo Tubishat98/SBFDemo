@@ -1,4 +1,5 @@
-import { Card, Image, Box, Badge, Text, Button } from "@chakra-ui/react";
+import { Card, Image, Box, Badge, Text } from "@chakra-ui/react";
+import { SbfButton } from "./SbfButton";
 
 // interface content{
 //     item:{
@@ -10,12 +11,12 @@ import { Card, Image, Box, Badge, Text, Button } from "@chakra-ui/react";
 
 const ContentCard = (props: any) => {
   const { data } = props;
-  console.log("item", data);
   return (
     <Card.Root
       size="lg"
-      boxShadow={"0px 15px 30px 0px #00000014"}
+      boxShadow={"0px 7px 15px -6px #0000001F"} 
       borderRadius={"12px"}
+      border={"none"}
     >
       <Card.Body p={0}>
         <Box
@@ -55,9 +56,10 @@ const ContentCard = (props: any) => {
           <Text lineClamp={2} mt={"10px"} mb={"16px"}>
             {data.desc}
           </Text>
-          <Button mt={2} size="sm" colorScheme="blue">
+       
+          <SbfButton  size="sm">
             Explore
-          </Button>
+          </SbfButton>
         </Box>
       </Card.Body>
     </Card.Root>
