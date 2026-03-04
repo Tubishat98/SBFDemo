@@ -1,5 +1,5 @@
-import HeaderCard from "../component/HeaderCard";
-import CardsSlider from "../component/CardsSlider";
+import HeaderCard from "../components/HeaderCard";
+import CardsSlider from "../components/CardsSlider";
 
 const HomePage = () => {
   const staticDate = {
