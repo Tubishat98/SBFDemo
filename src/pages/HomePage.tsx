@@ -1,5 +1,7 @@
 import HeaderCard from "../components/HeaderCard";
 import CardsSlider from "../components/CardsSlider";
+import HCardList from "../components/HCardList";
+import { Box } from "@chakra-ui/react";
 
 const HomePage = () => {
   const staticDate = {
@@ -20,6 +22,29 @@ const HomePage = () => {
           "https://book.txsaudi.com//Images2/eXchange/3bb53bac-0d1b-422f-a649-b6ddb0be949b.jpg",
       },
     ],
+    destinationsData: [
+      {
+        id: 1,
+        title: "WADI HANIFAH",
+        desc: "It covers a distance of 13.4 km from Al-Olab Dam (north) to Jeddah Road",
+        imgSrc:
+          "https://book.txsaudi.com//Images2/eXchange/e9c687b0-a097-4dc1-84ea-6021e4ea2033.jpg",
+      },
+      {
+        id: 2,
+        title: "PROMENADE",
+        desc: "It covers a distance of 13.4 km from Al-Olab Dam (north) to Jeddah Road",
+        imgSrc:
+          "https://book.txsaudi.com//Images2/eXchange/e9c687b0-a097-4dc1-84ea-6021e4ea2033.jpg",
+      },
+      {
+        id: 3,
+        title: "AL-ANDALUS PARK",
+        desc: "It covers a distance of 13.4 km from Al-Olab Dam (north) to Jeddah Road",
+        imgSrc:
+          "https://book.txsaudi.com//Images2/eXchange/e9c687b0-a097-4dc1-84ea-6021e4ea2033.jpg",
+      },
+    ],
   };
 
   return (
@@ -30,18 +55,24 @@ const HomePage = () => {
         username={staticDate.userName}
         desc="It’s a great day for jogging in the Boulevard!"
       />
+      <Box w={"100%"} ps={{ base: "20px", md: "100px" }}>
+        {/* Recomemded for you */}
+        <CardsSlider
+          title={"Recommended for You"}
+          data={staticDate.recomendedData}
+        />
+      </Box>
+      <Box w={"100%"} px={{ base: "20px", md: "100px" }}>
+        {/* Discover the distination */}
+        <HCardList
+          title={"Discover the Destinations "}
+          data={staticDate.destinationsData}
+        />
 
-      {/* Recomemded for you */}
-      <CardsSlider
-        title={"Recommended for You"}
-        data={staticDate.recomendedData}
-      />
+        {/* Explore Routes */}
 
-      {/* Discover the distination */}
-
-      {/* Explore Routes */}
-
-      {/* Services Quick Access */}
+        {/* Services Quick Access */}
+      </Box>
     </>
   );
 };
