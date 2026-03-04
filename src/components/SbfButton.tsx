@@ -1,0 +1,79 @@
+"use client";
+
+import * as React from "react";
+import { chakra } from "@chakra-ui/react";
+import type { HTMLChakraProps, RecipeVariantProps } from "@chakra-ui/react";
+import { SbfButtonRecipe } from "../styles/Recipes/shared-button.recipe";
+
+const StyledButton = chakra("button", SbfButtonRecipe);
+
+type BaseProps = HTMLChakraProps<"button">;
+type VariantProps = RecipeVariantProps<typeof SbfButtonRecipe>;
+
+export type SbfButtonProps = Omit<BaseProps, "disabled"> &
+  VariantProps & {
+    leftIcon?: React.ReactNode;
+    isDisabled?: boolean;
+    isLoading?: boolean;
+    loadingText?: string;
+  };
+
+export function SbfButton(props: SbfButtonProps) {
+  const {
+    leftIcon,
+    children,
+    isDisabled,
+    isLoading,
+    loadingText,
+    onClick,
+    ...rest
+  } = props;
+
+  const disabled = Boolean(isDisabled || isLoading);
+
+  return (
+    <StyledButton
+      {...rest}
+      disabled={disabled}
+      aria-disabled={disabled || undefined}
+      aria-busy={isLoading || undefined}
+      onClick={(e) => {
+        if (disabled) {
+          e.preventDefault();
+          return;
+        }
+        onClick?.(e);
+      }}
+    >
+      {isLoading ? (
+        <>
+          <span
+            aria-hidden="true"
+            style={{
+              width: 16,
+              height: 16,
+              borderRadius: "999px",
+              border: "2px solid currentColor",
+              borderRightColor: "transparent",
+              display: "inline-block",
+              animation: "sbf-spin 0.75s linear infinite",
+              flex: "0 0 auto",
+            }}
+          />
+          <span>{loadingText ?? children}</span>
+        </>
+      ) : (
+        <>
+          {leftIcon ? <span aria-hidden="true">{leftIcon}</span> : null}
+          <span>{children}</span>
+        </>
+      )}
+
+      <style>{`
+        @keyframes sbf-spin {
+          to { transform: rotate(360deg); }
+        }
+      `}</style>
+    </StyledButton>
+  );
+}

@@ -1,6 +1,6 @@
-import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom';
+import {  RouterProvider, createBrowserRouter } from 'react-router-dom';
 import MainLayout from '../layout/main-layout';
-import Demo from '../pages/Demo'
+import HomePage from '../pages/HomePage/HomePage'
 import MapLayout from '../layout/map-layout';
 
 export default function ApplicationRoutes() {
@@ -10,13 +10,13 @@ export default function ApplicationRoutes() {
         children: [
           {
             path: '/',
-            element: <Navigate to="/" />
+            element: <HomePage/>
           },
-          {
-            path:'/start',
-            element:<Demo/>
+          // {
+          //   path:'/',
+          //   element:<HomePage/>
 
-          },
+          // }
         ]
       },
       {
