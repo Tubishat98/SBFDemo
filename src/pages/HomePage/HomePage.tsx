@@ -1,7 +1,8 @@
-import HeaderCard from "../components/HeaderCard";
-import CardsSlider from "../components/CardsSlider";
-import HCardList from "../components/HCardList";
+import HeaderCard from "../../components/HeaderCard";
+import CardsSlider from "../../components/CardsSlider";
+import HCardList from "../../components/HCardList";
 import { Box } from "@chakra-ui/react";
+import ExploreRoutes from "./HomePageComponents/ExploreRoutes";
 
 const HomePage = () => {
   const staticDate = {
@@ -70,6 +71,7 @@ const HomePage = () => {
         />
 
         {/* Explore Routes */}
+        <ExploreRoutes  />
 
         {/* Services Quick Access */}
       </Box>
