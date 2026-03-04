@@ -1,17 +1,17 @@
 
-import MapImage from "../assets/map-page/map.png";
-import MapOutlinePromenade from "../assets/map-page/map-outline-promenade.svg?react";
-import MapOutlineUrbanWadi from "../assets/map-page/map-outline-urban-wadi.svg?react";
-import MapOutlineWadiHanifa from "../assets/map-page/map-outline-wadi-hanifa.svg?react";
-import MapOutlineWadiHanifa1 from "../assets/map-page/map-outline-wadi-hanifa-1.svg?react";
-import MapOutlineWadiHanifa2 from "../assets/map-page/map-outline-wadi-hanifa-2.svg?react";
-import MapOutlineWadiHanifa3 from "../assets/map-page/map-outline-wadi-hanifa-3.svg?react";
+import MapImage from "../assets/images/map-page/map.png";
+import MapOutlinePromenade from "../assets/images/map-page/map-outline-promenade.svg?react";
+import MapOutlineUrbanWadi from "../assets/images/map-page/map-outline-urban-wadi.svg?react";
+import MapOutlineWadiHanifa from "../assets/images/map-page/map-outline-wadi-hanifa.svg?react";
+import MapOutlineWadiHanifa1 from "../assets/images/map-page/map-outline-wadi-hanifa-1.svg?react";
+import MapOutlineWadiHanifa2 from "../assets/images/map-page/map-outline-wadi-hanifa-2.svg?react";
+import MapOutlineWadiHanifa3 from "../assets/images/map-page/map-outline-wadi-hanifa-3.svg?react";
 import { MapContainer, ImageOverlay } from 'react-leaflet';
 import { useMemo } from 'react';
 import L, { type LatLngBoundsExpression } from 'leaflet';
 import "leaflet/dist/leaflet.css";
 import { useImageSize } from '../utils/image-utils';
-import { LeafletSVG } from './areas/LeafletSVG';
+import { LeafletSVG } from '../components/LeafletSVG';
 
 type AreaType = {
   x: number,

@@ -11,3 +11,20 @@ body {
   max-height: 100vh;
 
 }
+
+
+/**********************/
+/* Map Customizations */
+/**********************/
+.leaflet-overlay-pane svg:focus,
+.leaflet-overlay-pane svg *:focus {
+  outline: none;
+}
+svg.leaflet-image-layer.leaflet-interactive {
+  pointer-events: none;
+  cursor: default;
+}
+svg.leaflet-image-layer.leaflet-interactive path {
+  pointer-events: visibleFill;
+  cursor: pointer;
+}
