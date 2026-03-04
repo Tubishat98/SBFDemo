@@ -23,7 +23,6 @@ export function UploadField({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
-  // ✅ Call hooks once, unconditionally
   const borderColor = useColorModeValue("gray.300", "whiteAlpha.300");
   const borderColorHover = useColorModeValue("gray.400", "whiteAlpha.400");
   const textMuted = useColorModeValue("gray.500", "whiteAlpha.600");
