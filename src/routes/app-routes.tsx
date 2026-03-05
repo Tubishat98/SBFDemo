@@ -1,6 +1,8 @@
-import { RouterProvider, createBrowserRouter } from "react-router-dom";
-import MainLayout from "../layout/main-layout";
-import HomePage from "../pages/HomePage/HomePage";
+import {  RouterProvider, createBrowserRouter } from 'react-router-dom';
+import MainLayout from '../layout/main-layout';
+import HomePage from '../pages/HomePage/HomePage'
+import ComplaintsAndCasesPage from '../pages/Complaints&Cases/ComplaintsAndCasesPage';
+import NewCasePage from '../pages/Complaints&Cases/NewCasePage';
 import LandingPage from "../pages/RegisterPage/LandingPage";
 import LetsGetStarted from "../pages/RegisterPage/LetsGetStarted";
 import OtpPage from "../pages/RegisterPage/OtpPage";
@@ -10,6 +12,7 @@ import ContactDetails from "../pages/RegisterPage/ContactDetails";
 import ChooseInterestsPage from "../pages/RegisterPage/intrests";
 
 export default function ApplicationRoutes() {
+
   const routes = createBrowserRouter([
     {
       element: <MainLayout />,
@@ -46,6 +49,15 @@ export default function ApplicationRoutes() {
           path: "/intrests",
           element: <ChooseInterestsPage />,
         },
+        {
+          path:'/complaints-and-cases',
+          element:<ComplaintsAndCasesPage/>
+
+        },
+        {
+          path:'/new-case-request',
+          element:<NewCasePage/> 
+        }
       ],
     },
   ]);
