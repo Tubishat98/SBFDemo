@@ -1,8 +1,11 @@
 import { SbfButton } from "../../../components/SbfButton";
 import { Box, Image, Stack, Text } from "@chakra-ui/react";
 import MapImg from "../../../assets/images/Map_En1.svg";
+import { useNavigate } from "react-router-dom";
 
 const ExploreRoutes = () => {
+  const navigate = useNavigate();
+
   return (
     <Box>
       <Stack mb={"26px"}>
@@ -29,6 +32,7 @@ const ExploreRoutes = () => {
         my={"24px"}
         variant={"secondary"}
         borderColor={"#161616"}
+        onClick={() => navigate("/map")}
       >
         Use Interactive Map
       </SbfButton>

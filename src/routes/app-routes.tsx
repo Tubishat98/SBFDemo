@@ -1,4 +1,4 @@
-import {  RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import MainLayout from '../layout/main-layout';
 import HomePage from '../pages/HomePage/HomePage'
 import ComplaintsAndCasesPage from '../pages/Complaints&Cases/ComplaintsAndCasesPage';
@@ -10,6 +10,7 @@ import RegisterNamePage from "../pages/RegisterPage/RegisterNamePage";
 import DobGenderPage from "../pages/RegisterPage/DobGenderPage";
 import ContactDetails from "../pages/RegisterPage/ContactDetails";
 import ChooseInterestsPage from "../pages/RegisterPage/intrests";
+import MapLayout from '../layout/map-layout';
 
 export default function ApplicationRoutes() {
 
@@ -50,14 +51,27 @@ export default function ApplicationRoutes() {
           element: <ChooseInterestsPage />,
         },
         {
-          path:'/complaints-and-cases',
-          element:<ComplaintsAndCasesPage/>
+          path: '/complaints-and-cases',
+          element: <ComplaintsAndCasesPage />
 
         },
         {
-          path:'/new-case-request',
-          element:<NewCasePage/> 
+          path: '/new-case-request',
+          element: <NewCasePage />
         }
+      ],
+    },
+    {
+      path: "/map",
+      element: <MapLayout />,
+      children: [
+        { index: true, element: <></> },
+        {
+          path: ":area", element: <>
+            <p style={{ top: "50%", left: 0 }}>iiiiiiiiii</p>
+            <p style={{ top: "50%", right: 0 }}>jjjjjjjjjj</p>
+          </>
+        },
       ],
     },
   ]);
