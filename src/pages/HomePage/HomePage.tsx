@@ -4,6 +4,7 @@ import HCardList from "../../components/HCardList";
 import { Box } from "@chakra-ui/react";
 import ExploreRoutes from "./HomePageComponents/ExploreRoutes";
 import ServicesQuickAccess from "./HomePageComponents/ServicesQuickAccess";
+import EnableActivityTracking from "./HomePageComponents/EnableActivityTracking";
 
 const HomePage = () => {
   const staticDate = {
@@ -64,7 +65,7 @@ const HomePage = () => {
           data={staticDate.recomendedData}
         />
       </Box>
-      <Box w={"100%"} px={{ base: "20px", md: "100px" }} pb={'42px'}>
+      <Box w={"100%"} px={{ base: "20px", md: "100px" }} pb={"42px"}>
         {/* Discover the distination */}
         <HCardList
           title={"Discover the Destinations "}
@@ -72,11 +73,16 @@ const HomePage = () => {
         />
 
         {/* Explore Routes */}
-        <ExploreRoutes  />
+        <ExploreRoutes />
+
+        {/* Enable Activity Tracking */}
+        <EnableActivityTracking />
+        <Box pt="32px" />
 
         {/* Services Quick Access */}
-        <ServicesQuickAccess/>
+        <ServicesQuickAccess />
       </Box>
+      <Box pt="100px" />
     </>
   );
 };
