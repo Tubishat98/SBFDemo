@@ -6,7 +6,10 @@ import MapOutlineWadiHanifa from "../assets/images/map-page/map-outline-wadi-han
 import MapOutlineWadiHanifa1 from "../assets/images/map-page/map-outline-wadi-hanifa-1.svg?react";
 import MapOutlineWadiHanifa2 from "../assets/images/map-page/map-outline-wadi-hanifa-2.svg?react";
 import MapOutlineWadiHanifa3 from "../assets/images/map-page/map-outline-wadi-hanifa-3.svg?react";
-import { MapContainer, ImageOverlay } from 'react-leaflet';
+import AreaIconPromenade from "../assets/images/map-page/area-icon-promenade.png";
+import AreaIconUrbanWadi from "../assets/images/map-page/area-icon-urban-wadi.png";
+import AreaIconWadiHanifa from "../assets/images/map-page/area-icon-wadi-hanifa.png";
+import { MapContainer, ImageOverlay, Marker } from 'react-leaflet';
 import { useEffect, useMemo, useRef } from 'react';
 import L, { type LatLngBoundsExpression } from 'leaflet';
 import "leaflet/dist/leaflet.css";
@@ -22,15 +25,16 @@ type AreaType = {
   svg: any,
   zoomMult?: number,
   displayName?: string,
+  displayIcon?: string,
   children?: AreasType
 }
 type AreasType = Record<string, AreaType>
 
 const AREAS: AreasType = {
-  promenade: { displayName: "Promenade", x: 82.126, y: 352.984, w: 538.363, h: 348.474, zoomMult: 1.2, svg: MapOutlinePromenade },
-  urbanWadi: { displayName: "Urban Wadi", x: -10.269, y: 126.381, w: 413.330, h: 294.466, zoomMult: 1.1, svg: MapOutlineUrbanWadi },
+  promenade: { displayName: "Promenade", displayIcon: AreaIconPromenade, x: 82.126, y: 352.984, w: 538.363, h: 348.474, zoomMult: 1.2, svg: MapOutlinePromenade },
+  urbanWadi: { displayName: "Urban Wadi", displayIcon: AreaIconUrbanWadi, x: -10.269, y: 126.381, w: 413.330, h: 294.466, zoomMult: 1.1, svg: MapOutlineUrbanWadi },
   wadiHanifa: {
-    displayName: "Wadi Hanifa", x: 283.015, y: 170.381, w: 525.135, h: 378.415, zoomMult: 1.1, svg: MapOutlineWadiHanifa,
+    displayName: "Wadi Hanifa", displayIcon: AreaIconWadiHanifa, x: 283.015, y: 170.381, w: 525.135, h: 378.415, zoomMult: 1.1, svg: MapOutlineWadiHanifa,
     children: {
       path1: { x: 366.669, y: 267.076, w: 251.416, h: 89.138, svg: MapOutlineWadiHanifa1 },
       path2: { x: 593.382, y: 341.109, w: 126.172, h: 85.155, svg: MapOutlineWadiHanifa2 },
@@ -95,11 +99,29 @@ export default function MapLayout() {
     >
       <ImageOverlay url={MapImage} bounds={bounds} />
 
-      {!area ? (
-        Object.entries(AREAS).map(([area, value]) => {
-          return <LeafletSVG {...value} key={area} canvasH={size?.h ?? 0} onClick={() => navigate(`/map/${area}`)} />
-        })
-      ) : <>
+      {!area ? <>
+        {Object.entries(AREAS).map(([area, value]) => {
+          return <LeafletSVG {...value} key={`${area}-outline`} canvasH={size?.h ?? 0} onClick={() => navigate(`/map/${area}`)} />
+        })}
+        {Object.entries(AREAS).map(([area, value]) => {
+          return (
+            <Marker
+              key={`${area}-marker`}
+              position={[(size?.h ?? 0) - (value.y + value.h / 2), value.x + value.w / 2,]} // [y, x]
+              icon={L.divIcon({
+                className: "poi-divicon",
+                html: `
+                  <div class="poi-chip">
+                    <img class="poi-avatar" src="${value.displayIcon}" />
+                    <span class="poi-text">${value.displayName}</span>
+                  </div>`,
+                iconAnchor: [100, 40], // adjust to position the chip relative to the coordinate
+              })}
+              interactive={false}
+            />
+          )
+        })}
+      </> : <>
         <LeafletSVG {...AREAS[area]} key={area} canvasH={size?.h ?? 0} />
         {AREAS[area]?.children && (
           Object.entries(AREAS[area].children).map(([subarea, subvalue]) => {
