@@ -14,7 +14,7 @@ const ContentCard = (props: any) => {
   return (
     <Card.Root
       size="lg"
-      boxShadow={"0px 7px 15px -6px #0000001F"} 
+      boxShadow={"0px 7px 15px -6px #0000001F"}
       borderRadius={"12px"}
       border={"none"}
     >
@@ -56,10 +56,8 @@ const ContentCard = (props: any) => {
           <Text lineClamp={2} mt={"10px"} mb={"16px"}>
             {data.desc}
           </Text>
-       
-          <SbfButton size="sm" boxShadow={'none'}>
-            Explore
-          </SbfButton>
+
+          <SbfButton size="sm">Explore</SbfButton>
         </Box>
       </Card.Body>
     </Card.Root>

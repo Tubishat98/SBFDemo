@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">sbf-demo-portal</string>
+    <string name="title_activity_main">sbf-demo-portal</string>
+    <string name="package_name">com.pwc.sbf</string>
+    <string name="custom_url_scheme">com.pwc.sbf</string>
+</resources>

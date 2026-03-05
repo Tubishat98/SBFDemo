@@ -4,8 +4,10 @@ import complain from "../../../assets/images/complain.svg";
 import lost from "../../../assets/images/lostAndFound.svg";
 import guide from "../../../assets/images/mapGuid.svg";
 import { Box, Text } from "@chakra-ui/react";
+import { useNavigate } from "react-router-dom";
 
 const ServicesQuickAccess = () => {
+    const navigate = useNavigate();
   const services = [
     {
       id: 1,
@@ -16,7 +18,7 @@ const ServicesQuickAccess = () => {
     {
       id: 2,
       name: "Complaints & Cases",
-      link: "Description for Service 2",
+      link: "/complaints-and-cases",
       image: complain,
     },
     {
@@ -26,6 +28,12 @@ const ServicesQuickAccess = () => {
       image: guide,
     },
   ];
+
+
+  const onServiceClick = (link: string) => {
+    navigate(link);
+  } 
+
   return (
     <>
       <Text fontSize={"17px"} fontWeight={"590"}>
@@ -34,7 +42,9 @@ const ServicesQuickAccess = () => {
 
       <Stack direction={"row"} mt={"16px"}>
         {services.map((service) => (
-          <Box key={service.id} overflow="hidden" flex="1">
+          <Box key={service.id} overflow="hidden" flex="1"
+          onClick={() => onServiceClick(service.link)}
+          >
             <Box
               p={4}
               background={"white"}

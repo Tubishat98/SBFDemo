@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { chakra } from "@chakra-ui/react";
-import type { HTMLChakraProps, RecipeVariantProps } from "@chakra-ui/react";
-import { SbfButtonRecipe } from "../styles/Recipes/shared-button.recipe";
+import { chakra, type HTMLChakraProps } from "@chakra-ui/react";
+import type { RecipeVariantProps } from "@chakra-ui/react";
+import { SbfButtonRecipe } from "../styles/recipes/shared-button.recipe";
 
 const StyledButton = chakra("button", SbfButtonRecipe);
 

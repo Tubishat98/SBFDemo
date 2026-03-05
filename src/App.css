@@ -1,15 +1,14 @@
 body {
-  background:#f8f8f8 !important;
-  background-color:#f8f8f8 !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
   width: 100%;
   overflow-x: hidden;
 }
 .slider-container {
-  max-width: 500px; 
+  max-width: 500px;
   margin: auto;
   position: relative;
   max-height: 100vh;
-
 }
 
 
