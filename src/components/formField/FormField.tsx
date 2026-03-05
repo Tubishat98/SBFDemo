@@ -42,6 +42,7 @@ export function FormField<TValues extends Record<string, unknown>>({
                   setValue(key, e.target.value as TValues[typeof key])
                 }
                 borderRadius={"12px"}
+                fontSize={"16px"}
               />
             )}
             {f.type === "textarea" && (
