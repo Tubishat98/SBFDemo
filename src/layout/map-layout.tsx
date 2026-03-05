@@ -20,16 +20,17 @@ type AreaType = {
   w: number,
   h: number,
   svg: any,
+  zoomMult?: number,
   displayName?: string,
   children?: AreasType
 }
 type AreasType = Record<string, AreaType>
 
 const AREAS: AreasType = {
-  promenade: { displayName: "Promenade", x: 82.126, y: 352.984, w: 538.363, h: 348.474, svg: MapOutlinePromenade },
-  urbanWadi: { displayName: "Urban Wadi", x: -10.269, y: 126.381, w: 413.330, h: 294.466, svg: MapOutlineUrbanWadi },
+  promenade: { displayName: "Promenade", x: 82.126, y: 352.984, w: 538.363, h: 348.474, zoomMult: 1.2, svg: MapOutlinePromenade },
+  urbanWadi: { displayName: "Urban Wadi", x: -10.269, y: 126.381, w: 413.330, h: 294.466, zoomMult: 1.1, svg: MapOutlineUrbanWadi },
   wadiHanifa: {
-    displayName: "Wadi Hanifa", x: 283.015, y: 170.381, w: 525.135, h: 378.415, svg: MapOutlineWadiHanifa,
+    displayName: "Wadi Hanifa", x: 283.015, y: 170.381, w: 525.135, h: 378.415, zoomMult: 1.1, svg: MapOutlineWadiHanifa,
     children: {
       path1: { x: 366.669, y: 267.076, w: 251.416, h: 89.138, svg: MapOutlineWadiHanifa1 },
       path2: { x: 593.382, y: 341.109, w: 126.172, h: 85.155, svg: MapOutlineWadiHanifa2 },
@@ -55,13 +56,21 @@ export default function MapLayout() {
       [size.h, size.w], // [y, x]
     ];
   }, [size]);
+  const widerBounds: LatLngBoundsExpression | null = useMemo(() => {
+    if (!size) return null;
+    return [
+      [-size.h*0.9, -size.w*0.9],
+      [size.h*1.9, size.w*1.9], // [y, x]
+    ];
+  }, [size]);
 
   useEffect(() => {
     if (area) {
-      const details = AREAS[area];
+      const a = AREAS[area];
+      const zoomMult = a.zoomMult ?? 1;
       mapRef.current?.flyToBounds([
-        [details.y * 1.1, details.x * 1.1],
-        [(details.y + details.h) * 0.9, (details.x + details.w) * 0.9],
+        [(size?.h ?? 0) - (a.y * zoomMult), a.x * zoomMult],
+        [(size?.h ?? 0) - ((a.y + a.h) / zoomMult), (a.x + a.w) / zoomMult],
       ]);
     } else if (bounds) {
       mapRef.current?.flyToBounds(bounds);
@@ -69,7 +78,7 @@ export default function MapLayout() {
   }, [area, bounds]);
 
   if (error) return <div>{error}</div>;
-  if (!bounds) return <div>Loading map…</div>;
+  if (!bounds || !widerBounds) return <div>Loading map…</div>;
 
   return (
     <MapContainer
@@ -77,7 +86,7 @@ export default function MapLayout() {
       crs={L.CRS.Simple}
       bounds={bounds}
       style={{ height: "100vh", width: "100%" }}
-      maxBounds={bounds}
+      maxBounds={widerBounds}
       maxBoundsViscosity={1.0}
       minZoom={-2}
       maxZoom={2}
