@@ -32,6 +32,7 @@ const ExploreRoutes = () => {
         my={"24px"}
         variant={"secondary"}
         borderColor={"#161616"}
+        onClick={() => navigate("/map")}
       >
         Use Interactive Map
       </SbfButton>

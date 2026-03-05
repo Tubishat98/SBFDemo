@@ -61,8 +61,8 @@ const AREAS: AreasType = {
     ],
     pointsOfInterest: [
       { x: 366.669, y: 267.076, icon: "", displayName: "Costa Coffee", displayImage: PoICostaCoffee, stars: 5 },
-      { x: 593.382, y: 341.109, icon: "", displayName: "", displayImage: PoICostaCoffee, stars: 3.5 },
-      { x: 425.778, y: 299.158, icon: "", displayName: "", displayImage: PoICostaCoffee, stars: 1 },
+      { x: 593.382, y: 341.109, icon: "", displayName: "Costa Coffee", displayImage: PoICostaCoffee, stars: 3.5 },
+      { x: 425.778, y: 299.158, icon: "", displayName: "Costa Coffee", displayImage: PoICostaCoffee, stars: 1 },
     ],
   },
 }
