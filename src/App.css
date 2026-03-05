@@ -16,44 +16,54 @@ body {
 /**********************/
 /* Map Customizations */
 /**********************/
-.leaflet-overlay-pane svg:focus,
-.leaflet-overlay-pane svg *:focus {
-  outline: none;
-}
-svg.leaflet-image-layer.leaflet-interactive {
-  pointer-events: none;
-  cursor: default;
-}
-svg.leaflet-image-layer.leaflet-interactive path {
-  pointer-events: visibleFill;
-  cursor: pointer;
-}
-
-.leaflet-marker-icon.poi-divicon {
-  font-size: 1.1rem;
-  .poi-chip {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    width: fit-content;
-    background: white;
-    border: 1px solid #E0E0E0;
-    border-radius: 1em;
-    box-shadow: 0px 6px 16px 0px #0000001F;
-
-    .poi-avatar {
-      width: 3em !important;
-      height: 3em !important;
-      padding: 0.4em;
-      border-radius: 1em;
-    }
-    .poi-text {
-      padding: 0.5em 0.5em 0.5em 0.1em;
-      align-items: center;
-      white-space: nowrap;
-      font-weight: 600;
-    }
+#interactiveMap {
+  .leaflet-overlay-pane svg:focus,
+  .leaflet-overlay-pane svg *:focus {
+    outline: none;
   }
 
+  svg.leaflet-image-layer.leaflet-interactive {
+    pointer-events: none;
+    cursor: default;
+  }
+
+  svg.leaflet-image-layer.leaflet-interactive path {
+    pointer-events: visibleFill;
+    cursor: pointer;
+  }
+
+  .leaflet-popup-content {
+    margin: 0.5em;
+  }
+
+  .leaflet-marker-icon.poi-divicon {
+    font-size: 1.1rem;
+
+    .poi-chip {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      width: fit-content;
+      background: white;
+      border: 1px solid #E0E0E0;
+      border-radius: 1em;
+      box-shadow: 0px 6px 16px 0px #0000001F;
+
+      .poi-avatar {
+        width: 3em !important;
+        height: 3em !important;
+        padding: 0.4em;
+        border-radius: 1em;
+      }
+
+      .poi-text {
+        padding: 0.5em 0.5em 0.5em 0.1em;
+        align-items: center;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+    }
+
+  }
 }
