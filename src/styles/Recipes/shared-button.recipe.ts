@@ -6,7 +6,6 @@ export const SbfButtonRecipe = defineRecipe({
     alignItems: "center",
     gap: "3",
     fontWeight: "600",
-    borderRadius: "md",
     transitionProperty: "common",
     transitionDuration: "fast",
     userSelect: "none",
@@ -32,13 +31,14 @@ export const SbfButtonRecipe = defineRecipe({
       primary: {
         backgroundColor: "buttonPrimary",
         color: "white",
-        boxShadow: "inset 0 1px 0 #FFFFFF40, inset 0 -1px 0 #00000040",
+        borderRadius: "12px",
         _hover: { bg: "primary.700" },
         _active: { bg: "primary.700" },
       },
       secondary: {
         backgroundColor: "buttonSecondary",
         color: "black",
+        borderRadius: "12px",
         borderWidth: "1px",
         borderColor: "#E1E4EA",
         _hover: { bg: "primary.50" },
@@ -55,11 +55,19 @@ export const SbfButtonRecipe = defineRecipe({
         justifyContent: "center",
       },
     },
+    shadow: {
+      on: {
+        boxShadow: "inset 0 1px 0 #FFFFFF40, inset 0 -1px 0 #00000040",
+      },
+      off: {
+        boxShadow: "none",
+      },
+    },
 
     size: {
-      sm: { h: "11", px: "4", fontSize: "sm" },
-      md: { h: "12", px: "5", fontSize: "md" },
-      lg: { h: "14", px: "6", fontSize: "lg" },
+      sm: { h: "11", px: "8", fontSize: "md" },
+      md: { h: "12", px: "9", fontSize: "lg" },
+      lg: { h: "14", px: "10", fontSize: "xl" },
     },
     justify: {
       start: { justifyContent: "flex-start" },
