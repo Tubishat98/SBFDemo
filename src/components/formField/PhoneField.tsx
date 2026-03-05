@@ -1,5 +1,20 @@
-import { Box } from "@chakra-ui/react";
-import { PhoneInput } from "react-international-phone";
+import {
+  Box,
+  Button,
+  CloseButton,
+  Drawer,
+  Flex,
+  Input,
+  Portal,
+  Text,
+} from "@chakra-ui/react";
+import { useMemo, useState } from "react";
+import {
+  usePhoneInput,
+  type CountryIso2,
+  type ParsedCountry,
+} from "react-international-phone";
+import rawCountries from "./countries.json";
 
 type Props = {
   value: string;
@@ -15,6 +30,34 @@ const sizeStyles = {
   lg: { h: 56, radius: 14, font: 18, padX: 16 },
 } as const;
 
+type RawCountry = {
+  name: string;
+  flag: string;
+  code: string;
+  dial_code: string;
+};
+
+type CountryUI = {
+  name: string;
+  flag: string;
+  iso2: CountryIso2;
+  dialCode: string;
+};
+
+function toUiCountries(input: readonly RawCountry[]): CountryUI[] {
+  return input
+    .map((c) => {
+      const iso2 = c.code.toLowerCase() as CountryIso2;
+      return {
+        name: c.name,
+        flag: c.flag,
+        iso2,
+        dialCode: c.dial_code.replace("+", "").trim(),
+      };
+    })
+    .filter((c) => c.dialCode.length > 0);
+}
+
 export function PhoneField({
   value,
   onChange,
@@ -24,40 +67,184 @@ export function PhoneField({
 }: Props) {
   const s = sizeStyles[size];
 
+  const uiCountries = useMemo(
+    () => toUiCountries(rawCountries as readonly RawCountry[]),
+    [],
+  );
+
+  const flagByIso2 = useMemo(() => {
+    const map = new Map<CountryIso2, string>();
+    uiCountries.forEach((c) => map.set(c.iso2, c.flag));
+    return map;
+  }, [uiCountries]);
+
+  const [search, setSearch] = useState("");
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase().replace("+", "");
+    if (!q) return uiCountries;
+
+    return uiCountries.filter(
+      (c) =>
+        c.name.toLowerCase().includes(q) ||
+        c.dialCode.includes(q) ||
+        c.iso2.includes(q as CountryIso2),
+    );
+  }, [search, uiCountries]);
+
+  const { inputValue, country, setCountry, handlePhoneValueChange, inputRef } =
+    usePhoneInput({
+      defaultCountry: defaultCountry.toLowerCase() as CountryIso2,
+      value,
+      onChange: (data: {
+        phone: string;
+        inputValue: string;
+        country: ParsedCountry;
+      }) => {
+        const digits = data.inputValue.replace(/[^\d]/g, "");
+        onChange(digits.length === 0 ? "" : data.phone);
+      },
+
+      disableCountryGuess: true,
+      disableDialCodeAndPrefix: true,
+      forceDialCode: false,
+    });
+
+  const currentFlag = flagByIso2.get(country.iso2) ?? "🏳️";
+
   return (
-    <Box
-      w="full"
-      css={{
-        ".react-international-phone": { width: "100%" },
-        ".react-international-phone-input-container": { width: "100%" },
+    <Box w="full">
+      <Flex
+        w="full"
+        align="center"
+        border="1px solid"
+        borderColor="#E1E4EA"
+        borderRadius={`${s.radius}px`}
+        overflow="hidden"
+        bg="white"
+      >
+        <CountryDrawer
+          disabled={disabled}
+          flag={currentFlag}
+          dialCode={country.dialCode}
+          search={search}
+          setSearch={setSearch}
+          countries={filtered}
+          onPick={(iso2) => setCountry(iso2, { focusOnInput: true })}
+          hPx={s.h}
+          padXPx={s.padX}
+          fontPx={s.font}
+        />
 
-        ".react-international-phone-country-selector": {
-          height: `${s.h}px`,
-          borderColor: "#E1E4EA",
-          borderRightWidth: "0px",
-          borderRadius: `${s.radius}px 0 0 ${s.radius}px`,
-        },
+        <Box w="1px" alignSelf="stretch" bg="#E1E4EA" />
 
-        ".react-international-phone-input": {
-          width: "100%",
-          height: `${s.h}px`,
-          borderColor: "#E1E4EA",
-          borderRadius: `0 ${s.radius}px ${s.radius}px 0`,
-          fontSize: `${s.font}px`,
-          paddingInline: `${s.padX}px`,
-        },
-      }}
-    >
-      <PhoneInput
-        defaultCountry={defaultCountry}
-        value={value}
-        onChange={onChange}
-        disabled={disabled}
-        inputProps={{
-          inputMode: "tel",
-          placeholder: "Phone number",
-        }}
-      />
+        <Input
+          ref={inputRef}
+          value={inputValue}
+          onChange={handlePhoneValueChange}
+          disabled={disabled}
+          h={`${s.h}px`}
+          border="0"
+          outline="none"
+          fontSize={`${s.font}px`}
+          px={`${s.padX}px`}
+          placeholder="Phone number"
+          _focusVisible={{ boxShadow: "none" }}
+        />
+      </Flex>
     </Box>
+  );
+}
+
+function CountryDrawer({
+  disabled,
+  flag,
+  dialCode,
+  search,
+  setSearch,
+  countries,
+  onPick,
+  hPx,
+  padXPx,
+  fontPx,
+}: {
+  disabled?: boolean;
+  flag: string;
+  dialCode: string;
+  search: string;
+  setSearch: (v: string) => void;
+  countries: readonly CountryUI[];
+  onPick: (iso2: CountryIso2) => void;
+  hPx: number;
+  padXPx: number;
+  fontPx: number;
+}) {
+  return (
+    <Drawer.Root placement="bottom">
+      <Drawer.Trigger asChild>
+        <Button
+          variant="ghost"
+          disabled={disabled}
+          h={`${hPx}px`}
+          px={`${padXPx}px`}
+          borderRadius="0"
+          display="flex"
+          alignItems="center"
+          gap={2}
+          _hover={{ bg: "transparent" }}
+          _active={{ bg: "transparent" }}
+        >
+          <Text fontSize="lg" lineHeight="1">
+            {flag}
+          </Text>
+          <Text fontSize={`${fontPx}px`} fontWeight="600" color="#2E2E2E">
+            +{dialCode}
+          </Text>
+        </Button>
+      </Drawer.Trigger>
+
+      <Portal>
+        <Drawer.Backdrop />
+        <Drawer.Positioner>
+          <Drawer.Content roundedTop="l3">
+            <Drawer.Header>
+              <Drawer.Title>Select country</Drawer.Title>
+            </Drawer.Header>
+
+            <Drawer.Body>
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by country or code"
+                mb={4}
+              />
+
+              <Flex direction="column" gap={1}>
+                {countries.map((c) => (
+                  <Drawer.ActionTrigger asChild key={c.iso2}>
+                    <Button
+                      variant="ghost"
+                      justifyContent="space-between"
+                      w="full"
+                      onClick={() => onPick(c.iso2)}
+                    >
+                      <Flex align="center" gap={3}>
+                        <Text fontSize="lg">{c.flag}</Text>
+                        <Text fontWeight="600">{c.name}</Text>
+                      </Flex>
+                      <Text color="gray.500">+{c.dialCode}</Text>
+                    </Button>
+                  </Drawer.ActionTrigger>
+                ))}
+              </Flex>
+            </Drawer.Body>
+
+            <Drawer.CloseTrigger asChild>
+              <CloseButton size="sm" />
+            </Drawer.CloseTrigger>
+          </Drawer.Content>
+        </Drawer.Positioner>
+      </Portal>
+    </Drawer.Root>
   );
 }

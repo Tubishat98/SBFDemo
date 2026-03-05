@@ -1,7 +1,8 @@
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import MainLayout from "../layout/main-layout";
 import HomePage from "../pages/HomePage";
-import Splash from "../pages/Splash";
+import LandingPage from "../pages/LandingPage";
+import LetsGetStarted from "../pages/LetsGetStarted";
 
 export default function ApplicationRoutes() {
   const routes = createBrowserRouter([
@@ -10,11 +11,15 @@ export default function ApplicationRoutes() {
       children: [
         {
           path: "/",
-          element: <Splash />,
+          element: <LandingPage />,
         },
         {
           path: "/home",
           element: <HomePage />,
+        },
+        {
+          path: "/lets-get-started",
+          element: <LetsGetStarted />,
         },
       ],
     },
