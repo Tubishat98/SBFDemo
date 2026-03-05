@@ -13,6 +13,7 @@ import MainLayout from "../layout/main-layout";
 import AuthLayout from "../layout/auth-layout";
 import ComplaintsAndCasesPage from "../pages/Complaints&Cases/ComplaintsAndCasesPage";
 import NewCasePage from "../pages/Complaints&Cases/NewCasePage";
+import NotFoundPage from "../pages/NotFoundPage";
 
 export default function ApplicationRoutes() {
   const routes = createBrowserRouter([
@@ -22,10 +23,6 @@ export default function ApplicationRoutes() {
         {
           path: "/",
           element: <LandingPage />,
-        },
-        {
-          path: "/home",
-          element: <HomePage />,
         },
         {
           path: "/lets-get-started",
@@ -51,14 +48,6 @@ export default function ApplicationRoutes() {
           path: "/intrests",
           element: <ChooseInterestsPage />,
         },
-        {
-          path: "/complaints-and-cases",
-          element: <ComplaintsAndCasesPage />,
-        },
-        {
-          path: "/new-case-request",
-          element: <NewCasePage />,
-        },
       ],
     },
     {
@@ -80,7 +69,18 @@ export default function ApplicationRoutes() {
 
     {
       element: <MainLayout />,
-      children: [{ path: "/home", element: <HomePage /> }],
+      children: [
+        { path: "/home", element: <HomePage /> },
+        {
+          path: "/complaints-and-cases",
+          element: <ComplaintsAndCasesPage />,
+        },
+        {
+          path: "/new-case-request",
+          element: <NewCasePage />,
+        },
+        { path: "*", element: <NotFoundPage /> },
+      ],
     },
   ]);
 

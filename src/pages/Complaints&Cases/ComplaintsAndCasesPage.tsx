@@ -41,21 +41,18 @@ const ComplaintsAndCasesPage = () => {
         onAdd={() => onAddNewCase()}
       />
 
-    <Box w={"100%"} px={{ base: "20px", md: "100px" }} pb={"42px"}>
-      
+      <Box w={"100%"} px={{ base: "20px", md: "100px" }} pb={"42px"}>
+        {/* details card */}
+        <ServiceDetails />
 
-      {/* details card */}
-      <ServiceDetails/>
-
-      {/* Your cases */}
-      <YourCases cases={userCases}/>
-      {/* {userCases.map((caseItem) => (
+        {/* Your cases */}
+        <YourCases cases={userCases} />
+        {/* {userCases.map((caseItem) => (
         <div key={caseItem.id}>
           <h3>{caseItem.title}</h3>
         </div>
       ))} */}
-
-    </Box>
+      </Box>
     </>
   );
 };
