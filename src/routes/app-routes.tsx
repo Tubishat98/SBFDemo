@@ -1,8 +1,13 @@
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import MainLayout from "../layout/main-layout";
 import HomePage from "../pages/HomePage/HomePage";
-import LandingPage from "../pages/LandingPage";
-import LetsGetStarted from "../pages/LetsGetStarted";
+import LandingPage from "../pages/RegisterPage/LandingPage";
+import LetsGetStarted from "../pages/RegisterPage/LetsGetStarted";
+import OtpPage from "../pages/RegisterPage/OtpPage";
+import RegisterNamePage from "../pages/RegisterPage/RegisterNamePage";
+import DobGenderPage from "../pages/RegisterPage/DobGenderPage";
+import ContactDetails from "../pages/RegisterPage/ContactDetails";
+import ChooseInterestsPage from "../pages/RegisterPage/intrests";
 
 export default function ApplicationRoutes() {
   const routes = createBrowserRouter([
@@ -20,6 +25,26 @@ export default function ApplicationRoutes() {
         {
           path: "/lets-get-started",
           element: <LetsGetStarted />,
+        },
+        {
+          path: "/otp",
+          element: <OtpPage />,
+        },
+        {
+          path: "/name",
+          element: <RegisterNamePage />,
+        },
+        {
+          path: "/personal-info",
+          element: <DobGenderPage />,
+        },
+        {
+          path: "/contact-details",
+          element: <ContactDetails />,
+        },
+        {
+          path: "/intrests",
+          element: <ChooseInterestsPage />,
         },
       ],
     },

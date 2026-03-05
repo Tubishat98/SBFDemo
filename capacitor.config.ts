@@ -4,6 +4,10 @@ const config: CapacitorConfig = {
   appId: "com.pwc.sbf",
   appName: "sbf-demo-portal",
   webDir: "dist",
+  server: {
+    url: "http://localhost:5173/",
+    cleartext: true,
+  },
 };
 
 export default config;

@@ -8,16 +8,18 @@ import {
   Link,
 } from "@chakra-ui/react";
 import { useState } from "react";
-import { SbfButton } from "../components/SbfButton";
-import { FormField } from "../components/formField/FormField";
-import type { FieldConfig } from "../types/FormFieldTypes";
+import { SbfButton } from "../../components/SbfButton";
+import { FormField } from "../../components/formField/FormField";
+import type { FieldConfig } from "../../types/FormFieldTypes";
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 type Values = {
   phone: string;
 };
 const LetsGetStarted = () => {
+  const navigate = useNavigate();
   const [values, setValues] = useState<Values>({ phone: "" });
 
   const setValue = <K extends keyof Values>(name: K, value: Values[K]) => {
@@ -41,10 +43,11 @@ const LetsGetStarted = () => {
   return (
     <Flex
       direction="column"
-      h="100%"
-      minH="100%"
+      minH="100vh"
       pt="calc(env(safe-area-inset-top))"
       pb="calc(env(safe-area-inset-bottom))"
+      pl={"32px"}
+      pr={"32px"}
     >
       {" "}
       <Flex justify="center">
@@ -72,7 +75,12 @@ const LetsGetStarted = () => {
           setValue={setValue}
         />
       </Box>
-      <SbfButton variant={"primary"} size={"lg"} isDisabled={isEmpty}>
+      <SbfButton
+        variant={"primary"}
+        size={"lg"}
+        isDisabled={isEmpty}
+        onClick={() => navigate("/otp")}
+      >
         Continue
       </SbfButton>
       <HStack pt={5} pb={5}>

@@ -1,11 +1,11 @@
 import { Box, Flex, Image } from "@chakra-ui/react";
-import { SbfButton } from "../components/SbfButton";
+import { SbfButton } from "../../components/SbfButton";
 import { useNavigate } from "react-router-dom";
 
 const LetsGetStarted = () => {
   const nav = useNavigate();
   return (
-    <Flex direction="column" minH="100vh">
+    <Flex direction="column" minH="100vh" padding={"32px"}>
       <Flex flex="1" align="center" justify="center">
         <Image
           src="splash.png"
