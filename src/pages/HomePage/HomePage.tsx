@@ -3,6 +3,7 @@ import CardsSlider from "../../components/CardsSlider";
 import HCardList from "../../components/HCardList";
 import { Box } from "@chakra-ui/react";
 import ExploreRoutes from "./HomePageComponents/ExploreRoutes";
+import ServicesQuickAccess from "./HomePageComponents/ServicesQuickAccess";
 
 const HomePage = () => {
   const staticDate = {
@@ -63,7 +64,7 @@ const HomePage = () => {
           data={staticDate.recomendedData}
         />
       </Box>
-      <Box w={"100%"} px={{ base: "20px", md: "100px" }}>
+      <Box w={"100%"} px={{ base: "20px", md: "100px" }} pb={'42px'}>
         {/* Discover the distination */}
         <HCardList
           title={"Discover the Destinations "}
@@ -74,6 +75,7 @@ const HomePage = () => {
         <ExploreRoutes  />
 
         {/* Services Quick Access */}
+        <ServicesQuickAccess/>
       </Box>
     </>
   );

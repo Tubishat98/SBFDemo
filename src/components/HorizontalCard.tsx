@@ -8,8 +8,9 @@ const HorizontalCard = (props: any) => {
     backgroundColor='#03C1F2'
   } = props;
   return (
-    <Card.Root flexDirection="row" overflow="hidden" borderRadius={'8px'} p={0}
-      backgroundColor={backgroundColor}>
+    <Card.Root flexDirection="row" overflow="hidden" borderRadius={'12px'} p={0}
+      backgroundColor={backgroundColor}
+      boxShadow={"0px 7px 15px -6px #0000001F"} >
       <Image objectFit="cover" maxW="86px" src={imgSrc} alt="Caffe Latte" />
       <Box py={'11px'}>
         <Card.Body  p={'11px'}>
