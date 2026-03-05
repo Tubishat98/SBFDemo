@@ -57,7 +57,7 @@ const ContentCard = (props: any) => {
             {data.desc}
           </Text>
        
-          <SbfButton  size="sm">
+          <SbfButton size="sm" boxShadow={'none'}>
             Explore
           </SbfButton>
         </Box>
