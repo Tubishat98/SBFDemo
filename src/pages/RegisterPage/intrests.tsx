@@ -21,10 +21,9 @@ const INTERESTS = [
 
 const MIN_SELECTION = 3;
 
-const ChooseInterestsPage = () => {
+export default function ChooseInterestsPage() {
   const nav = useNavigate();
   const [selected, setSelected] = useState<string[]>([]);
-
   const canContinue = selected.length >= MIN_SELECTION;
 
   const toggle = (label: string) => {
@@ -36,39 +35,33 @@ const ChooseInterestsPage = () => {
   return (
     <Flex
       direction="column"
-      minH="100vh"
+      h="100dvh"
       bg="white"
-      pt="calc(env(safe-area-inset-top) + 50px)"
-      pb="calc(env(safe-area-inset-bottom))"
-      pl={"32px"}
-      pr={"32px"}
+      pt="calc(env(safe-area-inset-top) + 40px)"
+      pb="calc(env(safe-area-inset-bottom) + 16px)"
+      px="20px"
     >
-      {/* Title */}
-      <Text fontSize="32px" fontWeight="500" lineHeight="40px" color="black">
+      <Text fontSize="26px" fontWeight="600" lineHeight="32px" color="black">
         Choose interests
       </Text>
-      <Text
-        mt={4}
-        fontSize="18px"
-        lineHeight="24px"
-        fontWeight={"400"}
-        color="blackAlpha.800"
-      >
+
+      <Text mt={2} fontSize="14px" lineHeight="20px" color="blackAlpha.700">
         As much as you like, minimum {MIN_SELECTION}
       </Text>
 
-      <Box mt={10} flex="1">
-        <Wrap spaceX="5px" spaceY={"5px"} justify="center">
+      <Box mt={5} flex="1">
+        <Wrap spaceX="8px" justify="center">
           {INTERESTS.map((label) => {
             const isOn = selected.includes(label);
+
             return (
               <WrapItem key={label}>
                 <Button
                   onClick={() => toggle(label)}
-                  px={8}
-                  h="56px"
-                  borderRadius="16px"
-                  fontSize="24px"
+                  px={7}
+                  h="60px"
+                  borderRadius="14px"
+                  fontSize="18px"
                   fontWeight="600"
                   bg={isOn ? "#D9EAF7" : "#E6EAEE"}
                   color="black"
@@ -84,20 +77,16 @@ const ChooseInterestsPage = () => {
         </Wrap>
       </Box>
 
-      <Box pt={4} position="sticky" bottom="0" bg="white">
-        <SbfButton
-          variant="primary"
-          w="full"
-          h="64px"
-          borderRadius="18px"
-          onClick={() => nav("/home")}
-          isDisabled={!canContinue}
-        >
-          Next
-        </SbfButton>
-      </Box>
+      <SbfButton
+        variant="primary"
+        w="full"
+        h="56px"
+        borderRadius="16px"
+        onClick={() => nav("/home")}
+        isDisabled={!canContinue}
+      >
+        Next
+      </SbfButton>
     </Flex>
   );
-};
-
-export default ChooseInterestsPage;
+}
