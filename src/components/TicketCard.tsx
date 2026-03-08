@@ -39,10 +39,10 @@ const TicketCard = ({
         />
 
         <Box position="absolute" bottom="6" left="6" right="6" color="white">
-          <Text fontSize="18px" fontWeight="700" lineHeight="1.2">
+          <Text fontSize="16px" fontWeight="800" lineHeight="24px">
             {title}
           </Text>
-          <Text mt="1" fontSize="18px" fontWeight="700" lineHeight="1.2">
+          <Text mt="1" fontSize="20px" fontWeight="600" lineHeight="24px">
             {subtitle}
           </Text>
         </Box>
@@ -85,20 +85,20 @@ const TicketCard = ({
             </Text>
 
             <VStack align="start" gap="2">
-              <Text fontSize="15px" color="#2B2B2B">
+              <Text fontSize="12px" lineHeight={"24px"} color="#2B2B2B">
                 <Text as="span" fontWeight="700">
                   When:
                 </Text>{" "}
-                <Text as="span" fontWeight="400">
+                <Text as="span" fontWeight="600">
                   {date}
                 </Text>
               </Text>
 
-              <Text fontSize="15px" color="#2B2B2B">
+              <Text fontSize="12px" lineHeight={"24px"} color="#2B2B2B">
                 <Text as="span" fontWeight="700">
                   Where:
                 </Text>{" "}
-                <Text as="span" fontWeight="400">
+                <Text as="span" fontWeight="600">
                   {location}
                 </Text>
               </Text>

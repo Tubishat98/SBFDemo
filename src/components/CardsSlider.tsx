@@ -42,10 +42,10 @@ const CardsSlider = (props: any) => {
 
       <div className={"product-slider-container"}>
         <Slider {...settings}>
-          {data.map((item: any) => (
-            <Box key={item.id} p={2} w={"100%"}>
+          {data.map((item: any, index) => (
+            <Box key={index} p={2} w={"100%"}>
               {type === "ticket" ? (
-                <TicketCard key={item.id} {...item} />
+                <TicketCard {...item} />
               ) : (
                 <ContentCard data={item} />
               )}
