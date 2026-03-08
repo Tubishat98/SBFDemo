@@ -64,6 +64,22 @@ export default function ApplicationRoutes() {
           element: <NewCasePage />,
         },
         {
+          path: "/map",
+          element: <MapLayout />,
+          children: [
+            { index: true, element: <></> },
+            {
+              path: ":area",
+              element: (
+                <>
+                  <p style={{ top: "50%", left: 0 }}>iiiiiiiiii</p>
+                  <p style={{ top: "50%", right: 0 }}>jjjjjjjjjj</p>
+                </>
+              ),
+            },
+          ],
+        },
+        {
           path: "/profile",
           element: <ProfilePage />,
         },

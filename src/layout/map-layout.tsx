@@ -9,14 +9,35 @@ import AreaIconPromenade from "../assets/images/map-page/area-icon-promenade.png
 import AreaIconUrbanWadi from "../assets/images/map-page/area-icon-urban-wadi.png";
 import AreaIconWadiHanifa from "../assets/images/map-page/area-icon-wadi-hanifa.png";
 import MarkerCoffee from "../assets/images/map-page/coffee-marker.svg";
+import MarkerResturant from "../assets/images/map-page/resturant-marker.svg";
+import MarkerRestroom from "../assets/images/map-page/restroom-marker.svg";
 import PoICostaCoffee from "../assets/images/map-page/poi-costa-coffee.png";
+import alromansiah from "../assets/images/map-page/alromansiah.png";
+import publicToilet from "../assets/images/map-page/public-toilet.png";
 import { MapContainer, ImageOverlay, Marker, Popup } from "react-leaflet";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useDisclosure } from "@chakra-ui/react";
+import PoIDrawer from "../components/PoiDrawer";
 import L, { type LatLngBoundsExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useImageSize } from "../utils/image-utils";
 import { LeafletSVG } from "../components/LeafletSVG";
 import { useNavigate, useParams } from "react-router-dom";
+
+const pointsOfInterests = {
+  CoffeShop: {
+    label: "Coffee Shop",
+    icon: MarkerCoffee,
+  },
+  Resturant: {
+    label: "Resturant",
+    icon: MarkerResturant,
+  },
+  RestRoom: {
+    label: "Public Toilet",
+    icon: MarkerRestroom,
+  },
+} as const;
 
 type PoIType = {
   x: number;
@@ -25,6 +46,12 @@ type PoIType = {
   displayName?: string;
   displayImage?: string;
   stars: number;
+  ratingCount?: string;
+  type: string;
+  price?: string;
+  overview?: string;
+  hours?: string;
+  phone?: string;
 };
 type TrailType = {
   x: number;
@@ -34,6 +61,7 @@ type TrailType = {
   svg: any;
   zoomMult?: number;
 };
+
 type AreaType = {
   x: number;
   y: number;
@@ -105,32 +133,56 @@ const AREAS: AreasType = {
       {
         x: 366.669,
         y: 267.076,
-        icon: "",
+        icon: pointsOfInterests.CoffeShop.icon,
         displayName: "Costa Coffee",
         displayImage: PoICostaCoffee,
         stars: 5,
+        ratingCount: "12",
+        type: pointsOfInterests.CoffeShop.label,
+        price: "SAR 20 - 40",
+        overview:
+          "Costa Coffee is a relaxing stop for drinks and light snacks with a comfortable seating area.",
+        hours: "8:00 AM - 12:00 AM",
+        phone: "+966 12 652 7923",
       },
       {
         x: 593.382,
         y: 341.109,
-        icon: "",
-        displayName: "Costa Coffee",
-        displayImage: PoICostaCoffee,
+        icon: pointsOfInterests.RestRoom.icon,
+        displayName: "Public Toilet",
+        displayImage: publicToilet,
         stars: 3.5,
+        ratingCount: "20",
+        type: pointsOfInterests.RestRoom.label,
+        price: "Free",
+        overview:
+          "Clean public restroom located near the main walking path for quick and convenient access.",
+        hours: "Open 24 Hours",
+        phone: "",
       },
       {
         x: 425.778,
         y: 299.158,
-        icon: "",
-        displayName: "Costa Coffee",
-        displayImage: PoICostaCoffee,
+        icon: pointsOfInterests.Resturant.icon,
+        displayName: "alRomansiah",
+        displayImage: alromansiah,
         stars: 1,
+        ratingCount: "32",
+        type: pointsOfInterests.Resturant.label,
+        price: "SAR 5 - 50",
+        overview:
+          "Traditional dining spot offering a local menu and indoor seating for families and groups.",
+        hours: "10:30 AM - 1:30 AM",
+        phone: "+966 56 910 2300",
       },
     ],
   },
 };
 
 export default function MapLayout() {
+  const { open, onOpen, onClose } = useDisclosure();
+  const [selectedPoi, setSelectedPoi] = useState<PoIType | null>(null);
+
   const navigate = useNavigate();
   const { area } = useParams();
 
@@ -236,7 +288,7 @@ export default function MapLayout() {
                   key={i}
                   position={[(size?.h ?? 0) - subValue.y, subValue.x]}
                   icon={L.icon({
-                    iconUrl: MarkerCoffee,
+                    iconUrl: subValue.icon,
                     iconSize: [30, 30],
                     popupAnchor: [0, -15],
                   })}
@@ -250,7 +302,10 @@ export default function MapLayout() {
                         gap: "1em",
                         width: "12em",
                       }}
-                      onClick={() => console.log("CLICL")}
+                      onClick={() => {
+                        setSelectedPoi(subValue);
+                        onOpen();
+                      }}
                     >
                       <img
                         src={subValue.displayImage}
@@ -277,6 +332,7 @@ export default function MapLayout() {
           </>
         )}
       </MapContainer>
+      <PoIDrawer open={open} onClose={onClose} poi={selectedPoi} />
     </div>
   );
 }
