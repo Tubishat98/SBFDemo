@@ -19,7 +19,7 @@ const RegisterNamePage = () => {
       <Span fontSize="32px" lineHeight="40px" color="black">
         Hello!
       </Span>
-      <Span fontSize="18px" lineHeight="24px" color="#525866">
+      <Span fontSize="18px" lineHeight="24px" color="#525866" pt={2}>
         What Should We call you?
       </Span>
 
