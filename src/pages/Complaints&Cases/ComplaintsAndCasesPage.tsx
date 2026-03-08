@@ -2,7 +2,7 @@ import HeaderNavBar from "../../components/HeaderNavBar";
 import { useNavigate } from "react-router-dom";
 import { Box } from "@chakra-ui/react";
 import ServiceDetails from "./ComplaintsComponents/ServiceDetails";
-import YourCases from "./ComplaintsComponents/YourCases";
+import ListOfCases from "./ComplaintsComponents/ListOfCases";
 
 const ComplaintsAndCasesPage = () => {
   const navigate = useNavigate();
@@ -28,7 +28,7 @@ const ComplaintsAndCasesPage = () => {
   };
 
   const onBack = () => {
-    navigate("/");
+    navigate("/home");
   };
 
   return (
@@ -46,12 +46,17 @@ const ComplaintsAndCasesPage = () => {
         <ServiceDetails />
 
         {/* Your cases */}
-        <YourCases cases={userCases} />
-        {/* {userCases.map((caseItem) => (
-        <div key={caseItem.id}>
-          <h3>{caseItem.title}</h3>
-        </div>
-      ))} */}
+        {userCases && userCases.length > 0 ? (
+          <ListOfCases cases={userCases} />
+        ) : (
+          <Box
+            p={"16px"}
+            mb={"10px"}
+            textAlign={"center"}
+          >
+            You have no open cases
+          </Box>
+        )}
       </Box>
     </>
   );
