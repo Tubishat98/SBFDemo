@@ -61,7 +61,7 @@ const MapIcon = ({ active }: { active: boolean }) => (
   </svg>
 );
 
-export default function BottomNav() {
+export default function NavBar() {
   return (
     <nav className="bn-wrap">
       <div className="bn-bar">
