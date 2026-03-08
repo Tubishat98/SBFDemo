@@ -23,7 +23,7 @@ export default function NotFoundPage() {
 
       <SbfButton variant={"primary"} onClick={() => nav("/home")}>
         Go to Home
-      </SbfButton>c
+      </SbfButton>
     </Flex>
   );
 }
