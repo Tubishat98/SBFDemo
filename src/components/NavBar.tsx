@@ -20,13 +20,13 @@ const MailIcon = ({ active }: { active: boolean }) => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
     <path
       d="M4 6h16v12H4V6Z"
-      stroke="currentColor"
+      stroke={active ? "currentColor" : "currentColor"}
       strokeWidth="2"
       strokeLinejoin="round"
     />
     <path
       d="M4 7l8 6 8-6"
-      stroke="currentColor"
+      stroke={active ? "currentColor" : "currentColor"}
       strokeWidth="2"
       strokeLinejoin="round"
     />
@@ -37,7 +37,7 @@ const FolderIcon = ({ active }: { active: boolean }) => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
     <path
       d="M3 7a2 2 0 0 1 2-2h5l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"
-      stroke="currentColor"
+      stroke={active ? "currentColor" : "currentColor"}
       strokeWidth="2"
       strokeLinejoin="round"
     />
@@ -48,7 +48,7 @@ const MapIcon = ({ active }: { active: boolean }) => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
     <path
       d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Z"
-      stroke="currentColor"
+      stroke={active ? "currentColor" : "currentColor"}
       strokeWidth="2"
       strokeLinejoin="round"
     />
