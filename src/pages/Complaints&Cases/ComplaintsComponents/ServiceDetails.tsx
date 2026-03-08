@@ -3,7 +3,7 @@ import complain from "../../../assets/images/complain.svg";
 import { LuClock3 } from "react-icons/lu";
 const ServiceDetails = () => {
     return (
-        <Box backgroundColor={'#E8E8E8'} borderRadius={'20px'} p={'16px'}>
+        <Box backgroundColor={'#E8E8E8'} borderRadius={'20px'} p={'16px'} mb={'23px'}>
             <Stack direction={"row"}>
                 <Image src={complain} alt="Service Image" boxSize={"71px"} />
                 <Stack ps={'20px'}>
