@@ -116,6 +116,7 @@ export default function MapLayout() {
         bounds={bounds}
         style={{ height: "100vh", width: "100%" }}
         maxBounds={widerBounds}
+        attributionControl={false}
         maxBoundsViscosity={1.0}
         minZoom={-2}
         maxZoom={2}
