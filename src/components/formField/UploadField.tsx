@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Box, Button, Flex, Input, Text, Icon } from "@chakra-ui/react";
 import { useColorModeValue } from "../ui/color-mode";
 import { FiUploadCloud } from "react-icons/fi";

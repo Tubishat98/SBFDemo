@@ -11,7 +11,6 @@ body {
   max-height: 100vh;
 }
 
-
 /**********************/
 /* Map Customizations */
 /**********************/
@@ -45,9 +44,9 @@ body {
       align-items: center;
       width: fit-content;
       background: white;
-      border: 1px solid #E0E0E0;
+      border: 1px solid #e0e0e0;
       border-radius: 1em;
-      box-shadow: 0px 6px 16px 0px #0000001F;
+      box-shadow: 0px 6px 16px 0px #0000001f;
 
       .poi-avatar {
         width: 3em !important;
@@ -63,6 +62,153 @@ body {
         font-weight: 600;
       }
     }
-
   }
+}
+.bn-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #eee;
+  z-index: 999;
+}
+
+.bn-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bn-item {
+  height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0 12px;
+  text-decoration: none;
+  color: #444;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.bn-item.active {
+  background: #f4f4f4;
+}
+.bn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bn-ico svg {
+  display: block;
+}
+.bn-label {
+  margin-left: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+}
+.bn-mutedColor {
+  color: #666;
+}
+.bn-activeColor {
+  color: #00b9c7;
+}
+.bn-mapActive {
+  color: #ff6a4d;
+}
+
+/* avatar */
+.bn-avatarWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bn-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  object-fit: cover;
+}
+.bn-avatar.ring {
+  border: 2px solid #f2b400;
+  padding: 2px;
+  background: #fff;
+}
+/* src/styles/fonts.css */
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro-Text-Ultralight.otf") format("opentype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro-Text-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro-Text-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro-Text-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro-Text-Semibold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro-Text-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SF Pro";
+  src: url("/fonts/SF-Pro-Text-Heavy.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  font-family:
+    "SF Pro",
+    -apple-system,
+    system-ui,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
 }
