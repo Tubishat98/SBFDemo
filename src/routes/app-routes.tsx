@@ -14,6 +14,7 @@ import AuthLayout from "../layout/auth-layout";
 import ComplaintsAndCasesPage from "../pages/Complaints&Cases/ComplaintsAndCasesPage";
 import NewCasePage from "../pages/Complaints&Cases/NewCasePage";
 import NotFoundPage from "../pages/NotFoundPage";
+import ProfilePage from "../pages/Profile/ProfilePage";
 
 export default function ApplicationRoutes() {
   const routes = createBrowserRouter([
@@ -78,6 +79,10 @@ export default function ApplicationRoutes() {
         {
           path: "/new-case-request",
           element: <NewCasePage />,
+        },
+        {
+          path: "/profile",
+          element: <ProfilePage />,
         },
         { path: "*", element: <NotFoundPage /> },
       ],
