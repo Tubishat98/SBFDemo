@@ -17,7 +17,6 @@ import "leaflet/dist/leaflet.css";
 import { useImageSize } from "../utils/image-utils";
 import { LeafletSVG } from "../components/LeafletSVG";
 import { useNavigate, useParams } from "react-router-dom";
-import BottomNav from "../components/NavBar";
 
 type PoIType = {
   x: number;
@@ -173,12 +172,12 @@ export default function MapLayout() {
   if (!bounds || !widerBounds) return <div>Loading map…</div>;
 
   return (
-    <div id="interactiveMap">
+    <div id="interactiveMap" style={{ height: "100%", width: "100%" }}>
       <MapContainer
         ref={mapRef}
         crs={L.CRS.Simple}
         bounds={bounds}
-        style={{ height: "100vh", width: "100%" }}
+        style={{ height: "100%", width: "100%" }}
         maxBounds={widerBounds}
         attributionControl={false}
         maxBoundsViscosity={1.0}
@@ -278,7 +277,6 @@ export default function MapLayout() {
           </>
         )}
       </MapContainer>
-      <BottomNav />
     </div>
   );
 }
