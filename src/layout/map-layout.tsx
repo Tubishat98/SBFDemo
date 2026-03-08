@@ -32,7 +32,9 @@ type TrailType = {
   w: number;
   h: number;
   svg: any;
-  zoomMult?: number;
+  displayName?: string;
+  lengthInM?: number;
+  facilities?: number[];
 };
 type AreaType = {
   x: number;
@@ -85,6 +87,9 @@ const AREAS: AreasType = {
         w: 251.416,
         h: 89.138,
         svg: MapOutlineWadiHanifa1,
+        displayName: "Cycling Trail",
+        lengthInM: 3500,
+        facilities: [0, 1, 2],
       },
       {
         x: 593.382,
@@ -92,6 +97,9 @@ const AREAS: AreasType = {
         w: 126.172,
         h: 85.155,
         svg: MapOutlineWadiHanifa2,
+        displayName: "Riding Trail",
+        lengthInM: 3500,
+        facilities: [1],
       },
       {
         x: 425.778,
@@ -99,13 +107,16 @@ const AREAS: AreasType = {
         w: 163.395,
         h: 99.488,
         svg: MapOutlineWadiHanifa3,
+        displayName: "Cycling Trail",
+        lengthInM: 3500,
+        facilities: [2],
       },
     ],
     pointsOfInterest: [
       {
         x: 366.669,
         y: 267.076,
-        icon: "",
+        icon: MarkerCoffee,
         displayName: "Costa Coffee",
         displayImage: PoICostaCoffee,
         stars: 5,
@@ -113,7 +124,7 @@ const AREAS: AreasType = {
       {
         x: 593.382,
         y: 341.109,
-        icon: "",
+        icon: MarkerCoffee,
         displayName: "Costa Coffee",
         displayImage: PoICostaCoffee,
         stars: 3.5,
@@ -121,7 +132,7 @@ const AREAS: AreasType = {
       {
         x: 425.778,
         y: 299.158,
-        icon: "",
+        icon: MarkerCoffee,
         displayName: "Costa Coffee",
         displayImage: PoICostaCoffee,
         stars: 1,
@@ -135,6 +146,7 @@ export default function MapLayout() {
   const { area } = useParams();
 
   const mapRef = useRef<L.Map>(null);
+  const markerById = useRef(new Map<string, L.Marker<any>>());
 
   const imageUrl = MapImage;
   const { size, error } = useImageSize(imageUrl);
@@ -211,10 +223,10 @@ export default function MapLayout() {
                   icon={L.divIcon({
                     className: "poi-divicon",
                     html: `
-                  <div class="poi-chip">
-                    <img class="poi-avatar" src="${value.displayImage}" />
-                    <span class="poi-text">${value.displayName}</span>
-                  </div>`,
+                    <div class="poi-chip">
+                      <img class="poi-avatar" src="${value.displayImage}" />
+                      <span class="poi-text">${value.displayName}</span>
+                    </div>`,
                     iconAnchor: [100, 40], // adjust to position the chip relative to the coordinate
                   })}
                   interactive={false}
@@ -230,13 +242,15 @@ export default function MapLayout() {
                 <LeafletSVG {...subValue} key={i} canvasH={size?.h ?? 0} />
               );
             })}
-            {AREAS[area]?.pointsOfInterest?.map((subValue, i) => {
+            {AREAS[area]?.pointsOfInterest?.map((poi, i) => {
+              const markerId = `${poi.displayName}-${poi.x}-${poi.y}`;
               return (
                 <Marker
                   key={i}
-                  position={[(size?.h ?? 0) - subValue.y, subValue.x]}
+                  ref={(m) => { m ? markerById.current.set(markerId, m) : markerById.current.delete(markerId) }}
+                  position={[(size?.h ?? 0) - poi.y, poi.x]}
                   icon={L.icon({
-                    iconUrl: MarkerCoffee,
+                    iconUrl: poi.icon,
                     iconSize: [30, 30],
                     popupAnchor: [0, -15],
                   })}
@@ -253,7 +267,7 @@ export default function MapLayout() {
                       onClick={() => console.log("CLICL")}
                     >
                       <img
-                        src={subValue.displayImage}
+                        src={poi.displayImage}
                         style={{
                           width: "3em",
                           height: "3em",
@@ -262,11 +276,11 @@ export default function MapLayout() {
                       />
                       <div>
                         <span style={{ whiteSpace: "nowrap" }}>
-                          {subValue.displayName}
+                          {poi.displayName}
                         </span>
                         <br />
                         <span style={{ whiteSpace: "nowrap" }}>
-                          Stars: {subValue.stars}
+                          Stars: {poi.stars}
                         </span>
                       </div>
                     </div>
@@ -277,6 +291,40 @@ export default function MapLayout() {
           </>
         )}
       </MapContainer>
+      {area && (
+        <div style={{ position: "absolute", inset: "1em", bottom: "5em", zIndex: 1000, pointerEvents: "none", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "0.5em" }}>
+          {AREAS[area]?.trails?.map((trail, i) => {
+            const areaData = AREAS[area];
+            const pointsOfInterest = areaData.pointsOfInterest;
+            const facilities = trail.facilities ?? [];
+            return (
+              <div key={i} style={{ display: "flex", gap: "1em", pointerEvents: "auto", background: "white", padding: "1em", borderRadius: "1.5em", boxShadow: "0 6px 20px rgba(0,0,0,0.15)" }}>
+                <div style={{ color: "white", backgroundColor: "red", width: "1.5em", height: "1.5em", borderRadius: "100em", textAlign: "center", alignSelf: "flex-start" }}>{i + 1}</div>
+                <div style={{ flexGrow: 1 }}>
+                  <div>{trail.displayName}</div>
+                  <div style={{ fontSize: "14px" }}>{(trail.lengthInM ?? 0) / 1000} KM</div>
+                </div>
+                <div>
+                  <div style={{ fontSize: "14px" }}>Facilities on trail</div>
+                  <div style={{ display: "flex", height: "2em" }}>
+                    {facilities.map(fi => {
+                      const poi = pointsOfInterest?.[fi];
+                      if (!poi) return null;
+                      return (
+                        <img key={fi} src={pointsOfInterest[fi].icon} onClick={() => {
+                          const markerId = `${poi.displayName}-${poi.x}-${poi.y}`;
+                          markerById.current.get(markerId)?.openPopup();
+                        }} />
+                      );
+                    }
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
