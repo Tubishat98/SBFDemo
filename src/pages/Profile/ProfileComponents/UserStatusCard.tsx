@@ -33,7 +33,7 @@ const UserStatusCard = (props: UserStatusCardProps) => {
           border={"3px solid #FBBC05"}
         />
         <Stack p={"9px"}>
-          <Text fontWeight={"590px"}>Hydration Champion!</Text>
+          <Text fontWeight={"590"} fontSize={'12px'}>Hydration Champion!</Text>
           <HStack>
             <Image src={icon1} />
             <Image src={icon2} />
