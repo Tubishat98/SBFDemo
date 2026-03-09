@@ -3,9 +3,10 @@ import { Box, Stack, Text } from "@chakra-ui/react";
 import "slick-carousel/slick/slick-theme.css";
 import "slick-carousel/slick/slick.css";
 import ContentCard from "./ContentCard";
+import TicketCard from "./TicketCard";
 
 const CardsSlider = (props: any) => {
-  const { title = "recomded", data = [] } = props;
+  const { title = "recomded", data = [], type = "content" } = props;
 
   const settings = {
     infinite: false,
@@ -32,11 +33,7 @@ const CardsSlider = (props: any) => {
   };
 
   return (
-    <Box
-      maxW={"100%"}
-      overflowX={"hidden"}
-      mb={'23px'}
-    >
+    <Box maxW={"100%"} overflowX={"hidden"} mb={"23px"}>
       <Stack mb={"24px"}>
         <Text fontSize={"17px"} fontWeight={"590"}>
           {title}
@@ -44,14 +41,14 @@ const CardsSlider = (props: any) => {
       </Stack>
 
       <div className={"product-slider-container"}>
-       <Slider {...settings}>
-          {data.map((item: any) => (
-            <Box
-              key={item.id}
-              p={2}
-              w={"100%"}
-            >
-              <ContentCard data={item} />
+        <Slider {...settings}>
+          {data.map((item: any, index:number) => (
+            <Box key={index} p={2} w={"100%"}>
+              {type === "ticket" ? (
+                <TicketCard {...item} />
+              ) : (
+                <ContentCard data={item} />
+              )}
             </Box>
           ))}
         </Slider>

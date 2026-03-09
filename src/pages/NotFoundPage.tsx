@@ -1,5 +1,6 @@
-import { Button, Flex, Text } from "@chakra-ui/react";
+import { Flex, Text } from "@chakra-ui/react";
 import { useNavigate } from "react-router-dom";
+import { SbfButton } from "../components/SbfButton";
 
 export default function NotFoundPage() {
   const nav = useNavigate();
@@ -20,9 +21,9 @@ export default function NotFoundPage() {
         Sorry, the page you’re looking for doesn’t exist.
       </Text>
 
-      <Button colorScheme="teal" onClick={() => nav("/home")}>
+      <SbfButton variant={"primary"} onClick={() => nav("/home")}>
         Go to Home
-      </Button>
+      </SbfButton>
     </Flex>
   );
 }
