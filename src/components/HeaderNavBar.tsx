@@ -8,13 +8,14 @@ interface HeaderNavBarProps {
   title?: string;
   action?: "add" | "menu";
   onAdd?: () => void;
+  mb?: string;
 }
 
 const HeaderNavBar = (props: HeaderNavBarProps) => {
-  const { onBack, title = "", action = "", onAdd } = props;
+  const { onBack, title = "", action = "", onAdd ,mb='32px'} = props;
 
   return (
-    <HStack w={"100%"} justifyContent={"space-between"} pt={"60px"} px='12px' mb={"32px"}>
+    <HStack w={"100%"} justifyContent={"space-between"} pt={"60px"} px='12px' mb={mb}>
       <HStack w={"100%"}>
         {onBack && (
           <IconButton
@@ -26,7 +27,7 @@ const HeaderNavBar = (props: HeaderNavBarProps) => {
           </IconButton>
         )}
 
-        <Text textAlign={"start"} fontWeight={"590"} fontSize={"20px"}>
+        <Text textAlign={"start"} fontWeight={"590"} fontSize={"20px"} ps={onBack ? "0" : "8px"}>
           {title}
         </Text>
       </HStack>
