@@ -317,7 +317,7 @@ export default function MapLayout() {
                         width: "12em",
                       }}
                       onClick={() => {
-                        setSelectedPoi(subValue);
+                        setSelectedPoi(poi);
                         onOpen();
                       }}
                     >
