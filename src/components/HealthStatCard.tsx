@@ -14,7 +14,7 @@ const MiniBars = ({
       {bars.map((height, index) => (
         <Box
           key={index}
-          w="12px"
+          w="10px"
           h={`${height}px`}
           borderRadius="3px"
           bg={index === bars.length - 1 ? "white" : color}
@@ -34,7 +34,7 @@ const HeartBars = ({ bars = [38, 52, 34, 24] }: HeartBarsProps) => {
       {bars.map((height, index) => (
         <Box
           key={index}
-          w={index === bars.length - 1 ? "14px" : "12px"}
+          w={index === bars.length - 1 ? "12px" : "10px"}
           h={`${height}px`}
           borderRadius="3px"
           bg={index === bars.length - 1 ? "whiteAlpha.700" : "whiteAlpha.500"}
@@ -79,13 +79,13 @@ const HealthStatCard = ({
     <Box
       bg={bg}
       borderRadius="32px"
-      px="8"
+      px="5"
       py="3"
       h={"150px"}
       display="flex"
       flexDirection="column"
       justifyContent="space-between"
-      boxShadow="0 18px 35px rgba(0,0,0,0.28)"
+      boxShadow="0 6px 16px #0000001F"
     >
       <Text color="white" fontSize="15px" lineHeight={"22px"} fontWeight="600">
         {title}

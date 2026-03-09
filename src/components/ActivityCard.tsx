@@ -12,45 +12,76 @@ type ActivityCardProps = {
   items: ActivityItem[];
 };
 
-const ActivityRings = () => {
+type ActivityRingsProps = {
+  move: number;
+  moveGoal: number;
+  exercise: number;
+  exerciseGoal: number;
+  stand: number;
+  standGoal: number;
+};
+
+const ActivityRings = ({
+  move,
+  moveGoal,
+  exercise,
+  exerciseGoal,
+  stand,
+  standGoal,
+}: ActivityRingsProps) => {
+  const size = 72;
+  const stroke = 6;
+  const center = size / 2;
+
+  const rings = [
+    {
+      radius: 30,
+      color: "#F36C52",
+      progress: Math.min(move / moveGoal, 1),
+    },
+    {
+      radius: 22,
+      color: "#51AA4F",
+      progress: Math.min(exercise / exerciseGoal, 1),
+    },
+    {
+      radius: 14,
+      color: "#00B6C9",
+      progress: Math.min(stand / standGoal, 1),
+    },
+  ];
+
   return (
-    <Box position="relative" w="110px" h="110px">
-      <Box
-        position="absolute"
-        inset="0"
-        borderRadius="full"
-        border="10px solid transparent"
-        borderTopColor="#EF6B4C"
-        borderRightColor="#EF6B4C"
-        borderBottomColor="#EF6B4C"
-        transform="rotate(18deg)"
-      />
-      <Box
-        position="absolute"
-        top="12px"
-        left="12px"
-        right="12px"
-        bottom="12px"
-        borderRadius="full"
-        border="10px solid transparent"
-        borderTopColor="#46A84A"
-        borderRightColor="#46A84A"
-        borderBottomColor="#46A84A"
-        transform="rotate(30deg)"
-      />
-      <Box
-        position="absolute"
-        top="24px"
-        left="24px"
-        right="24px"
-        bottom="24px"
-        borderRadius="full"
-        border="10px solid transparent"
-        borderTopColor="#12ABC3"
-        borderLeftColor="#12ABC3"
-        borderBottomColor="#12ABC3"
-        transform="rotate(-20deg)"
-      />
+    <Box w={`${size}px`} h={`${size}px`}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+        {rings.map((ring, index) => {
+          const circumference = 2 * Math.PI * ring.radius;
+          const dashOffset = circumference * (1 - ring.progress);
+
+          return (
+            <g key={index} transform={`rotate(-90 ${center} ${center})`}>
+              <circle
+                cx={center}
+                cy={center}
+                r={ring.radius}
+                fill="none"
+                strokeWidth={stroke}
+              />
+              <circle
+                cx={center}
+                cy={center}
+                r={ring.radius}
+                fill="none"
+                stroke={ring.color}
+                strokeWidth={stroke}
+                strokeLinecap="round"
+                strokeDasharray={circumference}
+                strokeDashoffset={dashOffset}
+              />
+            </g>
+          );
+        })}
+      </svg>
     </Box>
   );
 };
@@ -60,45 +91,67 @@ const ActivityCard = ({ title = "Activity", items }: ActivityCardProps) => {
     <Box
       bg="#F4F4F4"
       borderRadius="32px"
-      px="8"
-      py="7"
-      minH="245px"
+      px="5"
+      py="3"
+      h={"150px"}
       display="flex"
       flexDirection="column"
       justifyContent="space-between"
-      boxShadow="0 18px 35px rgba(0,0,0,0.28)"
+      boxShadow="0 6px 16px #0000001F"
     >
-      <Text color="black" fontSize="2xl" fontWeight="800">
+      <Text
+        color="#000000"
+        fontSize="15px"
+        lineHeight={"22px"}
+        fontWeight="600"
+      >
         {title}
       </Text>
 
-      <HStack justify="space-between" align="end" gap="6">
-        <HStack gap="8" align="end" flex="1" flexWrap="wrap">
+      <HStack justify="space-between" align="center" gap="6">
+        <HStack align="end" flex="1" flexWrap="wrap" gap={3}>
           {items.map((item, index) => (
             <VStack key={index} align="start" gap="1">
-              <Text color="#596070" fontSize="16px" fontWeight="600">
+              <Text
+                color="#525866"
+                fontSize="12px"
+                lineHeight="14px"
+                fontWeight="600"
+              >
                 {item.label}
               </Text>
 
               <HStack gap="1.5" align="end">
                 <Text
                   color={item.color}
-                  fontSize="64px"
-                  lineHeight="0.9"
-                  fontWeight="700"
+                  fontSize="32px"
+                  lineHeight="32px"
+                  fontWeight="600"
                 >
                   {item.value}
                 </Text>
-                <Text color="#596070" fontSize="22px" fontWeight="500" mb="2">
+                <Text
+                  color="#525866"
+                  fontSize="15px"
+                  lineHeight={"22px"}
+                  fontWeight="500"
+                  mt="auto"
+                >
                   {item.unit}
                 </Text>
               </HStack>
             </VStack>
           ))}
         </HStack>
-
-        <Box flexShrink={0}>
-          <ActivityRings />
+        <Box pb={3}>
+          <ActivityRings
+            move={Number(items[0]?.value ?? 0)}
+            moveGoal={1200}
+            exercise={Number(items[1]?.value ?? 0)}
+            exerciseGoal={15}
+            stand={Number(items[2]?.value ?? 0)}
+            standGoal={6}
+          />
         </Box>
       </HStack>
     </Box>
