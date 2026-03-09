@@ -227,24 +227,32 @@ export default function MapLayout() {
     if (area) {
       const a = AREAS[area];
       const zoomMult = a.zoomMult ?? 1;
+      const verticalAdjust = (a.trails?.length ?? 0) * 30;
       mapRef.current?.flyToBounds([
-        [(size?.h ?? 0) - a.y * zoomMult, a.x * zoomMult],
-        [(size?.h ?? 0) - (a.y + a.h) / zoomMult, (a.x + a.w) / zoomMult],
+        [(size?.h ?? 0) - (a.y * zoomMult) - verticalAdjust, a.x * zoomMult],
+        [(size?.h ?? 0) - ((a.y + a.h) / zoomMult) - verticalAdjust, (a.x + a.w) / zoomMult],
       ]);
     } else if (bounds) {
       mapRef.current?.flyToBounds(bounds);
+      setTimeout(() => mapRef.current?.flyToBounds(bounds, {duration: 1}), 100);
     }
   }, [area, bounds]);
 
   if (error) return <div>{error}</div>;
   if (!bounds || !widerBounds) return <div>Loading map…</div>;
 
+  const zoomIn = 10;
+  const translX = 1000;
+  const translY = -2000;
   return (
     <div id="interactiveMap" style={{ height: "100%", width: "100%", position: "relative" }}>
       <MapContainer
         ref={mapRef}
         crs={L.CRS.Simple}
-        bounds={bounds}
+        bounds={[
+          [0-zoomIn+translY,0-zoomIn+translX],
+          [850+zoomIn+translY,786+zoomIn+translX],
+        ]}
         style={{ height: "100%", width: "100%" }}
         maxBounds={widerBounds}
         attributionControl={false}
