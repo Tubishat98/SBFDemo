@@ -16,7 +16,7 @@ import alromansiah from "../assets/images/map-page/alromansiah.png";
 import publicToilet from "../assets/images/map-page/public-toilet.png";
 import { MapContainer, ImageOverlay, Marker, Popup } from "react-leaflet";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useDisclosure } from "@chakra-ui/react";
+import { RatingGroup, useDisclosure } from "@chakra-ui/react";
 import PoIDrawer from "../components/PoiDrawer";
 import L, { type LatLngBoundsExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -60,6 +60,7 @@ type TrailType = {
   h: number;
   svg: any;
   displayName?: string;
+  displayColor?: string;
   lengthInM?: number;
   facilities?: number[];
 };
@@ -116,6 +117,7 @@ const AREAS: AreasType = {
         h: 89.138,
         svg: MapOutlineWadiHanifa1,
         displayName: "Cycling Trail",
+        displayColor: "#FF5231",
         lengthInM: 3500,
         facilities: [0, 1, 2],
       },
@@ -126,6 +128,7 @@ const AREAS: AreasType = {
         h: 85.155,
         svg: MapOutlineWadiHanifa2,
         displayName: "Riding Trail",
+        displayColor: "#00B6C9",
         lengthInM: 3500,
         facilities: [1],
       },
@@ -136,6 +139,7 @@ const AREAS: AreasType = {
         h: 99.488,
         svg: MapOutlineWadiHanifa3,
         displayName: "Cycling Trail",
+        displayColor: "#CFBA52",
         lengthInM: 3500,
         facilities: [2],
       },
@@ -147,7 +151,7 @@ const AREAS: AreasType = {
         icon: pointsOfInterests.CoffeShop.icon,
         displayName: "Costa Coffee",
         displayImage: PoICostaCoffee,
-        stars: 5,
+        stars: 4.5,
         ratingCount: "12",
         type: pointsOfInterests.CoffeShop.label,
         price: "SAR 20 - 40",
@@ -162,7 +166,7 @@ const AREAS: AreasType = {
         icon: pointsOfInterests.RestRoom.icon,
         displayName: "Public Toilet",
         displayImage: publicToilet,
-        stars: 3.5,
+        stars: 4,
         ratingCount: "20",
         type: pointsOfInterests.RestRoom.label,
         price: "Free",
@@ -175,9 +179,9 @@ const AREAS: AreasType = {
         x: 425.778,
         y: 299.158,
         icon: pointsOfInterests.Resturant.icon,
-        displayName: "alRomansiah",
+        displayName: "Al Romansiah",
         displayImage: alromansiah,
-        stars: 1,
+        stars: 5,
         ratingCount: "32",
         type: pointsOfInterests.Resturant.label,
         price: "SAR 5 - 50",
@@ -335,7 +339,16 @@ export default function MapLayout() {
                         </span>
                         <br />
                         <span style={{ whiteSpace: "nowrap" }}>
-                          Stars: {poi.stars}
+                          <RatingGroup.Root
+                            readOnly
+                            count={5}
+                            value={poi?.stars}
+                            size="sm"
+                            colorPalette={"yellow"}
+                          >
+                            <RatingGroup.HiddenInput />
+                            <RatingGroup.Control />
+                          </RatingGroup.Root>
                         </span>
                       </div>
                     </div>
@@ -354,7 +367,7 @@ export default function MapLayout() {
             const facilities = trail.facilities ?? [];
             return (
               <div key={i} style={{ display: "flex", gap: "1em", pointerEvents: "auto", background: "white", padding: "1em", borderRadius: "1.5em", boxShadow: "0 6px 20px rgba(0,0,0,0.15)" }}>
-                <div style={{ color: "white", backgroundColor: "red", width: "1.5em", height: "1.5em", borderRadius: "100em", textAlign: "center", alignSelf: "flex-start" }}>{i + 1}</div>
+                <div style={{ color: "white", backgroundColor: trail.displayColor, width: "1.5em", height: "1.5em", borderRadius: "100em", textAlign: "center", alignSelf: "flex-start" }}>{i + 1}</div>
                 <div style={{ flexGrow: 1 }}>
                   <div>{trail.displayName}</div>
                   <div style={{ fontSize: "14px" }}>{(trail.lengthInM ?? 0) / 1000} KM</div>
