@@ -89,7 +89,7 @@ const TicketCard = ({
                 <Text as="span" fontWeight="700">
                   When:
                 </Text>{" "}
-                <Text as="span" fontWeight="600">
+                <Text as="span" fontWeight="400">
                   {date}
                 </Text>
               </Text>
@@ -98,7 +98,7 @@ const TicketCard = ({
                 <Text as="span" fontWeight="700">
                   Where:
                 </Text>{" "}
-                <Text as="span" fontWeight="600">
+                <Text as="span" fontWeight="400">
                   {location}
                 </Text>
               </Text>

@@ -6,7 +6,12 @@ import ContentCard from "./ContentCard";
 import TicketCard from "./TicketCard";
 
 const CardsSlider = (props: any) => {
-  const { title = "recomded", data = [], type = "content" } = props;
+  const {
+    title = "recomded",
+    data = [],
+    type = "content",
+    titleFontSize = "17px",
+  } = props;
 
   const settings = {
     infinite: false,
@@ -35,14 +40,14 @@ const CardsSlider = (props: any) => {
   return (
     <Box maxW={"100%"} overflowX={"hidden"} mb={"23px"}>
       <Stack mb={"24px"}>
-        <Text fontSize={"17px"} fontWeight={"590"}>
+        <Text fontSize={titleFontSize} fontWeight={"590"}>
           {title}
         </Text>
       </Stack>
 
       <div className={"product-slider-container"}>
         <Slider {...settings}>
-          {data.map((item: any, index:number) => (
+          {data.map((item: any, index: number) => (
             <Box key={index} p={2} w={"100%"}>
               {type === "ticket" ? (
                 <TicketCard {...item} />
