@@ -35,6 +35,7 @@ export function MenuSelect({
           fontSize="16px"
           borderRadius="12px"
           disabled={disabled}
+          background={'#fff'}
         >
           <Text as="span" color={selected ? "inherit" : "gray.500"}>
             {selected?.label ?? placeholder}
@@ -46,7 +47,7 @@ export function MenuSelect({
       </Menu.Trigger>
 
       <Menu.Positioner>
-        <Menu.Content
+        <Menu.Content 
           w={fullWidth ? "var(--trigger-width)" : "auto"}
           borderRadius="12px"
           borderColor="#E1E4EA"

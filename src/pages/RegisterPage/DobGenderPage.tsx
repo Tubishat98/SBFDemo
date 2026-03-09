@@ -59,7 +59,7 @@ const DobGenderPage = () => {
         <Span fontSize="32px" lineHeight="40px" color="black">
           Date of Birth
         </Span>
-        <Span fontSize="18px" lineHeight="24px" color="#525866">
+        <Span fontSize="18px" lineHeight="24px" color="#525866" pt={2}>
           Let’s start with this
         </Span>
       </Flex>

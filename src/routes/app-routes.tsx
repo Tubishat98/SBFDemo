@@ -14,6 +14,7 @@ import AuthLayout from "../layout/auth-layout";
 import ComplaintsAndCasesPage from "../pages/Complaints&Cases/ComplaintsAndCasesPage";
 import NewCasePage from "../pages/Complaints&Cases/NewCasePage";
 import NotFoundPage from "../pages/NotFoundPage";
+import ProfilePage from "../pages/Profile/ProfilePage";
 
 export default function ApplicationRoutes() {
   const routes = createBrowserRouter([
@@ -61,6 +62,26 @@ export default function ApplicationRoutes() {
         {
           path: "/new-case-request",
           element: <NewCasePage />,
+        },
+        {
+          path: "/map",
+          element: <MapLayout />,
+          children: [
+            { index: true, element: <></> },
+            {
+              path: ":area",
+              element: (
+                <>
+                  <p style={{ top: "50%", left: 0 }}>iiiiiiiiii</p>
+                  <p style={{ top: "50%", right: 0 }}>jjjjjjjjjj</p>
+                </>
+              ),
+            },
+          ],
+        },
+        {
+          path: "/profile",
+          element: <ProfilePage />,
         },
         {
           path: "/map",

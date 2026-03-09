@@ -30,7 +30,7 @@ export function FormField<TValues extends Record<string, unknown>>({
 
         return (
           <Box key={f.name} w="full">
-            <Text mb="1" fontWeight="600">
+            <Text mb="1" fontWeight="510">
               {f.label} {f.required ? "*" : ""}
             </Text>
             {f.type === "text" && (
@@ -55,6 +55,9 @@ export function FormField<TValues extends Record<string, unknown>>({
                 }
                 borderRadius={"12px"}
                 borderColor={"#E1E4EA"}
+                background={'#fff'}
+                 size="lg"
+                
               />
             )}
             {f.type === "phone" && (
