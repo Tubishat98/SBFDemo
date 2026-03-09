@@ -240,7 +240,7 @@ export default function MapLayout() {
   if (!bounds || !widerBounds) return <div>Loading map…</div>;
 
   return (
-    <div id="interactiveMap" style={{ height: "100%", width: "100%" }}>
+    <div id="interactiveMap" style={{ height: "100%", width: "100%", position: "relative" }}>
       <MapContainer
         ref={mapRef}
         crs={L.CRS.Simple}
@@ -360,37 +360,39 @@ export default function MapLayout() {
         )}
       </MapContainer>
       {area && (
-        <div style={{ position: "absolute", inset: "1em", bottom: "5em", zIndex: 1000, pointerEvents: "none", display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "0.5em" }}>
-          {AREAS[area]?.trails?.map((trail, i) => {
-            const areaData = AREAS[area];
-            const pointsOfInterest = areaData.pointsOfInterest;
-            const facilities = trail.facilities ?? [];
-            return (
-              <div key={i} style={{ display: "flex", gap: "1em", pointerEvents: "auto", background: "white", padding: "1em", borderRadius: "1.5em", boxShadow: "0 6px 20px rgba(0,0,0,0.15)" }}>
-                <div style={{ color: "white", backgroundColor: trail.displayColor, width: "1.5em", height: "1.5em", borderRadius: "100em", textAlign: "center", alignSelf: "flex-start" }}>{i + 1}</div>
-                <div style={{ flexGrow: 1 }}>
-                  <div>{trail.displayName}</div>
-                  <div style={{ fontSize: "14px" }}>{(trail.lengthInM ?? 0) / 1000} KM</div>
-                </div>
-                <div>
-                  <div style={{ fontSize: "14px" }}>Facilities on trail</div>
-                  <div style={{ display: "flex", height: "2em" }}>
-                    {facilities.map(fi => {
-                      const poi = pointsOfInterest?.[fi];
-                      if (!poi) return null;
-                      return (
-                        <img key={fi} src={pointsOfInterest[fi].icon} onClick={() => {
-                          const markerId = `${poi.displayName}-${poi.x}-${poi.y}`;
-                          markerById.current.get(markerId)?.openPopup();
-                        }} />
-                      );
-                    }
-                    )}
+        <div className="trails-list-wrapper">
+          <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "0.5em", margin: "1em" }}>
+            {AREAS[area]?.trails?.map((trail, i) => {
+              const areaData = AREAS[area];
+              const pointsOfInterest = areaData.pointsOfInterest;
+              const facilities = trail.facilities ?? [];
+              return (
+                <div key={i} style={{ display: "flex", gap: "1em", pointerEvents: "auto", background: "white", padding: "1em", borderRadius: "1.5em", boxShadow: "0 6px 20px rgba(0,0,0,0.15)" }}>
+                  <div style={{ color: "white", backgroundColor: trail.displayColor, width: "1.5em", height: "1.5em", borderRadius: "100em", textAlign: "center", alignSelf: "flex-start" }}>{i + 1}</div>
+                  <div style={{ flexGrow: 1 }}>
+                    <div>{trail.displayName}</div>
+                    <div style={{ fontSize: "14px" }}>{(trail.lengthInM ?? 0) / 1000} KM</div>
+                  </div>
+                  <div>
+                    <div style={{ fontSize: "14px" }}>Facilities on trail</div>
+                    <div style={{ display: "flex", height: "2em" }}>
+                      {facilities.map(fi => {
+                        const poi = pointsOfInterest?.[fi];
+                        if (!poi) return null;
+                        return (
+                          <img key={fi} src={pointsOfInterest[fi].icon} onClick={() => {
+                            const markerId = `${poi.displayName}-${poi.x}-${poi.y}`;
+                            markerById.current.get(markerId)?.openPopup();
+                          }} />
+                        );
+                      }
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       )}
       <PoIDrawer open={open} onClose={onClose} poi={selectedPoi} />
