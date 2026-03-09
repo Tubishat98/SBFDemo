@@ -121,7 +121,12 @@ const LetsGetStarted = () => {
         <Text color={"#161616"} fontSize={"20px"} lineHeight={"20px"}>
           Do you already have an account?
         </Text>
-        <Text color={"#0052CC"} fontSize={"18px"} lineHeight={"24px"}>
+        <Text
+          color={"#0052CC"}
+          fontSize={"18px"}
+          lineHeight={"24px"}
+          onClick={() => navigate("/home")}
+        >
           Login
         </Text>
       </Flex>
