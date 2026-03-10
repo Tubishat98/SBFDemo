@@ -5,6 +5,7 @@ import qrcode from "../../assets/images/qrcode.svg";
 import redbull from "../../assets/images/redbull.png";
 import UserStatusCard from "./ProfileComponents/UserStatusCard";
 import HealthCards from "../../components/HealthCards";
+import StayInTouch from "../../components/StayInTouch";
 const ProfilePage = () => {
   const userInfo = {
     name: "John Doe",
@@ -94,6 +95,9 @@ const ProfilePage = () => {
       </Box>
       <Box px={"20px"} py={2}>
         <HealthCards stats={stats} activityItems={activityItems} />
+
+        {/* Stay in Touch  */}
+        <StayInTouch />
       </Box>
     </>
   );
