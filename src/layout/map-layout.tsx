@@ -240,7 +240,7 @@ export default function MapLayout() {
   
   useEffect(() => {
     setShowAreaMarkers(false);
-    setTimeout(() => setShowAreaMarkers(true), 1500);
+    setTimeout(() => setShowAreaMarkers(true), 800);
   }, [area]);
 
   if (error) return <div>{error}</div>;
