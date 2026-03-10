@@ -18,6 +18,20 @@ body {
   .leaflet-overlay-pane svg *:focus {
     outline: none;
   }
+  .leaflet-overlay-pane .trail-path,
+  .leaflet-marker-pane .point-of-interest {
+    transition: opacity 0.75s;
+    transition-delay: 0.4s;
+  }
+  .leaflet-marker-pane .point-of-interest {
+    transition-delay: 0.6s;
+  }
+  @starting-style {
+    .leaflet-overlay-pane .trail-path,
+    .leaflet-marker-pane .point-of-interest {
+      opacity: 0;
+    }
+  }
 
   svg.leaflet-image-layer.leaflet-interactive {
     pointer-events: none;
@@ -77,7 +91,8 @@ body {
     overflow-y: auto;
     background: linear-gradient(to top, white, transparent);
     mask-image: linear-gradient(to top, black 95%, transparent);
-    transition: opacity 0.75s, translate 0.5s;
+    transition: opacity 1s, translate 0.75s;
+    transition-delay: 0.4s;
   }
   @starting-style {
     .trails-list-wrapper {

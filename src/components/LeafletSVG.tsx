@@ -10,6 +10,7 @@ type UrbanWadiShapeProps = {
   canvasH: number,
   svg: any,
   onClick?: (e: any) => void,
+  className?: string,
 };
 
 export function LeafletSVG(props: UrbanWadiShapeProps) {
@@ -24,7 +25,7 @@ export function LeafletSVG(props: UrbanWadiShapeProps) {
   }, [canvasH]);
 
   return (
-    <SVGOverlay bounds={svgBounds} interactive>
+    <SVGOverlay className={props.className} bounds={svgBounds} interactive>
       <g>
         <SVG
           width="100%"

@@ -197,7 +197,7 @@ const AREAS: AreasType = {
 export default function MapLayout() {
   const { open, onOpen, onClose } = useDisclosure();
   const [selectedPoi, setSelectedPoi] = useState<PoIType | null>(null);
-  const [showAreaMarkers, setShowAreaMarkers] = useState<boolean>(false);
+  const [showMapItems, setShowMapItems] = useState<boolean>(false);
 
   const navigate = useNavigate();
   const { area } = useParams();
@@ -232,16 +232,16 @@ export default function MapLayout() {
       setTimeout(() => mapRef.current?.flyToBounds([
         [(size?.h ?? 0) - (a.y * zoomMult) - verticalAdjust, a.x * zoomMult],
         [(size?.h ?? 0) - ((a.y + a.h) / zoomMult) - verticalAdjust, (a.x + a.w) / zoomMult],
-      ], {duration: 1}), 100);
+      ], {duration: 0.6}), 100);
     } else if (bounds) {
       onClose();
-      setTimeout(() => mapRef.current?.flyToBounds(bounds, {duration: 1}), 100);
+      setTimeout(() => mapRef.current?.flyToBounds(bounds, {duration: 0.6}), 100);
     }
   }, [area, bounds]);
   
   useEffect(() => {
-    setShowAreaMarkers(false);
-    setTimeout(() => setShowAreaMarkers(true), 800);
+    setShowMapItems(false);
+    setTimeout(() => setShowMapItems(true), 300);
   }, [area]);
 
   if (error) return <div>{error}</div>;
@@ -282,7 +282,7 @@ export default function MapLayout() {
                 />
               );
             })}
-            {showAreaMarkers && Object.entries(AREAS).map(([area, value]) => {
+            {showMapItems && Object.entries(AREAS).map(([area, value]) => {
               return (
                 <Marker
                   key={`${area}-marker`}
@@ -309,7 +309,7 @@ export default function MapLayout() {
             <LeafletSVG {...AREAS[area]} key={area} canvasH={size?.h ?? 0} />
             {AREAS[area]?.trails?.map((subValue, i) => {
               return (
-                <LeafletSVG {...subValue} key={i} canvasH={size?.h ?? 0} />
+                <LeafletSVG {...subValue} key={i} className="trail-path" canvasH={size?.h ?? 0} />
               );
             })}
             {AREAS[area]?.pointsOfInterest?.map((poi, i) => {
@@ -323,6 +323,7 @@ export default function MapLayout() {
                     iconUrl: poi.icon,
                     iconSize: [30, 30],
                     popupAnchor: [0, -15],
+                    className: "point-of-interest"
                   })}
                 >
                   <Popup>
