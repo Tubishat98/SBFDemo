@@ -6,25 +6,10 @@ import redbull from "../../assets/images/redbull.png";
 import UserStatusCard from "./ProfileComponents/UserStatusCard";
 import HealthCards from "../../components/HealthCards";
 import StayInTouch from "../../components/StayInTouch";
+import { useUser } from "../../context/UserContext";
+
 const ProfilePage = () => {
-  const userInfo = {
-    name: "John Doe",
-    email: "",
-    profilePic:
-      "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png",
-    profileCompletion: "60%",
-    nextStep: "Update contact details",
-    interests: [
-      "Cycling",
-      "Running",
-      "Nutrition",
-      "Yoga & Stretching",
-      "Healthy Living",
-      "Tennis",
-      "Community Events",
-      "Group Activities",
-    ],
-  };
+  const { user } = useUser()
 
   const tickets = [
     {
@@ -79,10 +64,10 @@ const ProfilePage = () => {
   ];
   return (
     <>
-      <HeaderNavBar title={userInfo.name} action="menu" mb={"29px"} />
+      <HeaderNavBar title={`${user?.firstName} ${user?.lastName}`} action="menu" mb={"29px"} />
 
       <Box w={"100%"} px={"20px"} mb={"32px"}>
-        <UserStatusCard user={userInfo} />
+        <UserStatusCard user={user} />
       </Box>
 
       <Box w={"100%"} ps={{ base: "20px", md: "100px" }}>
