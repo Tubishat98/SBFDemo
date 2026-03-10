@@ -5,10 +5,10 @@ import { Box } from "@chakra-ui/react";
 import ExploreRoutes from "./HomePageComponents/ExploreRoutes";
 import ServicesQuickAccess from "./HomePageComponents/ServicesQuickAccess";
 import EnableActivityTracking from "./HomePageComponents/EnableActivityTracking";
-
+import { useUser } from "../../context/UserContext";
 const HomePage = () => {
+  const { user } = useUser();
   const staticDate = {
-    userName: "FName",
     recomendedData: [
       {
         id: 1,
@@ -55,7 +55,7 @@ const HomePage = () => {
       {/* header card */}
       <HeaderCard
         title={"Welcome, "}
-        username={staticDate.userName}
+        username={user?.firstName || "User"}
         desc="It’s a great day for jogging in the Boulevard!"
       />
       <Box w={"100%"} ps={{ base: "20px", md: "100px" }}>
