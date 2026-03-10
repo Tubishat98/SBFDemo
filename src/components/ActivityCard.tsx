@@ -90,10 +90,10 @@ const ActivityCard = ({ title = "Activity", items }: ActivityCardProps) => {
   return (
     <Box
       bg="#F4F4F4"
-      borderRadius="32px"
+      borderRadius="20px"
       px="5"
-      py="3"
-      h={"150px"}
+      pt="3"
+      h={"122px"}
       display="flex"
       flexDirection="column"
       justifyContent="space-between"
@@ -108,13 +108,13 @@ const ActivityCard = ({ title = "Activity", items }: ActivityCardProps) => {
         {title}
       </Text>
 
-      <HStack justify="space-between" align="center" gap="6">
+      <HStack justify="space-between" align="center" gap={3} >
         <HStack align="end" flex="1" flexWrap="wrap" gap={3}>
           {items.map((item, index) => (
             <VStack key={index} align="start" gap="1">
               <Text
                 color="#525866"
-                fontSize="12px"
+                fontSize="10px"
                 lineHeight="14px"
                 fontWeight="600"
               >

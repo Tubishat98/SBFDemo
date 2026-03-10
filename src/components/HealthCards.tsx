@@ -21,7 +21,7 @@ const HealthCards = ({
   activityItems,
 }: HealthCardsProps) => {
   return (
-    <VStack align="stretch" gap="2" w="100%">
+    <VStack align="stretch" w="100%">
       <Text
         fontSize="20px"
         fontWeight="600"

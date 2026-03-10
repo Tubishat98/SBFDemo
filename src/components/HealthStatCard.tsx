@@ -78,14 +78,15 @@ const HealthStatCard = ({
   return (
     <Box
       bg={bg}
-      borderRadius="32px"
+      borderRadius="20px"
       px="5"
       py="3"
-      h={"150px"}
+      h={"122px"}
       display="flex"
       flexDirection="column"
       justifyContent="space-between"
       boxShadow="0 6px 16px #0000001F"
+      mb={'11px'}
     >
       <Text color="white" fontSize="15px" lineHeight={"22px"} fontWeight="600">
         {title}
