@@ -234,6 +234,7 @@ export default function MapLayout() {
         [(size?.h ?? 0) - ((a.y + a.h) / zoomMult) - verticalAdjust, (a.x + a.w) / zoomMult],
       ], {duration: 1}), 100);
     } else if (bounds) {
+      onClose();
       setTimeout(() => mapRef.current?.flyToBounds(bounds, {duration: 1}), 100);
     }
   }, [area, bounds]);
