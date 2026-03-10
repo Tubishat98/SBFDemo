@@ -197,6 +197,7 @@ const AREAS: AreasType = {
 export default function MapLayout() {
   const { open, onOpen, onClose } = useDisclosure();
   const [selectedPoi, setSelectedPoi] = useState<PoIType | null>(null);
+  const [showAreaMarkers, setShowAreaMarkers] = useState<boolean>(false);
 
   const navigate = useNavigate();
   const { area } = useParams();
@@ -228,15 +229,19 @@ export default function MapLayout() {
       const a = AREAS[area];
       const zoomMult = a.zoomMult ?? 1;
       const verticalAdjust = (a.trails?.length ?? 0) * 30;
-      mapRef.current?.flyToBounds([
+      setTimeout(() => mapRef.current?.flyToBounds([
         [(size?.h ?? 0) - (a.y * zoomMult) - verticalAdjust, a.x * zoomMult],
         [(size?.h ?? 0) - ((a.y + a.h) / zoomMult) - verticalAdjust, (a.x + a.w) / zoomMult],
-      ]);
+      ], {duration: 1}), 100);
     } else if (bounds) {
-      mapRef.current?.flyToBounds(bounds);
       setTimeout(() => mapRef.current?.flyToBounds(bounds, {duration: 1}), 100);
     }
   }, [area, bounds]);
+  
+  useEffect(() => {
+    setShowAreaMarkers(false);
+    setTimeout(() => setShowAreaMarkers(true), 1500);
+  }, [area]);
 
   if (error) return <div>{error}</div>;
   if (!bounds || !widerBounds) return <div>Loading map…</div>;
@@ -276,7 +281,7 @@ export default function MapLayout() {
                 />
               );
             })}
-            {Object.entries(AREAS).map(([area, value]) => {
+            {showAreaMarkers && Object.entries(AREAS).map(([area, value]) => {
               return (
                 <Marker
                   key={`${area}-marker`}
