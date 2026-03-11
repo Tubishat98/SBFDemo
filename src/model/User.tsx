@@ -1,3 +1,5 @@
+import type { Language } from "../locales";
+
 export interface User {
   firstName: string;
   lastName?: string;
@@ -8,6 +10,5 @@ export interface User {
   intrests?: string[];
   profileCompletion?: string;
   nextStep?: string;
-
-
+  language?: Language;
 }

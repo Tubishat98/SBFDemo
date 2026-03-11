@@ -1,11 +1,33 @@
 import { Box, Flex, Image } from "@chakra-ui/react";
 import { SbfButton } from "../../components/SbfButton";
 import { useNavigate } from "react-router-dom";
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
-const LetsGetStarted = () => {
+const LandingPage = () => {
   const nav = useNavigate();
+  const { language, setLanguage, isRTL } = useUser();
+
+  const t = translations[language];
+
   return (
-    <Flex direction="column" minH="100vh" padding={"32px"}>
+    <Flex
+      direction="column"
+      minH="100vh"
+      padding="32px"
+      dir={isRTL ? "rtl" : "ltr"}
+      pt="calc(env(safe-area-inset-top))"
+    >
+      <Flex justify="flex-end" mb="8px">
+        <SbfButton
+          size="sm"
+          variant="secondary"
+          onClick={() => setLanguage(language === "en" ? "ar" : "en")}
+        >
+          {language === "en" ? "ع" : "E"}
+        </SbfButton>
+      </Flex>
+
       <Flex flex="1" align="center" justify="center">
         <Image
           src="splash.png"
@@ -15,19 +37,21 @@ const LetsGetStarted = () => {
           objectFit="contain"
         />
       </Flex>
+
       <Box pb={12} w="100%">
         <Flex direction="column" gap={3}>
           <SbfButton
             variant="primary"
-            size={"lg"}
-            borderRadius={"lg"}
-            shadow={"on"}
-            onClick={() => nav("lets-get-started")}
+            size="lg"
+            borderRadius="lg"
+            shadow="on"
+            onClick={() => nav("/lets-get-started")}
           >
-            Get Started
+            {t.getStarted}
           </SbfButton>
-          <SbfButton variant="text" size={"lg"}>
-            I already have an account
+
+          <SbfButton variant="text" size="lg">
+            {t.alreadyHaveAccount}
           </SbfButton>
         </Flex>
       </Box>
@@ -35,4 +59,4 @@ const LetsGetStarted = () => {
   );
 };
 
-export default LetsGetStarted;
+export default LandingPage;
