@@ -1,5 +1,6 @@
 import { Card, Image, Box, Badge, Text } from "@chakra-ui/react";
 import { SbfButton } from "./SbfButton";
+import { useNavigate } from "react-router-dom";
 
 // interface content{
 //     item:{
@@ -11,6 +12,11 @@ import { SbfButton } from "./SbfButton";
 
 const ContentCard = (props: any) => {
   const { data } = props;
+  const navigate = useNavigate();
+
+  const handleExplore = () => {
+    navigate(`/activities/${data.id}`);
+  };
   return (
     <Card.Root
       size="lg"
@@ -57,7 +63,9 @@ const ContentCard = (props: any) => {
             {data.desc}
           </Text>
 
-          <SbfButton size="sm">Explore</SbfButton>
+          <SbfButton size="sm" onClick={handleExplore}>
+            Explore
+          </SbfButton>
         </Box>
       </Card.Body>
     </Card.Root>
