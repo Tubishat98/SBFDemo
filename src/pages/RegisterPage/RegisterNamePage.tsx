@@ -2,9 +2,13 @@ import { Flex, Span, Textarea } from "@chakra-ui/react";
 import { useNavigate } from "react-router-dom";
 import { SbfButton } from "../../components/SbfButton";
 import { useState } from "react";
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 const RegisterNamePage = () => {
   const nav = useNavigate();
+  const { language, isRTL } = useUser();
+  const t = translations[language];
   const [input, setInput] = useState("");
 
   return (
@@ -15,19 +19,21 @@ const RegisterNamePage = () => {
       pb="calc(env(safe-area-inset-bottom))"
       pl={"32px"}
       pr={"32px"}
+      dir={isRTL ? "rtl" : "ltr"}
     >
       <Span fontSize="32px" lineHeight="40px" color="black">
-        Hello!
+        {t.registerName.hello}
       </Span>
+
       <Span fontSize="18px" lineHeight="24px" color="#525866" pt={2}>
-        What Should We call you?
+        {t.registerName.whatShouldWeCallYou}
       </Span>
 
       <Textarea
         value={input}
         mt={10}
         w="full"
-        placeholder="USERNAME"
+        placeholder={t.registerName.usernamePlaceholder}
         fontSize="5xl"
         lineHeight="1.1"
         resize="none"
@@ -46,7 +52,7 @@ const RegisterNamePage = () => {
         onClick={() => nav("/personal-info")}
         isDisabled={input === ""}
       >
-        Next
+        {t.registerName.next}
       </SbfButton>
     </Flex>
   );

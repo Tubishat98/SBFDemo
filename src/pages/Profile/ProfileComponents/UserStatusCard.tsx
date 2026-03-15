@@ -2,11 +2,13 @@ import { Stack, Box, Image, Text, HStack, Separator } from "@chakra-ui/react";
 import icon1 from "../../../assets/images/hudrationChampion1.svg";
 import icon2 from "../../../assets/images/hudrationChampion2.svg";
 import icon3 from "../../../assets/images/hudrationChampion3.svg";
-
-
+import { useUser } from "../../../context/UserContext";
+import { translations } from "../../../locales";
 
 const UserStatusCard = (props: any) => {
   const { user } = props;
+  const { language, isRTL } = useUser();
+  const t = translations[language];
 
   return (
     <Box
@@ -14,8 +16,8 @@ const UserStatusCard = (props: any) => {
       p={"16px"}
       borderRadius={"20px"}
       border={"1px solid #E0E0E0"}
+      dir={isRTL ? "rtl" : "ltr"}
     >
-      {/* userPhoto + Champion */}
       <Stack direction={"row"} gap={"27px"}>
         <Image
           src={user.profileImage}
@@ -26,7 +28,9 @@ const UserStatusCard = (props: any) => {
           border={"3px solid #FBBC05"}
         />
         <Stack p={"9px"}>
-          <Text fontWeight={"590"} fontSize={'12px'}>Hydration Champion!</Text>
+          <Text fontWeight={"590"} fontSize={"12px"}>
+            {t.profile.hydrationChampion}
+          </Text>
           <HStack>
             <Image src={icon1} />
             <Image src={icon2} />
@@ -35,40 +39,57 @@ const UserStatusCard = (props: any) => {
         </Stack>
       </Stack>
 
-      {/* progress */}
       <Box background={"#F6F6F6"} borderRadius={"12px"} p={"10px"}>
         <Stack direction={"row"} justifyContent={"space-between"} gap={"6px"}>
           <Text fontSize={"10px"} color={"#535353"}>
-            Profile Completion
+            {t.profile.profileCompletion}
           </Text>
           <Text fontSize={"10px"} color={"#535353"}>
             {user.profileCompletion}
           </Text>
         </Stack>
-        <Box width={"100%"} background={"#D9D9D9"} h={"5px"} my={"6px"} borderRadius={'99px'}>
+
+        <Box
+          width={"100%"}
+          background={"#D9D9D9"}
+          h={"5px"}
+          my={"6px"}
+          borderRadius={"99px"}
+        >
           <Box
             width={user.profileCompletion}
             background={"#00B6C9"}
             h={"5px"}
-            borderRadius={'99px'}
-          ></Box>
+            borderRadius={"99px"}
+          />
         </Box>
 
         <Text fontSize={"10px"} color={"#161616"}>
-          Nex Step: {user.nextStep}
+          {t.profile.nextStep} {user.nextStep}
         </Text>
       </Box>
 
-<Separator my={"16px"} />
+      <Separator my={"16px"} />
 
-      {/* Interests */}
-        <Stack direction={"row"} gap={"8px"} wrap={"wrap"} justifyContent={'center'} mx={'32px'}>
-            {user.intrests?.map((interest:any, index:number) => (
-                <Box key={index} background={"#E1E4EA"} borderRadius={"8px"} px={"6px"} py={"4px"}>
-                    <Text fontSize={"10px"}>{interest}</Text>
-                </Box>
-            ))}
-        </Stack>    
+      <Stack
+        direction={"row"}
+        gap={"8px"}
+        wrap={"wrap"}
+        justifyContent={"center"}
+        mx={"32px"}
+      >
+        {user.intrests?.map((interest: any, index: number) => (
+          <Box
+            key={index}
+            background={"#E1E4EA"}
+            borderRadius={"8px"}
+            px={"6px"}
+            py={"4px"}
+          >
+            <Text fontSize={"10px"}>{interest}</Text>
+          </Box>
+        ))}
+      </Stack>
     </Box>
   );
 };

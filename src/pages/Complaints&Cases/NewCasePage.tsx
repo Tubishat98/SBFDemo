@@ -6,6 +6,8 @@ import { FormField } from "../../components/formField/FormField";
 import { useState } from "react";
 import { LuClock3 } from "react-icons/lu";
 import { SbfButton } from "../../components/SbfButton";
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 type Values = {
   caseType: string;
@@ -19,6 +21,10 @@ const NewCasePage = () => {
     caseDesc: "",
     caseFile: undefined,
   });
+
+  const { language } = useUser();
+  const t = translations[language];
+
   const isDisabled = !values.caseType || !values.caseDesc;
 
   const setValue = <K extends keyof Values>(name: K, value: Values[K]) => {
@@ -34,14 +40,14 @@ const NewCasePage = () => {
   const caseFields: FieldConfig[] = [
     {
       name: "caseType",
-      label: "Case Type",
+      label: t.newCase.caseType,
       type: "select",
       required: false,
-      placeholder: "Please select",
+      placeholder: t.newCase.pleaseSelect,
       options: [
-        { label: "Refund Requested", value: "1" },
-        { label: "Facilities Not Clean", value: "2" },
-        { label: "Other", value: "3" },
+        { label: t.newCase.refundRequested, value: "1" },
+        { label: t.newCase.facilitiesNotClean, value: "2" },
+        { label: t.newCase.other, value: "3" },
       ],
     },
   ];
@@ -49,16 +55,17 @@ const NewCasePage = () => {
   const caseDescFields: FieldConfig[] = [
     {
       name: "caseDesc",
-      label: "Details",
+      label: t.newCase.details,
       type: "textarea",
       required: false,
-      placeholder: "Please describe your case in detail...",
+      placeholder: t.newCase.detailsPlaceholder,
     },
   ];
+
   const caseuploadFields: FieldConfig[] = [
     {
       name: "caseFile",
-      label: "Attachment",
+      label: t.newCase.attachment,
       type: "upload",
       required: false,
     },
@@ -66,21 +73,19 @@ const NewCasePage = () => {
 
   const onCaseSubmitted = () => {
     console.log("Case submitted with values:", values);
-    // navigate("/case-submission-success");
     onBack();
   };
 
   return (
     <>
-      <HeaderNavBar onBack={onBack} title="New Case" action="menu" />
+      <HeaderNavBar onBack={onBack} title={t.newCase.title} action="menu" />
+
       <Flex direction="column" minH="100vh">
         <Box w={"100%"} px={{ base: "20px", md: "100px" }} pb={"42px"}>
           <Text fontSize="12px" color="#161616" mb={"27px"}>
-            Please select a case type and describe your case in detail. Provide
-            any documents, and photos that support your claim as attachments.
+            {t.newCase.description}
           </Text>
 
-          {/* Case type */}
           <Box mb={"24px"}>
             <FormField<Values>
               fields={caseFields}
@@ -91,13 +96,11 @@ const NewCasePage = () => {
             <Stack direction={"row"} justifyItems={"center"} mt={"10px"}>
               <LuClock3 color={"#717171"} />
               <Text fontSize={"12px"} color={"#717171"}>
-                {" "}
-                If your case don’t fit a description provided, select “other”
+                {t.newCase.helperText}
               </Text>
             </Stack>
           </Box>
 
-          {/* Details */}
           <Box mb={"24px"}>
             <FormField<Values>
               fields={caseDescFields}
@@ -106,13 +109,13 @@ const NewCasePage = () => {
             />
           </Box>
 
-          {/* Attachment  */}
           <FormField<Values>
             fields={caseuploadFields}
             values={values}
             setValue={setValue}
           />
         </Box>
+
         <Box mb={"72px"} w={"100%"} px={{ base: "20px", md: "100px" }}>
           <SbfButton
             w={"100%"}
@@ -121,7 +124,7 @@ const NewCasePage = () => {
             onClick={onCaseSubmitted}
             isDisabled={isDisabled}
           >
-            Create Case
+            {t.newCase.createCase}
           </SbfButton>
         </Box>
       </Flex>

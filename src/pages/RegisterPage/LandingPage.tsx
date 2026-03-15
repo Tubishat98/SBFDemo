@@ -47,11 +47,11 @@ const LandingPage = () => {
             shadow="on"
             onClick={() => nav("/lets-get-started")}
           >
-            {t.getStarted}
+            {t.landingPage.getStarted}
           </SbfButton>
 
           <SbfButton variant="text" size="lg">
-            {t.alreadyHaveAccount}
+            {t.landingPage.alreadyHaveAccount}
           </SbfButton>
         </Flex>
       </Box>

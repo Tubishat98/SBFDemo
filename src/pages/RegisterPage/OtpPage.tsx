@@ -10,12 +10,16 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { GoArrowLeft } from "react-icons/go";
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 const OTP_LENGTH = 6;
 const START_SECONDS = 30;
 
 const OtpPage = () => {
   const nav = useNavigate();
+  const { language, isRTL } = useUser();
+  const t = translations[language];
 
   const [otp, setOtp] = useState<string[]>(Array(OTP_LENGTH).fill(""));
   const [secondsLeft, setSecondsLeft] = useState<number>(START_SECONDS);
@@ -53,13 +57,10 @@ const OtpPage = () => {
 
     setOtp((prev) => {
       const next = [...prev];
-
-      // Support pasting multiple digits into one box
       const chars = digitsOnly.slice(0, OTP_LENGTH - index).split("");
       for (let i = 0; i < chars.length; i++) {
         next[index + i] = chars[i];
       }
-
       return next;
     });
 
@@ -98,6 +99,7 @@ const OtpPage = () => {
       .getData("text")
       .replace(/\D/g, "")
       .slice(0, OTP_LENGTH);
+
     if (!pasted) return;
 
     const next = pasted.split("");
@@ -114,9 +116,9 @@ const OtpPage = () => {
 
   useEffect(() => {
     if (!isComplete) return;
-
     nav("/name");
   }, [isComplete, nav]);
+
   return (
     <Flex
       direction="column"
@@ -125,24 +127,25 @@ const OtpPage = () => {
       pb="calc(env(safe-area-inset-bottom))"
       pl={"32px"}
       pr={"32px"}
+      dir={isRTL ? "rtl" : "ltr"}
     >
       <Flex align="center" mb={6}>
         <IconButton
-          aria-label="Go back"
+          aria-label={t.otpPage.goBack}
           variant="ghost"
           onClick={() => nav(-1)}
           mr={2}
         >
           <GoArrowLeft />
         </IconButton>
-        {/* Optional: keep title aligned nicely */}
-        {/* <Span fontSize="18px" fontWeight="600">OTP</Span> */}
       </Flex>
+
       <Span fontSize="24px" fontWeight="600">
-        6 Digit Code
+        {t.otpPage.title}
       </Span>
+
       <Span color="gray.600" mt={2}>
-        Code sent to 966-xxxxxxxxxx
+        {t.otpPage.codeSentTo}
       </Span>
 
       <Box mt={10}>
@@ -173,15 +176,22 @@ const OtpPage = () => {
 
         <Text mt={4} color="gray.600" fontSize="sm">
           {secondsLeft > 0
-            ? `Resend in ${mmss(secondsLeft)}`
-            : "You can resend the code now"}
+            ? `${t.otpPage.resendIn} ${mmss(secondsLeft)}`
+            : t.otpPage.canResendNow}
         </Text>
 
         <Text mt={10} color="black" fontSize="lg">
-          Do you already have an account
+          {t.otpPage.alreadyHaveAccount}
         </Text>
-        <Text color={"#0052CC"} fontSize={"18px"} lineHeight={"24px"} pt={3}>
-          Login
+
+        <Text
+          color={"#0052CC"}
+          fontSize={"18px"}
+          lineHeight={"24px"}
+          pt={3}
+          cursor="pointer"
+        >
+          {t.otpPage.login}
         </Text>
       </Box>
     </Flex>

@@ -1,5 +1,5 @@
 body {
-  background: #F5F5F5 !important;
+  background: #f5f5f5 !important;
   width: 100%;
   overflow-x: hidden;
 }
@@ -35,7 +35,9 @@ body {
 
   .leaflet-marker-icon.poi-divicon {
     font-size: 1.1rem;
-    transition: opacity 0.75s, translate 0.5s;
+    transition:
+      opacity 0.75s,
+      translate 0.5s;
 
     .poi-chip {
       display: flex;
@@ -77,7 +79,9 @@ body {
     overflow-y: auto;
     background: linear-gradient(to top, white, transparent);
     mask-image: linear-gradient(to top, black 95%, transparent);
-    transition: opacity 0.75s, translate 0.5s;
+    transition:
+      opacity 0.75s,
+      translate 0.5s;
   }
   @starting-style {
     .trails-list-wrapper {
@@ -159,6 +163,18 @@ body {
   border: 2px solid #f2b400;
   padding: 2px;
   background: #fff;
+}
+.bn-wrap[dir="rtl"] .bn-bar {
+  direction: rtl;
+}
+
+.bn-wrap[dir="rtl"] .bn-item {
+  flex-direction: row-reverse;
+}
+
+.bn-wrap[dir="rtl"] .bn-label {
+  margin-left: 0;
+  margin-right: 14px;
 }
 /* src/styles/fonts.css */
 @font-face {
