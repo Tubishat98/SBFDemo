@@ -23,6 +23,8 @@ import "leaflet/dist/leaflet.css";
 import { useImageSize } from "../utils/image-utils";
 import { LeafletSVG } from "../components/LeafletSVG";
 import { useNavigate, useParams } from "react-router-dom";
+import { LuMinus, LuPlus } from "react-icons/lu";
+import { PiHandSwipeRight, PiHandTap } from "react-icons/pi";
 
 const pointsOfInterests = {
   CoffeShop: {
@@ -232,10 +234,10 @@ export default function MapLayout() {
       setTimeout(() => mapRef.current?.flyToBounds([
         [(size?.h ?? 0) - (a.y * zoomMult) - verticalAdjust, a.x * zoomMult],
         [(size?.h ?? 0) - ((a.y + a.h) / zoomMult) - verticalAdjust, (a.x + a.w) / zoomMult],
-      ], {duration: 0.6}), 100);
+      ], { duration: 0.6 }), 100);
     } else if (bounds) {
       onClose();
-      setTimeout(() => mapRef.current?.flyToBounds(bounds, {duration: 0.6}), 100);
+      setTimeout(() => mapRef.current?.flyToBounds(bounds, { duration: 0.6 }), 100);
     }
   }, [area, bounds]);
   
@@ -256,8 +258,8 @@ export default function MapLayout() {
         ref={mapRef}
         crs={L.CRS.Simple}
         bounds={[
-          [0-zoomIn+translY,0-zoomIn+translX],
-          [850+zoomIn+translY,786+zoomIn+translX],
+          [0 - zoomIn + translY, 0 - zoomIn + translX],
+          [850 + zoomIn + translY, 786 + zoomIn + translX],
         ]}
         style={{ height: "100%", width: "100%" }}
         maxBounds={widerBounds}
@@ -267,11 +269,12 @@ export default function MapLayout() {
         maxZoom={2}
         zoom={0}
         scrollWheelZoom
+        zoomControl={false}
       >
         <ImageOverlay url={MapImage} bounds={bounds} />
 
         {!area ? (
-          <>
+          <>{/* Map zoomed out - Items */}
             {Object.entries(AREAS).map(([area, value]) => {
               return (
                 <LeafletSVG
@@ -305,7 +308,7 @@ export default function MapLayout() {
             })}
           </>
         ) : (
-          <>
+          <>{/* Map zoomed in - Items */}
             <LeafletSVG {...AREAS[area]} key={area} canvasH={size?.h ?? 0} />
             {AREAS[area]?.trails?.map((subValue, i) => {
               return (
@@ -328,30 +331,15 @@ export default function MapLayout() {
                 >
                   <Popup>
                     <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "nowrap",
-                        alignItems: "center",
-                        gap: "1em",
-                        width: "12em",
-                      }}
+                      style={{ display: "flex", flexWrap: "nowrap", alignItems: "center", gap: "1em", width: "12em" }}
                       onClick={() => {
                         setSelectedPoi(poi);
                         onOpen();
                       }}
                     >
-                      <img
-                        src={poi.displayImage}
-                        style={{
-                          width: "3em",
-                          height: "3em",
-                          borderRadius: "8px",
-                        }}
-                      />
+                      <img src={poi.displayImage} style={{ width: "3em", height: "3em", borderRadius: "8px" }} />
                       <div>
-                        <span style={{ whiteSpace: "nowrap" }}>
-                          {poi.displayName}
-                        </span>
+                        <span style={{ whiteSpace: "nowrap" }}>{poi.displayName}</span>
                         <br />
                         <span style={{ whiteSpace: "nowrap" }}>
                           <RatingGroup.Root
@@ -374,41 +362,67 @@ export default function MapLayout() {
           </>
         )}
       </MapContainer>
-      {area && (
-        <div className="trails-list-wrapper">
-          <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "0.5em", margin: "1em" }}>
-            {AREAS[area]?.trails?.map((trail, i) => {
-              const areaData = AREAS[area];
-              const pointsOfInterest = areaData.pointsOfInterest;
-              const facilities = trail.facilities ?? [];
-              return (
-                <div key={i} style={{ display: "flex", gap: "1em", pointerEvents: "auto", background: "white", padding: "1em", borderRadius: "1.5em", boxShadow: "0 6px 20px rgba(0,0,0,0.15)" }}>
-                  <div style={{ color: "white", backgroundColor: trail.displayColor, width: "1.5em", height: "1.5em", borderRadius: "100em", textAlign: "center", alignSelf: "flex-start" }}>{i + 1}</div>
-                  <div style={{ flexGrow: 1 }}>
-                    <div>{trail.displayName}</div>
-                    <div style={{ fontSize: "14px" }}>{(trail.lengthInM ?? 0) / 1000} KM</div>
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "14px" }}>Facilities on trail</div>
-                    <div style={{ display: "flex", height: "2em" }}>
-                      {facilities.map(fi => {
-                        const poi = pointsOfInterest?.[fi];
-                        if (!poi) return null;
-                        return (
-                          <img key={fi} src={pointsOfInterest[fi].icon} onClick={() => {
-                            const markerId = `${poi.displayName}-${poi.x}-${poi.y}`;
-                            markerById.current.get(markerId)?.openPopup();
-                          }} />
-                        );
-                      }
-                      )}
+      {!area ? (
+        <>{/* Map zoomed out - Overlay */}
+          <div key="zoom button-wrapper" style={{ position: "absolute", bottom: "1rem", left: "1rem", right: "1rem", zIndex: 3000, display: "flex", gap: "1rem" }}>
+            <div className="tutorial-section" style={{ background: "white", borderRadius: "1em", flexGrow: 1, padding: "1em", boxShadow: "0px 6px 20px 0px #0000001F" }}>
+              <p style={{fontSize: "1.1em"}}>Welcome to the interactive map</p>
+              <p><PiHandSwipeRight style={{display: "inline-block"}}/> Use gestures to navigate </p>
+              <p><PiHandTap style={{display: "inline-block"}}/> Tap on any POI for more info</p>
+            </div>
+            <div className="zoom-buttons" style={{ background: "white", borderRadius: "1em", boxShadow: "0px 6px 20px 0px #0000001F" }}>
+              <button
+                type="button"
+                style={{ pointerEvents: "auto", padding: "10px" }}
+                onClick={() => mapRef.current?.zoomIn()}
+                disabled={!mapRef.current || mapRef.current.getZoom() >= mapRef.current.getMaxZoom()}
+              ><LuPlus size="2.5em" /></button>
+              <br />
+              <button
+                type="button"
+                style={{ pointerEvents: "auto", padding: "10px" }}
+                onClick={() => mapRef.current?.zoomOut()}
+                disabled={!mapRef.current || mapRef.current.getZoom() <= mapRef.current.getMinZoom()}
+              ><LuMinus size="2.5em" /></button>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>{/* Map zoomed in - Overlay */}
+          <div key="trails-list-wrapper" className="trails-list-wrapper">{/* Trails list overlay */}
+            <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "0.5em", margin: "1em" }}>
+              {AREAS[area]?.trails?.map((trail, i) => {
+                const areaData = AREAS[area];
+                const pointsOfInterest = areaData.pointsOfInterest;
+                const facilities = trail.facilities ?? [];
+                return (
+                  <div key={i} style={{ display: "flex", gap: "1em", pointerEvents: "auto", background: "white", padding: "1em", borderRadius: "1.5em", boxShadow: "0 6px 20px rgba(0,0,0,0.15)" }}>
+                    <div style={{ color: "white", backgroundColor: trail.displayColor, width: "1.5em", height: "1.5em", borderRadius: "100em", textAlign: "center", alignSelf: "flex-start" }}>{i + 1}</div>
+                    <div style={{ flexGrow: 1 }}>
+                      <div>{trail.displayName}</div>
+                      <div style={{ fontSize: "14px" }}>{(trail.lengthInM ?? 0) / 1000} KM</div>
+                    </div>
+                    <div>
+                      <div style={{ fontSize: "14px" }}>Facilities on trail</div>
+                      <div style={{ display: "flex", height: "2em" }}>
+                        {facilities.map(fi => {
+                          const poi = pointsOfInterest?.[fi];
+                          if (!poi) return null;
+                          return (
+                            <img key={fi} src={pointsOfInterest[fi].icon} onClick={() => {
+                              const markerId = `${poi.displayName}-${poi.x}-${poi.y}`;
+                              markerById.current.get(markerId)?.openPopup();
+                            }} />
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </>
       )}
       <PoIDrawer open={open} onClose={onClose} poi={selectedPoi} />
     </div>
