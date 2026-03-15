@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import profile from "../assets/images/user.png";
+import { useUser } from "../context/UserContext";
 
 function Icon({ children }: { children: React.ReactNode }) {
   return <span className="bn-icon">{children}</span>;
@@ -62,6 +63,7 @@ const MapIcon = ({ active }: { active: boolean }) => (
 );
 
 export default function NavBar() {
+  const { user } = useUser();
   return (
     <nav className="bn-wrap">
       <div className="bn-bar">
@@ -162,7 +164,7 @@ export default function NavBar() {
               <span className="bn-avatarWrap">
                 <img
                   className={isActive ? "bn-avatar ring" : "bn-avatar"}
-                  src={profile}
+                  src={user?.profileImage || profile}
                   alt="Profile"
                 />
               </span>

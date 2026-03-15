@@ -3,16 +3,9 @@ import icon1 from "../../../assets/images/hudrationChampion1.svg";
 import icon2 from "../../../assets/images/hudrationChampion2.svg";
 import icon3 from "../../../assets/images/hudrationChampion3.svg";
 
-interface UserStatusCardProps {
-  user: {
-    profilePic?: string;
-    profileCompletion: string;
-    nextStep: string;
-    interests?: string[];
-  };
-}
 
-const UserStatusCard = (props: UserStatusCardProps) => {
+
+const UserStatusCard = (props: any) => {
   const { user } = props;
 
   return (
@@ -25,7 +18,7 @@ const UserStatusCard = (props: UserStatusCardProps) => {
       {/* userPhoto + Champion */}
       <Stack direction={"row"} gap={"27px"}>
         <Image
-          src={user.profilePic}
+          src={user.profileImage}
           alt="verified"
           borderRadius="full"
           boxSize="94px"
@@ -70,7 +63,7 @@ const UserStatusCard = (props: UserStatusCardProps) => {
 
       {/* Interests */}
         <Stack direction={"row"} gap={"8px"} wrap={"wrap"} justifyContent={'center'} mx={'32px'}>
-            {user.interests?.map((interest, index) => (
+            {user.intrests?.map((interest:any, index:number) => (
                 <Box key={index} background={"#E1E4EA"} borderRadius={"8px"} px={"6px"} py={"4px"}>
                     <Text fontSize={"10px"}>{interest}</Text>
                 </Box>

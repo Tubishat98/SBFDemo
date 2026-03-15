@@ -15,6 +15,7 @@ import ComplaintsAndCasesPage from "../pages/Complaints&Cases/ComplaintsAndCases
 import NewCasePage from "../pages/Complaints&Cases/NewCasePage";
 import NotFoundPage from "../pages/NotFoundPage";
 import ProfilePage from "../pages/Profile/ProfilePage";
+import ActivitiesPage from "../pages/Activities/ActivitiesPage";
 
 export default function ApplicationRoutes() {
   const routes = createBrowserRouter([
@@ -62,6 +63,10 @@ export default function ApplicationRoutes() {
         {
           path: "/new-case-request",
           element: <NewCasePage />,
+        },
+        {
+          path: "/activities/:id",
+          element: <ActivitiesPage />,
         },
         {
           path: "/map",
