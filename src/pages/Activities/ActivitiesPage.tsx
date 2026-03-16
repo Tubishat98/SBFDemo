@@ -13,6 +13,8 @@ import {
 import { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { SbfButton } from "../../components/SbfButton";
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 const mockActivities = [
   {
@@ -104,6 +106,8 @@ const infoCardStyle = {
 const ActivitiesPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { language, isRTL } = useUser();
+  const t = translations[language];
 
   const activity = useMemo(() => {
     return (
@@ -112,7 +116,7 @@ const ActivitiesPage = () => {
   }, [id]);
 
   return (
-    <Box bg="#F7FAFC" minH="100vh" pb="120px">
+    <Box bg="#F7FAFC" minH="100vh" pb="120px" dir={isRTL ? "rtl" : "ltr"}>
       <Box
         maxW="1200px"
         mx="auto"
@@ -127,7 +131,7 @@ const ActivitiesPage = () => {
           mb="16px"
           width="fit-content"
         >
-          ← Back
+          {isRTL ? `${t.activities.back} →` : `← ${t.activities.back}`}
         </Text>
 
         <Grid templateColumns={{ base: "1fr", lg: "1.5fr 0.9fr" }} gap="24px">
@@ -218,7 +222,7 @@ const ActivitiesPage = () => {
                 >
                   <Box {...infoCardStyle}>
                     <Text fontSize="12px" color="#718096">
-                      Date & Time
+                      {t.activities.dateTime}
                     </Text>
                     <Text fontWeight="600" mt="6px">
                       {activity.date}
@@ -227,7 +231,7 @@ const ActivitiesPage = () => {
 
                   <Box {...infoCardStyle}>
                     <Text fontSize="12px" color="#718096">
-                      Duration
+                      {t.activities.duration}
                     </Text>
                     <Text fontWeight="600" mt="6px">
                       {activity.duration}
@@ -236,7 +240,7 @@ const ActivitiesPage = () => {
 
                   <Box {...infoCardStyle}>
                     <Text fontSize="12px" color="#718096">
-                      Distance
+                      {t.activities.distance}
                     </Text>
                     <Text fontWeight="600" mt="6px">
                       {activity.distance}
@@ -245,10 +249,10 @@ const ActivitiesPage = () => {
 
                   <Box {...infoCardStyle}>
                     <Text fontSize="12px" color="#718096">
-                      Joining
+                      {t.activities.joining}
                     </Text>
                     <Text fontWeight="600" mt="6px">
-                      {activity.attendees} people
+                      {activity.attendees} {t.activities.people}
                     </Text>
                   </Box>
                 </Grid>
@@ -260,7 +264,7 @@ const ActivitiesPage = () => {
                 >
                   <Box {...infoCardStyle}>
                     <Text fontSize="18px" fontWeight="700" mb="10px">
-                      About this activity
+                      {t.activities.about}
                     </Text>
                     <Text color="#4A5568" lineHeight="1.8">
                       {activity.about}
@@ -269,7 +273,7 @@ const ActivitiesPage = () => {
 
                   <Box {...infoCardStyle}>
                     <Text fontSize="18px" fontWeight="700" mb="10px">
-                      Highlights
+                      {t.activities.highlights}
                     </Text>
                     <Stack gap="10px">
                       {activity.highlights.map((item, index) => (
@@ -295,7 +299,7 @@ const ActivitiesPage = () => {
                 >
                   <Box {...infoCardStyle}>
                     <Text fontSize="18px" fontWeight="700" mb="12px">
-                      Schedule
+                      {t.activities.schedule}
                     </Text>
                     <Stack gap="12px">
                       {activity.schedule.map((item, index) => (
@@ -320,7 +324,7 @@ const ActivitiesPage = () => {
 
                   <Box {...infoCardStyle}>
                     <Text fontSize="18px" fontWeight="700" mb="12px">
-                      What you need
+                      {t.activities.whatYouNeed}
                     </Text>
                     <Stack gap="10px" mb="18px">
                       {activity.requirements.map((item, index) => (
@@ -340,7 +344,7 @@ const ActivitiesPage = () => {
                     <Separator mb="18px" />
 
                     <Text fontSize="14px" color="#718096" mb="6px">
-                      Meeting point
+                      {t.activities.meetingPoint}
                     </Text>
                     <Text fontWeight="600" color="#2D3748">
                       {activity.meetingPoint}
@@ -358,61 +362,62 @@ const ActivitiesPage = () => {
                   {activity.price}
                 </Text>
                 <Text color="#718096" mt="4px" mb="18px">
-                  Hosted by {activity.host}
+                  {t.activities.hostedBy} {activity.host}
                 </Text>
 
                 <Stack gap="12px" mb="18px">
                   <Flex justify="space-between">
-                    <Text color="#718096">Category</Text>
+                    <Text color="#718096">{t.activities.category}</Text>
                     <Text fontWeight="600">{activity.category}</Text>
                   </Flex>
                   <Flex justify="space-between">
-                    <Text color="#718096">Difficulty</Text>
+                    <Text color="#718096">{t.activities.difficulty}</Text>
                     <Text fontWeight="600">{activity.difficulty}</Text>
                   </Flex>
                   <Flex justify="space-between">
-                    <Text color="#718096">Location</Text>
-                    <Text fontWeight="600" textAlign="right" maxW="180px">
+                    <Text color="#718096">{t.activities.location}</Text>
+                    <Text
+                      fontWeight="600"
+                      textAlign={isRTL ? "left" : "right"}
+                      maxW="180px"
+                    >
                       {activity.location}
                     </Text>
                   </Flex>
                 </Stack>
 
                 <SbfButton width="100%" size="md">
-                  Join Activity
+                  {t.activities.joinActivity}
                 </SbfButton>
 
                 <Box h="10px" />
 
                 <SbfButton width="100%" size="md" variant="secondary">
-                  Save for Later
+                  {t.activities.saveForLater}
                 </SbfButton>
               </Box>
 
               <Box {...infoCardStyle} p="20px">
                 <Text fontSize="18px" fontWeight="700" mb="12px">
-                  Organizer
+                  {t.activities.organizer}
                 </Text>
                 <Text fontWeight="600">{activity.host}</Text>
                 <Text color="#718096" mt="8px" lineHeight="1.7">
-                  A local fitness community that organizes beginner-friendly and
-                  social outdoor activities across the city every week.
+                  {t.activities.organizerDescription}
                 </Text>
               </Box>
 
               <Box {...infoCardStyle} p="20px">
                 <Text fontSize="18px" fontWeight="700" mb="12px">
-                  Good to know
+                  {t.activities.goodToKnow}
                 </Text>
                 <Stack gap="10px">
                   <Text color="#4A5568">
-                    • Free cancellation up to 2 hours before start
+                    • {t.activities.tips.cancellation}
                   </Text>
+                  <Text color="#4A5568">• {t.activities.tips.arriveEarly}</Text>
                   <Text color="#4A5568">
-                    • Please arrive early for check-in
-                  </Text>
-                  <Text color="#4A5568">
-                    • Bring comfortable shoes and water
+                    • {t.activities.tips.bringShoesAndWater}
                   </Text>
                 </Stack>
               </Box>

@@ -55,6 +55,7 @@ export const SbfButtonRecipe = defineRecipe({
         justifyContent: "center",
       },
     },
+
     shadow: {
       on: {
         boxShadow: "inset 0 1px 0 #FFFFFF40, inset 0 -1px 0 #00000040",
@@ -69,11 +70,24 @@ export const SbfButtonRecipe = defineRecipe({
       md: { h: "12", px: "9", fontSize: "lg" },
       lg: { h: "14", px: "10", fontSize: "xl" },
     },
+
     justify: {
-      start: { justifyContent: "flex-start" },
-      center: { justifyContent: "center" },
-      end: { justifyContent: "flex-end" },
-      between: { justifyContent: "space-between" },
+      start: {
+        justifyContent: "flex-start",
+        textAlign: "start",
+      },
+      center: {
+        justifyContent: "center",
+        textAlign: "center",
+      },
+      end: {
+        justifyContent: "flex-end",
+        textAlign: "end",
+      },
+      between: {
+        justifyContent: "space-between",
+        textAlign: "start",
+      },
     },
   },
 

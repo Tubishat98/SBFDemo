@@ -1,7 +1,12 @@
 import { Text, Box, Badge } from "@chakra-ui/react";
 import { LuEllipsisVertical } from "react-icons/lu";
+import { useUser } from "../../../context/UserContext";
+import { translations } from "../../../locales";
 
 const ListOfCases = ({ cases }: { cases: any[] }) => {
+  const { language, isRTL } = useUser();
+  const t = translations[language];
+
   const tagStatusColor = (status: string) => {
     switch (status.toLowerCase()) {
       case "open":
@@ -15,11 +20,25 @@ const ListOfCases = ({ cases }: { cases: any[] }) => {
     }
   };
 
+  const getStatusLabel = (status: string) => {
+    switch (status.toLowerCase()) {
+      case "open":
+        return t.listOfCases.statuses.open;
+      case "processing":
+        return t.listOfCases.statuses.processing;
+      case "resolved":
+        return t.listOfCases.statuses.resolved;
+      default:
+        return status;
+    }
+  };
+
   return (
-    <>
+    <Box dir={isRTL ? "rtl" : "ltr"}>
       <Text fontSize={"17px"} fontWeight={"590"} mb={"12px"}>
-        Your Cases
+        {t.listOfCases.title}
       </Text>
+
       {cases.map((caseItem) => (
         <Box
           key={caseItem.id}
@@ -30,7 +49,6 @@ const ListOfCases = ({ cases }: { cases: any[] }) => {
           boxShadow={"0px 7px 15px -6px #0000001F"}
           border={"1px solid #E0e0e0 "}
         >
-          {/* Tag + menu */}
           <Box display={"flex"} justifyContent={"space-between"}>
             <Badge
               background={tagStatusColor(caseItem.status)}
@@ -39,24 +57,21 @@ const ListOfCases = ({ cases }: { cases: any[] }) => {
               fontSize={"10px"}
               color={"#fff"}
             >
-              {caseItem.status}
+              {getStatusLabel(caseItem.status)}
             </Badge>
             <LuEllipsisVertical />
           </Box>
 
-          {/* Title/date/desc */}
-
           <Box mt={"12px"}>
             <Text fontSize={"18px"}>{caseItem.title}</Text>
             <Text fontSize={"12px"} color={"#5D5D5D"} my={"12px"}>
-              {" "}
-              Case opened on {caseItem.createdDate}
+              {t.listOfCases.caseOpenedOn} {caseItem.createdDate}
             </Text>
             <Text fontSize={"12px"}>{caseItem.description}</Text>
           </Box>
         </Box>
       ))}
-    </>
+    </Box>
   );
 };
 

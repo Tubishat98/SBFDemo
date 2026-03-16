@@ -2,27 +2,18 @@ import { Box, Button, Flex, Text, Wrap, WrapItem } from "@chakra-ui/react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { SbfButton } from "../../components/SbfButton";
-
-const INTERESTS = [
-  "Cycling",
-  "Running",
-  "Gym & Training",
-  "Nutrition",
-  "Yoga & Stretching",
-  "Riding",
-  "Outdoor",
-  "Healthy Living",
-  "Family & Kids Activities",
-  "Community Events",
-  "Group Activities",
-  "Tennis",
-  "Recovery & Wellness",
-];
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 const MIN_SELECTION = 3;
 
 export default function ChooseInterestsPage() {
   const nav = useNavigate();
+  const { language, isRTL } = useUser();
+  const t = translations[language];
+
+  const INTERESTS = t.chooseInterests.interests;
+
   const [selected, setSelected] = useState<string[]>([]);
   const canContinue = selected.length >= MIN_SELECTION;
 
@@ -40,13 +31,14 @@ export default function ChooseInterestsPage() {
       pt="calc(env(safe-area-inset-top) + 40px)"
       pb="calc(env(safe-area-inset-bottom) + 16px)"
       px="20px"
+      dir={isRTL ? "rtl" : "ltr"}
     >
       <Text fontSize="26px" fontWeight="600" lineHeight="32px" color="black">
-        Choose interests
+        {t.chooseInterests.title}
       </Text>
 
       <Text mt={2} fontSize="14px" lineHeight="20px" color="blackAlpha.700">
-        As much as you like, minimum {MIN_SELECTION}
+        {t.chooseInterests.subtitle.replace("{count}", String(MIN_SELECTION))}
       </Text>
 
       <Box mt={5} flex="1">
@@ -85,7 +77,7 @@ export default function ChooseInterestsPage() {
         onClick={() => nav("/home")}
         isDisabled={!canContinue}
       >
-        Next
+        {t.chooseInterests.next}
       </SbfButton>
     </Flex>
   );

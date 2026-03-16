@@ -4,6 +4,8 @@ import { SbfButton } from "../../components/SbfButton";
 import { useState } from "react";
 import { FormField } from "../../components/formField/FormField";
 import type { FieldConfig } from "../../types/FormFieldTypes";
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 type Values = {
   dob: string;
@@ -12,6 +14,9 @@ type Values = {
 
 const DobGenderPage = () => {
   const nav = useNavigate();
+  const { language, isRTL } = useUser();
+  const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
 
   const [values, setValues] = useState<Values>({ dob: "", gender: "" });
 
@@ -34,11 +39,11 @@ const DobGenderPage = () => {
       label: "",
       type: "select",
       required: false,
-      placeholder: "Select gender",
+      placeholder: t.dobGender.selectGender,
       options: [
-        { label: "Male", value: "male" },
-        { label: "Female", value: "female" },
-        { label: "Prefer not to say", value: "prefer_not_to_say" },
+        { label: t.dobGender.male, value: "male" },
+        { label: t.dobGender.female, value: "female" },
+        { label: t.dobGender.preferNotToSay, value: "prefer_not_to_say" },
       ],
     },
   ];
@@ -51,36 +56,54 @@ const DobGenderPage = () => {
       minH="100vh"
       pt="calc(env(safe-area-inset-top) + 50px)"
       pb="calc(env(safe-area-inset-bottom))"
-      pl={"32px"}
-      pr={"32px"}
+      pl="32px"
+      pr="32px"
       gap={6}
+      dir={dir}
     >
       <Flex direction="column">
-        <Span fontSize="32px" lineHeight="40px" color="black">
-          Date of Birth
+        <Span
+          fontSize="32px"
+          lineHeight="40px"
+          color="black"
+          textAlign={isRTL ? "right" : "left"}
+        >
+          {t.dobGender.dateOfBirth}
         </Span>
-        <Span fontSize="18px" lineHeight="24px" color="#525866" pt={2}>
-          Let’s start with this
+        <Span
+          fontSize="18px"
+          lineHeight="24px"
+          color="#525866"
+          pt={2}
+          textAlign={isRTL ? "right" : "left"}
+        >
+          {t.dobGender.letsStartWithThis}
         </Span>
       </Flex>
 
-      {/* DOB */}
       <FormField<Values>
         fields={dobFields}
         values={values}
         setValue={setValue}
+        dir={dir}
+        translations={t.formField}
       />
 
-      {/* Gender heading (your custom Span) */}
-      <Span fontSize="32px" lineHeight="40px" color="black">
-        Gender
+      <Span
+        fontSize="32px"
+        lineHeight="40px"
+        color="black"
+        textAlign={isRTL ? "right" : "left"}
+      >
+        {t.dobGender.gender}
       </Span>
 
-      {/* Gender */}
       <FormField<Values>
         fields={genderFields}
         values={values}
         setValue={setValue}
+        dir={dir}
+        translations={t.formField}
       />
 
       <SbfButton
@@ -89,7 +112,7 @@ const DobGenderPage = () => {
         onClick={() => nav("/contact-details")}
         isDisabled={isDisabled}
       >
-        Next
+        {t.dobGender.next}
       </SbfButton>
     </Flex>
   );

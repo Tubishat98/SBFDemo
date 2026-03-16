@@ -3,9 +3,14 @@ import { useNavigate } from "react-router-dom";
 import { Box } from "@chakra-ui/react";
 import ServiceDetails from "./ComplaintsComponents/ServiceDetails";
 import ListOfCases from "./ComplaintsComponents/ListOfCases";
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 const ComplaintsAndCasesPage = () => {
   const navigate = useNavigate();
+  const { language, isRTL } = useUser();
+  const t = translations[language];
+
   const userCases = [
     {
       id: 1,
@@ -33,28 +38,22 @@ const ComplaintsAndCasesPage = () => {
 
   return (
     <>
-      {/* Navigation bar */}
       <HeaderNavBar
         onBack={onBack}
-        title="Complaints & Cases"
+        title={t.complaintsAndCases.title}
         action="add"
         onAdd={() => onAddNewCase()}
+        dir={isRTL ? "rtl" : "ltr"}
       />
 
       <Box w={"100%"} px={{ base: "20px", md: "100px" }} pb={"42px"}>
-        {/* details card */}
         <ServiceDetails />
 
-        {/* Your cases */}
         {userCases && userCases.length > 0 ? (
           <ListOfCases cases={userCases} />
         ) : (
-          <Box
-            p={"16px"}
-            mb={"10px"}
-            textAlign={"center"}
-          >
-            You have no open cases
+          <Box p={"16px"} mb={"10px"} textAlign={"center"}>
+            {t.complaintsAndCases.noOpenCases}
           </Box>
         )}
       </Box>

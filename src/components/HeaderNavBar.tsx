@@ -1,7 +1,10 @@
-import { HStack } from "@chakra-ui/react";
-import { IconButton } from "@chakra-ui/react";
-import { Text } from "@chakra-ui/react";
-import { LuChevronLeft, LuEllipsisVertical, LuPlus } from "react-icons/lu";
+import { HStack, IconButton, Text } from "@chakra-ui/react";
+import {
+  LuChevronLeft,
+  LuChevronRight,
+  LuEllipsisVertical,
+  LuPlus,
+} from "react-icons/lu";
 
 interface HeaderNavBarProps {
   onBack?: () => void;
@@ -9,31 +12,53 @@ interface HeaderNavBarProps {
   action?: "add" | "menu";
   onAdd?: () => void;
   mb?: string;
+  dir?: "ltr" | "rtl";
 }
 
-const HeaderNavBar = (props: HeaderNavBarProps) => {
-  const { onBack, title = "", action = "", onAdd ,mb='32px'} = props;
+const HeaderNavBar = ({
+  onBack,
+  title = "",
+  action = "menu",
+  onAdd,
+  mb = "32px",
+  dir = "ltr",
+}: HeaderNavBarProps) => {
+  const isRTL = dir === "rtl";
 
   return (
-    <HStack w={"100%"} justifyContent={"space-between"} pt={"60px"} px='12px' mb={mb}>
-      <HStack w={"100%"}>
+    <HStack
+      w="100%"
+      justifyContent="space-between"
+      pt="60px"
+      px="12px"
+      mb={mb}
+      dir={dir}
+    >
+      <HStack w="100%" flexDirection={isRTL ? "row-reverse" : "row"}>
         {onBack && (
-          <IconButton
-            aria-label="Call support"
-            variant={"ghost"}
-            onClick={onBack}
-          >
-            <LuChevronLeft />
+          <IconButton aria-label="Go back" variant="ghost" onClick={onBack}>
+            {isRTL ? <LuChevronRight /> : <LuChevronLeft />}
           </IconButton>
         )}
 
-        <Text textAlign={"start"} fontWeight={"590"} fontSize={"20px"} ps={onBack ? "0" : "8px"}>
+        <Text
+          textAlign={isRTL ? "right" : "start"}
+          fontWeight="590"
+          fontSize="20px"
+          ps={onBack ? "0" : "8px"}
+          pe={onBack ? "0" : "8px"}
+          w="100%"
+        >
           {title}
         </Text>
       </HStack>
 
-      <IconButton aria-label="Call support" variant={"ghost"}>
-        {action == "add" ? <LuPlus onClick={onAdd} /> : <LuEllipsisVertical />}
+      <IconButton
+        aria-label={action === "add" ? "Add item" : "Open menu"}
+        variant="ghost"
+        onClick={action === "add" ? onAdd : undefined}
+      >
+        {action === "add" ? <LuPlus /> : <LuEllipsisVertical />}
       </IconButton>
     </HStack>
   );

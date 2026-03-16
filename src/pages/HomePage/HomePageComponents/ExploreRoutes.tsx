@@ -2,17 +2,22 @@ import { SbfButton } from "../../../components/SbfButton";
 import { Box, Image, Stack, Text } from "@chakra-ui/react";
 import MapImg from "../../../assets/images/Map_En1.svg";
 import { useNavigate } from "react-router-dom";
+import { useUser } from "../../../context/UserContext";
+import { translations } from "../../../locales";
 
 const ExploreRoutes = () => {
   const navigate = useNavigate();
+  const { language, isRTL } = useUser();
+  const t = translations[language];
 
   return (
-    <Box>
+    <Box dir={isRTL ? "rtl" : "ltr"}>
       <Stack mb={"26px"}>
         <Text fontSize={"17px"} fontWeight={"590"}>
-          Explore Routes
+          {t.exploreRoutes.title}
         </Text>
       </Stack>
+
       <Box px={"48px"}>
         <Image
           src={MapImg}
@@ -34,7 +39,7 @@ const ExploreRoutes = () => {
         borderColor={"#161616"}
         onClick={() => navigate("/map")}
       >
-        Use Interactive Map
+        {t.exploreRoutes.useInteractiveMap}
       </SbfButton>
     </Box>
   );
