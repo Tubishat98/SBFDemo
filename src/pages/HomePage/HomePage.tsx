@@ -9,10 +9,11 @@ import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
 
 const HomePage = () => {
-  const { user, language } = useUser();
+  const { user, language, isRTL } = useUser();
   const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
 
-  const staticDate = {
+  const staticData = {
     recomendedData: [
       {
         id: 1,
@@ -55,24 +56,30 @@ const HomePage = () => {
   };
 
   return (
-    <>
+    <Box dir={dir}>
       <HeaderCard
         title={t.home.welcome}
         username={user?.firstName || t.home.fallbackUser}
         desc={t.home.headerDesc}
+        dir={dir}
       />
 
-      <Box w={"100%"} ps={{ base: "20px", md: "100px" }}>
+      <Box w="100%" px={{ base: "20px", md: "100px" }}>
         <CardsSlider
           title={t.home.recommendedForYou}
-          data={staticDate.recomendedData}
+          data={staticData.recomendedData}
+          dir={dir}
         />
       </Box>
 
-      <Box w={"100%"} px={{ base: "20px", md: "100px" }} pb={"42px"}>
+      <Box w="100%" px={{ base: "20px", md: "100px" }} pb="42px">
         <HCardList
-          title={t.home.discoverDestinations}
-          data={staticDate.destinationsData}
+          title={t.hCardList.title}
+          data={staticData.destinationsData}
+          exploreAllLabel={t.hCardList.exploreAllDestinations}
+          cardFallbackTitle={t.hCardList.fallbackCardTitle}
+          cardFallbackDescription={t.hCardList.fallbackCardDescription}
+          dir={dir}
         />
 
         <ExploreRoutes />
@@ -84,7 +91,7 @@ const HomePage = () => {
       </Box>
 
       <Box pt="100px" />
-    </>
+    </Box>
   );
 };
 

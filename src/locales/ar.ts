@@ -300,6 +300,49 @@ const ar = {
   yourCases: {
     title: "قضاياك",
   },
+  phoneField: {
+    phoneNumberPlaceholder: "رقم الهاتف",
+    selectCountry: "اختر الدولة",
+    searchByCountryOrCode: "ابحث باسم الدولة أو الرمز",
+  },
+  formField: {
+    selectPlaceholder: "اختر...",
+    datePlaceholder: "يوم / شهر / سنة",
+    uploadField: {
+      selectFile: "اختر ملفًا",
+      remove: "إزالة",
+      helperText: "JPG أو PNG أو PDF، بحجم لا يتجاوز 10MB",
+    },
+  },
+  hCardList: {
+    title: "اكتشف الوجهات",
+    exploreAllDestinations: "استكشف جميع الوجهات",
+    fallbackCardTitle: "وادي حنيفة",
+    fallbackCardDescription:
+      "يمتد لمسافة 13.4 كم من سد العلب شمالًا إلى طريق جدة",
+  },
+  poiDrawer: {
+    overview: "نظرة عامة",
+    noOverviewAvailable: "لا توجد معلومات متاحة.",
+    hours: "ساعات العمل",
+    phone: "الهاتف",
+    getDirections: "الاتجاهات",
+    pointOfInterestAlt: "نقطة اهتمام",
+    unavailable: "-",
+  },
+  stayInTouch: {
+    title: "ابقَ على تواصل",
+    description:
+      "انضم إلى نشرتنا الإخبارية ليصلك كل جديد عن الفعاليات والتحديثات المهمة",
+    button: "استكشف",
+    imageAlt: "ابقَ على تواصل",
+  },
+  ticketCard: {
+    eventPass: "تذكرة الفعالية",
+    when: "متى:",
+    where: "أين:",
+    qrAlt: "رمز QR",
+  },
 };
 
 export default ar;

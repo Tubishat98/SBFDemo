@@ -13,9 +13,21 @@ import { useRef } from "react";
 import { SbfButton } from "./SbfButton";
 import { MdOutlineDirections } from "react-icons/md";
 
+type PoIDrawerTranslations = {
+  overview: string;
+  noOverviewAvailable: string;
+  hours: string;
+  phone: string;
+  getDirections: string;
+  pointOfInterestAlt: string;
+  unavailable: string;
+};
+
 type PoIDrawerProps = {
   open: boolean;
   onClose: () => void;
+  dir?: "ltr" | "rtl";
+  translations: PoIDrawerTranslations;
   poi?: {
     displayName?: string;
     displayImage?: string;
@@ -29,8 +41,15 @@ type PoIDrawerProps = {
   } | null;
 };
 
-export default function PoIDrawer({ open, onClose, poi }: PoIDrawerProps) {
+export default function PoIDrawer({
+  open,
+  onClose,
+  poi,
+  dir = "ltr",
+  translations,
+}: PoIDrawerProps) {
   const startY = useRef<number | null>(null);
+  const isRTL = dir === "rtl";
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     startY.current = e.touches[0].clientY;
@@ -66,6 +85,7 @@ export default function PoIDrawer({ open, onClose, poi }: PoIDrawerProps) {
             h="fit-content"
             overflow="hidden"
             pb="env(safe-area-inset-bottom)"
+            dir={dir}
           >
             <Box
               pt={3}
@@ -81,34 +101,46 @@ export default function PoIDrawer({ open, onClose, poi }: PoIDrawerProps) {
             <Drawer.Body px={5} pb={8} overflowY="auto">
               <VStack align="stretch" gap={5}>
                 <Box>
-                  <Text fontSize="2xl" fontWeight="700">
+                  <Text
+                    fontSize="2xl"
+                    fontWeight="700"
+                    textAlign={isRTL ? "right" : "left"}
+                  >
                     {poi?.displayName}
                   </Text>
 
-                  <HStack gap={2} mt={2} color="gray.600" flexWrap="wrap">
+                  <HStack
+                    gap={2}
+                    mt={2}
+                    color="gray.600"
+                    flexWrap="wrap"
+                    justify={isRTL ? "flex-end" : "flex-start"}
+                  >
                     <Text>{poi?.stars}</Text>
+
                     <RatingGroup.Root
                       readOnly
                       count={5}
                       defaultValue={poi?.stars}
                       size="sm"
-                      colorPalette={"yellow"}
+                      colorPalette="yellow"
                     >
                       <RatingGroup.HiddenInput />
                       <RatingGroup.Control />
                     </RatingGroup.Root>
+
                     <Text>({poi?.ratingCount})</Text>
                     <Text>•</Text>
-                    <Text>{poi?.price ?? "-"}</Text>
+                    <Text>{poi?.price ?? translations.unavailable}</Text>
                     <Text>•</Text>
-                    <Text>{poi?.type ?? "-"}</Text>
+                    <Text>{poi?.type ?? translations.unavailable}</Text>
                   </HStack>
                 </Box>
 
                 {poi?.displayImage && (
                   <Image
                     src={poi.displayImage}
-                    alt={poi.displayName ?? "Point of interest"}
+                    alt={poi.displayName ?? translations.pointOfInterestAlt}
                     borderRadius="16px"
                     w="100%"
                     h="220px"
@@ -116,26 +148,46 @@ export default function PoIDrawer({ open, onClose, poi }: PoIDrawerProps) {
                   />
                 )}
 
-                <Flex flexDir={"column"} gap={3}>
-                  <Text fontSize="lg" fontWeight="600" mb={2}>
-                    Overview
-                  </Text>
-                  <Text color="gray.700" lineHeight="1.7">
-                    {poi?.overview ?? "No overview available."}
+                <Flex flexDir="column" gap={3}>
+                  <Text
+                    fontSize="lg"
+                    fontWeight="600"
+                    mb={2}
+                    textAlign={isRTL ? "right" : "left"}
+                  >
+                    {translations.overview}
                   </Text>
 
-                  <HStack>
-                    <Text color={"black"} fontWeight={"700"}>
-                      Hours{" "}
+                  <Text
+                    color="gray.700"
+                    lineHeight="1.7"
+                    textAlign={isRTL ? "right" : "left"}
+                  >
+                    {poi?.overview ?? translations.noOverviewAvailable}
+                  </Text>
+
+                  <HStack
+                    justify={isRTL ? "flex-end" : "flex-start"}
+                    flexDirection={isRTL ? "row-reverse" : "row"}
+                  >
+                    <Text color="black" fontWeight="700">
+                      {translations.hours}
                     </Text>
                     <Text color="gray.700" lineHeight="1.7">
-                      {poi?.hours}
+                      {poi?.hours ?? translations.unavailable}
                     </Text>
                   </HStack>
-                  <HStack>
-                    <Text color={"black"} fontWeight={"700"}>
-                      {poi?.phone !== "" ? "Phone " : ""}
-                    </Text>
+
+                  <HStack
+                    justify={isRTL ? "flex-end" : "flex-start"}
+                    flexDirection={isRTL ? "row-reverse" : "row"}
+                  >
+                    {!!poi?.phone && (
+                      <Text color="black" fontWeight="700">
+                        {translations.phone}
+                      </Text>
+                    )}
+
                     <Text
                       color="#1B87BC"
                       lineHeight="1.7"
@@ -144,16 +196,13 @@ export default function PoIDrawer({ open, onClose, poi }: PoIDrawerProps) {
                         cursor: "pointer",
                       }}
                     >
-                      {poi?.phone ?? poi?.phone}
+                      {poi?.phone ?? ""}
                     </Text>
                   </HStack>
                 </Flex>
 
-                <SbfButton
-                  variant={"primary"}
-                  leftIcon={<MdOutlineDirections />}
-                >
-                  Get Directions
+                <SbfButton variant="primary" leftIcon={<MdOutlineDirections />}>
+                  {translations.getDirections}
                 </SbfButton>
               </VStack>
             </Drawer.Body>

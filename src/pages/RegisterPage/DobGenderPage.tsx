@@ -16,6 +16,7 @@ const DobGenderPage = () => {
   const nav = useNavigate();
   const { language, isRTL } = useUser();
   const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
 
   const [values, setValues] = useState<Values>({ dob: "", gender: "" });
 
@@ -55,16 +56,27 @@ const DobGenderPage = () => {
       minH="100vh"
       pt="calc(env(safe-area-inset-top) + 50px)"
       pb="calc(env(safe-area-inset-bottom))"
-      pl={"32px"}
-      pr={"32px"}
+      pl="32px"
+      pr="32px"
       gap={6}
-      dir={isRTL ? "rtl" : "ltr"}
+      dir={dir}
     >
       <Flex direction="column">
-        <Span fontSize="32px" lineHeight="40px" color="black">
+        <Span
+          fontSize="32px"
+          lineHeight="40px"
+          color="black"
+          textAlign={isRTL ? "right" : "left"}
+        >
           {t.dobGender.dateOfBirth}
         </Span>
-        <Span fontSize="18px" lineHeight="24px" color="#525866" pt={2}>
+        <Span
+          fontSize="18px"
+          lineHeight="24px"
+          color="#525866"
+          pt={2}
+          textAlign={isRTL ? "right" : "left"}
+        >
           {t.dobGender.letsStartWithThis}
         </Span>
       </Flex>
@@ -73,9 +85,16 @@ const DobGenderPage = () => {
         fields={dobFields}
         values={values}
         setValue={setValue}
+        dir={dir}
+        translations={t.formField}
       />
 
-      <Span fontSize="32px" lineHeight="40px" color="black">
+      <Span
+        fontSize="32px"
+        lineHeight="40px"
+        color="black"
+        textAlign={isRTL ? "right" : "left"}
+      >
         {t.dobGender.gender}
       </Span>
 
@@ -83,6 +102,8 @@ const DobGenderPage = () => {
         fields={genderFields}
         values={values}
         setValue={setValue}
+        dir={dir}
+        translations={t.formField}
       />
 
       <SbfButton

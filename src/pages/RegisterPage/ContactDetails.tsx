@@ -18,6 +18,7 @@ const ContactDetails = () => {
   const nav = useNavigate();
   const { language, isRTL } = useUser();
   const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
 
   const [values, setValues] = useState<Values>({
     email: "",
@@ -67,12 +68,17 @@ const ContactDetails = () => {
       minH="100vh"
       pt="calc(env(safe-area-inset-top) + 50px)"
       pb="calc(env(safe-area-inset-bottom))"
-      pl={"32px"}
-      pr={"32px"}
+      pl="32px"
+      pr="32px"
       gap={6}
-      dir={isRTL ? "rtl" : "ltr"}
+      dir={dir}
     >
-      <Span fontSize="32px" lineHeight="40px" color="black">
+      <Span
+        fontSize="32px"
+        lineHeight="40px"
+        color="black"
+        textAlign={isRTL ? "right" : "left"}
+      >
         {t.contactDetails.title}
       </Span>
 
@@ -81,22 +87,36 @@ const ContactDetails = () => {
           fields={emailField}
           values={values}
           setValue={setValue}
+          dir={dir}
+          translations={t.formField}
         />
 
-        <HStack mt={2} align="center" color="#525866">
+        <HStack
+          mt={2}
+          align="center"
+          color="#525866"
+          justify={isRTL ? "flex-end" : "flex-start"}
+        >
           <AiFillExclamationCircle />
-          <Text fontSize="12px" lineHeight="16px" m={0}>
+          <Text
+            fontSize="12px"
+            lineHeight="16px"
+            m={0}
+            textAlign={isRTL ? "right" : "left"}
+          >
             {t.contactDetails.confirmationLater}
           </Text>
         </HStack>
       </Box>
 
-      <Flex gap={4}>
+      <Flex gap={4} direction={isRTL ? "row-reverse" : "row"}>
         <Flex flex={1}>
           <FormField<Values>
             fields={firstNameField}
             values={values}
             setValue={setValue}
+            dir={dir}
+            translations={t.formField}
           />
         </Flex>
 
@@ -105,6 +125,8 @@ const ContactDetails = () => {
             fields={lastNameField}
             values={values}
             setValue={setValue}
+            dir={dir}
+            translations={t.formField}
           />
         </Flex>
       </Flex>

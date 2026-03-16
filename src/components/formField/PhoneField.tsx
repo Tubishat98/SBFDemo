@@ -15,6 +15,8 @@ import {
   type ParsedCountry,
 } from "react-international-phone";
 import rawCountries from "./countries.json";
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 type Props = {
   value: string;
@@ -66,6 +68,8 @@ export function PhoneField({
   size = "md",
 }: Props) {
   const s = sizeStyles[size];
+  const { language, isRTL } = useUser();
+  const t = translations[language];
 
   const uiCountries = useMemo(
     () => toUiCountries(rawCountries as readonly RawCountry[]),
@@ -104,7 +108,6 @@ export function PhoneField({
         const digits = data.inputValue.replace(/[^\d]/g, "");
         onChange(digits.length === 0 ? "" : data.phone);
       },
-
       disableCountryGuess: true,
       disableDialCodeAndPrefix: true,
       forceDialCode: false,
@@ -113,7 +116,7 @@ export function PhoneField({
   const currentFlag = flagByIso2.get(country.iso2) ?? "🏳️";
 
   return (
-    <Box w="full">
+    <Box w="full" dir={isRTL ? "rtl" : "ltr"}>
       <Flex
         w="full"
         align="center"
@@ -122,6 +125,7 @@ export function PhoneField({
         borderRadius={`${s.radius}px`}
         overflow="hidden"
         bg="white"
+        direction={isRTL ? "rtl" : "ltr"}
       >
         <CountryDrawer
           disabled={disabled}
@@ -134,6 +138,9 @@ export function PhoneField({
           hPx={s.h}
           padXPx={s.padX}
           fontPx={s.font}
+          isRTL={isRTL}
+          title={t.phoneField.selectCountry}
+          searchPlaceholder={t.phoneField.searchByCountryOrCode}
         />
 
         <Box w="1px" alignSelf="stretch" bg="#E1E4EA" />
@@ -148,8 +155,10 @@ export function PhoneField({
           outline="none"
           fontSize={`${s.font}px`}
           px={`${s.padX}px`}
-          placeholder="Phone number"
+          placeholder={t.phoneField.phoneNumberPlaceholder}
           _focusVisible={{ boxShadow: "none" }}
+          textAlign={isRTL ? "right" : "left"}
+          dir={isRTL ? "rtl" : "ltr"}
         />
       </Flex>
     </Box>
@@ -167,6 +176,9 @@ function CountryDrawer({
   hPx,
   padXPx,
   fontPx,
+  isRTL,
+  title,
+  searchPlaceholder,
 }: {
   disabled?: boolean;
   flag: string;
@@ -178,6 +190,9 @@ function CountryDrawer({
   hPx: number;
   padXPx: number;
   fontPx: number;
+  isRTL: boolean;
+  title: string;
+  searchPlaceholder: string;
 }) {
   return (
     <Drawer.Root placement="bottom">
@@ -193,6 +208,7 @@ function CountryDrawer({
           gap={2}
           _hover={{ bg: "transparent" }}
           _active={{ bg: "transparent" }}
+          flexDirection={isRTL ? "row-reverse" : "row"}
         >
           <Text fontSize="lg" lineHeight="1">
             {flag}
@@ -206,17 +222,21 @@ function CountryDrawer({
       <Portal>
         <Drawer.Backdrop />
         <Drawer.Positioner>
-          <Drawer.Content roundedTop="l3">
+          <Drawer.Content roundedTop="l3" dir={isRTL ? "rtl" : "ltr"}>
             <Drawer.Header>
-              <Drawer.Title>Select country</Drawer.Title>
+              <Drawer.Title textAlign={isRTL ? "right" : "left"}>
+                {title}
+              </Drawer.Title>
             </Drawer.Header>
 
             <Drawer.Body>
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by country or code"
+                placeholder={searchPlaceholder}
                 mb={4}
+                textAlign={isRTL ? "right" : "left"}
+                dir={isRTL ? "rtl" : "ltr"}
               />
 
               <Flex direction="column" gap={1}>
@@ -228,7 +248,11 @@ function CountryDrawer({
                       w="full"
                       onClick={() => onPick(c.iso2)}
                     >
-                      <Flex align="center" gap={3}>
+                      <Flex
+                        align="center"
+                        gap={3}
+                        flexDirection={isRTL ? "row-reverse" : "row"}
+                      >
                         <Text fontSize="lg">{c.flag}</Text>
                         <Text fontWeight="600">{c.name}</Text>
                       </Flex>

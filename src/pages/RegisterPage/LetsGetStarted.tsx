@@ -25,6 +25,7 @@ const LetsGetStarted = () => {
   const navigate = useNavigate();
   const { language, isRTL } = useUser();
   const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
 
   const [values, setValues] = useState<Values>({ phone: "" });
 
@@ -52,9 +53,9 @@ const LetsGetStarted = () => {
       minH="100vh"
       pt="calc(env(safe-area-inset-top))"
       pb="calc(env(safe-area-inset-bottom))"
-      pl={"32px"}
-      pr={"32px"}
-      dir={isRTL ? "rtl" : "ltr"}
+      pl="32px"
+      pr="32px"
+      dir={dir}
     >
       <Flex justify="center">
         <Image
@@ -67,11 +68,11 @@ const LetsGetStarted = () => {
       </Flex>
 
       <Text
-        fontSize={"32px"}
-        textAlign={"center"}
+        fontSize="32px"
+        textAlign="center"
         pt={8}
-        color={"#2E2E2E"}
-        fontWeight={"500"}
+        color="#2E2E2E"
+        fontWeight="500"
       >
         {t.letsGetStarted.title}
       </Text>
@@ -81,12 +82,14 @@ const LetsGetStarted = () => {
           fields={fields}
           values={values}
           setValue={setValue}
+          dir={dir}
+          translations={t.formField}
         />
       </Box>
 
       <SbfButton
-        variant={"primary"}
-        size={"lg"}
+        variant="primary"
+        size="lg"
         isDisabled={isEmpty}
         onClick={() => navigate("/otp")}
       >
@@ -94,31 +97,31 @@ const LetsGetStarted = () => {
       </SbfButton>
 
       <HStack pt={5} pb={5}>
-        <Separator flex="1" borderColor={"#E1E4EA"} />
-        <Text flexShrink="0" color={"#717784"} fontSize={"11px"}>
+        <Separator flex="1" borderColor="#E1E4EA" />
+        <Text flexShrink="0" color="#717784" fontSize="11px">
           {t.letsGetStarted.or}
         </Text>
-        <Separator flex="1" borderColor={"#E1E4EA"} />
+        <Separator flex="1" borderColor="#E1E4EA" />
       </HStack>
 
-      <Flex flexDir={"column"} gap={3}>
-        <SbfButton variant={"secondary"} justify={"start"} size={"md"}>
+      <Flex flexDir="column" gap={3}>
+        <SbfButton variant="secondary" justify="start" size="md">
           {t.letsGetStarted.continueWithNationalId}
         </SbfButton>
 
         <SbfButton
-          variant={"secondary"}
-          justify={"start"}
-          size={"md"}
+          variant="secondary"
+          justify="start"
+          size="md"
           leftIcon={<FcGoogle />}
         >
           {t.letsGetStarted.continueWithGoogle}
         </SbfButton>
 
         <SbfButton
-          variant={"secondary"}
-          justify={"start"}
-          size={"md"}
+          variant="secondary"
+          justify="start"
+          size="md"
           leftIcon={<FaApple />}
         >
           {t.letsGetStarted.continueWithApple}
@@ -126,19 +129,19 @@ const LetsGetStarted = () => {
       </Flex>
 
       <Flex
-        flexDir={"column"}
+        flexDir="column"
         gap={2}
-        justifyContent={"center"}
-        align={"center"}
+        justifyContent="center"
+        align="center"
         pt={10}
       >
-        <Text color={"#161616"} fontSize={"20px"} lineHeight={"20px"}>
+        <Text color="#161616" fontSize="20px" lineHeight="20px">
           {t.letsGetStarted.alreadyHaveAccount}
         </Text>
         <Text
-          color={"#0052CC"}
-          fontSize={"18px"}
-          lineHeight={"24px"}
+          color="#0052CC"
+          fontSize="18px"
+          lineHeight="24px"
           onClick={() => navigate("/home")}
           cursor="pointer"
         >
@@ -151,8 +154,8 @@ const LetsGetStarted = () => {
           fontSize="12px"
           color="#525866"
           textAlign="center"
-          lineHeight={"16px"}
-          fontWeight={"400"}
+          lineHeight="16px"
+          fontWeight="400"
         >
           {t.letsGetStarted.termsPrefix}{" "}
           <Link

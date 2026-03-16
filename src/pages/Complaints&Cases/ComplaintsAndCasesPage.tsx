@@ -8,7 +8,7 @@ import { translations } from "../../locales";
 
 const ComplaintsAndCasesPage = () => {
   const navigate = useNavigate();
-  const { language } = useUser();
+  const { language, isRTL } = useUser();
   const t = translations[language];
 
   const userCases = [
@@ -43,6 +43,7 @@ const ComplaintsAndCasesPage = () => {
         title={t.complaintsAndCases.title}
         action="add"
         onAdd={() => onAddNewCase()}
+        dir={isRTL ? "rtl" : "ltr"}
       />
 
       <Box w={"100%"} px={{ base: "20px", md: "100px" }} pb={"42px"}>

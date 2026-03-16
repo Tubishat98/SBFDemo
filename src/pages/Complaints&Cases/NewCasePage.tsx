@@ -24,6 +24,7 @@ const NewCasePage = () => {
 
   const { language } = useUser();
   const t = translations[language];
+  const dir = language === "ar" ? "rtl" : "ltr";
 
   const isDisabled = !values.caseType || !values.caseDesc;
 
@@ -78,34 +79,57 @@ const NewCasePage = () => {
 
   return (
     <>
-      <HeaderNavBar onBack={onBack} title={t.newCase.title} action="menu" />
+      <HeaderNavBar
+        onBack={onBack}
+        title={t.newCase.title}
+        action="menu"
+        dir={dir}
+      />
 
-      <Flex direction="column" minH="100vh">
-        <Box w={"100%"} px={{ base: "20px", md: "100px" }} pb={"42px"}>
-          <Text fontSize="12px" color="#161616" mb={"27px"}>
+      <Flex direction="column" minH="100vh" dir={dir}>
+        <Box w="100%" px={{ base: "20px", md: "100px" }} pb="42px">
+          <Text
+            fontSize="12px"
+            color="#161616"
+            mb="27px"
+            textAlign={dir === "rtl" ? "right" : "left"}
+          >
             {t.newCase.description}
           </Text>
 
-          <Box mb={"24px"}>
+          <Box mb="24px">
             <FormField<Values>
               fields={caseFields}
               values={values}
               setValue={setValue}
+              dir={dir}
+              translations={t.formField}
             />
 
-            <Stack direction={"row"} justifyItems={"center"} mt={"10px"}>
-              <LuClock3 color={"#717171"} />
-              <Text fontSize={"12px"} color={"#717171"}>
+            <Stack
+              direction="row"
+              align="center"
+              mt="10px"
+              justify={dir === "rtl" ? "flex-end" : "flex-start"}
+            >
+              <LuClock3 color="#717171" />
+              <Text
+                fontSize="12px"
+                color="#717171"
+                textAlign={dir === "rtl" ? "right" : "left"}
+              >
                 {t.newCase.helperText}
               </Text>
             </Stack>
           </Box>
 
-          <Box mb={"24px"}>
+          <Box mb="24px">
             <FormField<Values>
               fields={caseDescFields}
               values={values}
               setValue={setValue}
+              dir={dir}
+              translations={t.formField}
             />
           </Box>
 
@@ -113,12 +137,14 @@ const NewCasePage = () => {
             fields={caseuploadFields}
             values={values}
             setValue={setValue}
+            dir={dir}
+            translations={t.formField}
           />
         </Box>
 
-        <Box mb={"72px"} w={"100%"} px={{ base: "20px", md: "100px" }}>
+        <Box mb="72px" w="100%" px={{ base: "20px", md: "100px" }}>
           <SbfButton
-            w={"100%"}
+            w="100%"
             variant="primary"
             mt="auto"
             onClick={onCaseSubmitted}

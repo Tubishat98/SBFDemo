@@ -300,6 +300,49 @@ const en = {
   yourCases: {
     title: "Your Cases",
   },
+  phoneField: {
+    phoneNumberPlaceholder: "Phone number",
+    selectCountry: "Select country",
+    searchByCountryOrCode: "Search by country or code",
+  },
+  formField: {
+    selectPlaceholder: "Select...",
+    datePlaceholder: "DD / MM / YYYY",
+    uploadField: {
+      selectFile: "Select a file",
+      remove: "Remove",
+      helperText: "JPG, PNG or PDF, file size no more than 10MB",
+    },
+  },
+  hCardList: {
+    title: "Discover the Destinations",
+    exploreAllDestinations: "Explore All Destinations",
+    fallbackCardTitle: "WADI HANIFAH",
+    fallbackCardDescription:
+      "It covers a distance of 13.4 km from Al-Olab Dam (north) to Jeddah Road",
+  },
+  poiDrawer: {
+    overview: "Overview",
+    noOverviewAvailable: "No overview available.",
+    hours: "Hours",
+    phone: "Phone",
+    getDirections: "Get Directions",
+    pointOfInterestAlt: "Point of interest",
+    unavailable: "-",
+  },
+  stayInTouch: {
+    title: "Stay in Touch",
+    description:
+      "Join our newsletter to be notified of new events and exciting updates",
+    button: "Explore",
+    imageAlt: "Stay in touch",
+  },
+  ticketCard: {
+    eventPass: "Event Pass",
+    when: "When:",
+    where: "Where:",
+    qrAlt: "QR Code",
+  },
 };
 
 export default en;

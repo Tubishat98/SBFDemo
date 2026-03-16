@@ -10,8 +10,9 @@ import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
 
 const ProfilePage = () => {
-  const { user, language } = useUser();
+  const { user, language, isRTL } = useUser();
   const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
 
   const tickets = [
     {
@@ -81,31 +82,33 @@ const ProfilePage = () => {
   ];
 
   return (
-    <>
+    <Box dir={dir}>
       <HeaderNavBar
         title={`${user?.firstName} ${user?.lastName ?? ""}`.trim()}
         action="menu"
-        mb={"29px"}
+        mb="29px"
+        dir={dir}
       />
 
-      <Box w={"100%"} px={"20px"} mb={"32px"}>
+      <Box w="100%" px="20px" mb="32px">
         <UserStatusCard user={user} />
       </Box>
 
-      <Box w={"100%"} ps={{ base: "20px", md: "100px" }}>
+      <Box w="100%" px={{ base: "20px", md: "100px" }}>
         <CardsSlider
           title={t.profilePage.yourTickets}
-          type={"ticket"}
+          type="ticket"
           data={tickets}
-          titleFontSize={"20px"}
+          titleFontSize="20px"
+          dir={dir}
         />
       </Box>
 
-      <Box px={"20px"} py={2}>
-        <HealthCards stats={stats} activityItems={activityItems} />
+      <Box px="20px" py={2}>
+        <HealthCards stats={stats} activityItems={activityItems} dir={dir} />
         <StayInTouch />
       </Box>
-    </>
+    </Box>
   );
 };
 

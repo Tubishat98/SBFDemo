@@ -2,8 +2,9 @@ import { NavLink } from "react-router-dom";
 import profile from "../assets/images/user.png";
 import { useUser } from "../context/UserContext";
 import { translations } from "../locales";
+import type { ReactNode } from "react";
 
-function Icon({ children }: { children: React.ReactNode }) {
+function Icon({ children }: { children: ReactNode }) {
   return <span className="bn-icon">{children}</span>;
 }
 
@@ -66,9 +67,10 @@ const MapIcon = () => (
 export default function NavBar() {
   const { user, language, isRTL } = useUser();
   const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
 
   return (
-    <nav className="bn-wrap" dir={isRTL ? "rtl" : "ltr"}>
+    <nav className="bn-wrap" dir={dir}>
       <div className="bn-bar">
         <NavLink
           to="/home"
@@ -84,7 +86,7 @@ export default function NavBar() {
                     isActive ? "bn-activeColor bn-ico" : "bn-mutedColor bn-ico"
                   }
                 >
-                  <HomeIcon active={isActive} />
+                  <HomeIcon />
                 </span>
               </Icon>
               {isActive && <span className="bn-label">{t.navBar.home}</span>}
@@ -99,15 +101,20 @@ export default function NavBar() {
           }
         >
           {({ isActive }) => (
-            <Icon>
-              <span
-                className={
-                  isActive ? "bn-activeColor bn-ico" : "bn-mutedColor bn-ico"
-                }
-              >
-                <MailIcon active={isActive} />
-              </span>
-            </Icon>
+            <>
+              <Icon>
+                <span
+                  className={
+                    isActive ? "bn-activeColor bn-ico" : "bn-mutedColor bn-ico"
+                  }
+                >
+                  <MailIcon />
+                </span>
+              </Icon>
+              {isActive && (
+                <span className="bn-label">{t.navBar.messages}</span>
+              )}
+            </>
           )}
         </NavLink>
 
@@ -118,15 +125,18 @@ export default function NavBar() {
           }
         >
           {({ isActive }) => (
-            <Icon>
-              <span
-                className={
-                  isActive ? "bn-activeColor bn-ico" : "bn-mutedColor bn-ico"
-                }
-              >
-                <FolderIcon active={isActive} />
-              </span>
-            </Icon>
+            <>
+              <Icon>
+                <span
+                  className={
+                    isActive ? "bn-activeColor bn-ico" : "bn-mutedColor bn-ico"
+                  }
+                >
+                  <FolderIcon />
+                </span>
+              </Icon>
+              {isActive && <span className="bn-label">{t.navBar.files}</span>}
+            </>
           )}
         </NavLink>
 
@@ -144,7 +154,7 @@ export default function NavBar() {
                     isActive ? "bn-mapActive bn-ico" : "bn-mutedColor bn-ico"
                   }
                 >
-                  <MapIcon active={isActive} />
+                  <MapIcon />
                 </span>
               </Icon>
               {isActive && <span className="bn-label">{t.navBar.map}</span>}
