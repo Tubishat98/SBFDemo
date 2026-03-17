@@ -3,6 +3,7 @@ body {
   width: 100%;
   overflow-x: hidden;
 }
+
 .slider-container {
   max-width: 500px;
   margin: auto;
@@ -14,22 +15,27 @@ body {
 /* Map Customizations */
 /**********************/
 #interactiveMap {
+
   .leaflet-overlay-pane svg:focus,
   .leaflet-overlay-pane svg *:focus {
     outline: none;
   }
+
   .leaflet-overlay-pane .trail-path,
   .leaflet-marker-pane .point-of-interest {
     transition: opacity 0.75s;
-    transition-delay: 0.4s;
+    &.entering, &.exiting, &.exited {
+      opacity: 0;
+    }
+  }
+  .leaflet-overlay-pane .trail-path {
+    &.exited, &.entering, &.entered {
+      transition-delay: 0.4s;
+    }
   }
   .leaflet-marker-pane .point-of-interest {
-    transition-delay: 0.6s;
-  }
-  @starting-style {
-    .leaflet-overlay-pane .trail-path,
-    .leaflet-marker-pane .point-of-interest {
-      opacity: 0;
+    &.exited, &.entering, &.entered {
+      transition-delay: 0.6s;
     }
   }
 
@@ -47,9 +53,14 @@ body {
     margin: 0.5em;
   }
 
-  .leaflet-marker-icon.poi-divicon {
+  .leaflet-marker-icon.area-marker {
     font-size: 1.1rem;
     transition: opacity 0.75s, translate 0.5s;
+
+    &.entering, &.exiting, &.exited {
+      opacity: 0;
+      translate: 0 2em;
+    }
 
     .poi-chip {
       display: flex;
@@ -77,30 +88,52 @@ body {
       }
     }
   }
-  @starting-style {
-    .leaflet-marker-icon.poi-divicon {
-      opacity: 0;
-      translate: 0 2em;
-    }
-  }
 
   .trails-list-wrapper {
     position: absolute;
     inset: 70% 0 0;
-    z-index: 1000;
+    z-index: 2000;
     overflow-y: auto;
     background: linear-gradient(to top, white, transparent);
     mask-image: linear-gradient(to top, black 95%, transparent);
     transition: opacity 1s, translate 0.75s;
-    transition-delay: 0.4s;
-  }
-  @starting-style {
-    .trails-list-wrapper {
+
+    &.entering, &.exiting, &.exited {
       opacity: 0;
       translate: 0 8em;
     }
+    &.entering, &.entered {
+      transition-delay: 0.4s;
+    }
+    &.exiting, &.exited {
+      z-index: 1000;
+    }
   }
+
+  .zoom-button-wrapper {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    z-index: 2000;
+    display: flex;
+    gap: 1rem;
+    transition: opacity 1s, bottom 0.75s;
+
+    &.entering, &.exiting, &.exited {
+      opacity: 0;
+      bottom: -7em;
+    }
+    &.entering, &.entered {
+      transition-delay: 0.4s;
+    }
+    &.exiting, &.exited {
+      z-index: 1000;
+    }
+  }
+
 }
+
 .bn-wrap {
   padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
   background: #fff;
@@ -132,6 +165,7 @@ body {
 .bn-item.active {
   background: #f4f4f4;
 }
+
 .bn-icon {
   display: inline-flex;
   align-items: center;
@@ -141,18 +175,22 @@ body {
 .bn-ico svg {
   display: block;
 }
+
 .bn-label {
   margin-left: 10px;
   font-size: 16px;
   font-weight: 600;
   color: #111;
 }
+
 .bn-mutedColor {
   color: #666;
 }
+
 .bn-activeColor {
   color: #00b9c7;
 }
+
 .bn-mapActive {
   color: #ff6a4d;
 }
@@ -170,11 +208,13 @@ body {
   border-radius: 999px;
   object-fit: cover;
 }
+
 .bn-avatar.ring {
   border: 2px solid #f2b400;
   padding: 2px;
   background: #fff;
 }
+
 /* src/styles/fonts.css */
 @font-face {
   font-family: "SF Pro";
