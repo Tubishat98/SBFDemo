@@ -112,7 +112,7 @@ const CardsSlider = ({
 
       <Box
         className="product-slider-container"
-        sx={{
+        css={{
           ".slick-list": { overflow: "hidden" },
           ".slick-track": { display: "flex", marginLeft: 0, marginRight: 0 },
           ".slick-slide > div": { height: "100%" },

@@ -93,7 +93,6 @@ export function FormField<TValues extends Record<string, unknown>>({
                 defaultCountry={f.defaultCountry ?? "jo"}
                 disabled={disabled}
                 size="md"
-                dir={dir}
               />
             )}
 
@@ -105,7 +104,6 @@ export function FormField<TValues extends Record<string, unknown>>({
                 placeholder={f.placeholder ?? translations.selectPlaceholder}
                 disabled={disabled}
                 fullWidth
-                dir={dir}
               />
             )}
 

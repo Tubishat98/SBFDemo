@@ -287,6 +287,8 @@ const ar = {
     home: "الرئيسية",
     map: "الخريطة",
     profile: "الملف الشخصي",
+    messages: "الرسائل",
+    files: "الملفات",
   },
   listOfCases: {
     title: "قضاياك",

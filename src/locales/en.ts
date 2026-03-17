@@ -287,6 +287,8 @@ const en = {
     home: "Home",
     map: "Map",
     profile: "Profile",
+    messages: "Messages",
+    files: "Files",
   },
   listOfCases: {
     title: "Your Cases",
