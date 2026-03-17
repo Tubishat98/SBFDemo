@@ -257,6 +257,7 @@ export default function MapLayout() {
       ], { duration: 0.6 }), 100);
     } else if (bounds) {
       onClose();
+      markerById.current.forEach(m => m.closePopup());
       setTimeout(() => mapRef.current?.flyToBounds(bounds, { duration: 0.6 }), 100);
     }
   }, [area, bounds]);
