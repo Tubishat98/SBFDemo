@@ -116,7 +116,13 @@ const ActivitiesPage = () => {
   }, [id]);
 
   return (
-    <Box bg="#F7FAFC" minH="100vh" pb="120px" dir={isRTL ? "rtl" : "ltr"}>
+    <Box
+      bg="#F7FAFC"
+      minH="100vh"
+      pb="120px"
+      dir={isRTL ? "rtl" : "ltr"}
+      pt="calc(env(safe-area-inset-top))"
+    >
       <Box
         maxW="1200px"
         mx="auto"
@@ -130,8 +136,9 @@ const ActivitiesPage = () => {
           fontSize="14px"
           mb="16px"
           width="fit-content"
+          textAlign={"center"}
         >
-          {isRTL ? `${t.activities.back} →` : `← ${t.activities.back}`}
+          {isRTL ? `→ ${t.activities.back} ` : `← ${t.activities.back}`}
         </Text>
 
         <Grid templateColumns={{ base: "1fr", lg: "1.5fr 0.9fr" }} gap="24px">

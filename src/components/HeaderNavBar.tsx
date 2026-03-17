@@ -1,10 +1,5 @@
 import { HStack, IconButton, Text } from "@chakra-ui/react";
-import {
-  LuChevronLeft,
-  LuChevronRight,
-  LuEllipsisVertical,
-  LuPlus,
-} from "react-icons/lu";
+import { LuChevronLeft, LuEllipsisVertical, LuPlus } from "react-icons/lu";
 
 interface HeaderNavBarProps {
   onBack?: () => void;
@@ -37,7 +32,7 @@ const HeaderNavBar = ({
       <HStack w="100%" flexDirection={isRTL ? "row-reverse" : "row"}>
         {onBack && (
           <IconButton aria-label="Go back" variant="ghost" onClick={onBack}>
-            {isRTL ? <LuChevronRight /> : <LuChevronLeft />}
+            <LuChevronLeft />
           </IconButton>
         )}
 

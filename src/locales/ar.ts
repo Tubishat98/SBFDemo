@@ -343,6 +343,10 @@ const ar = {
     where: "أين:",
     qrAlt: "رمز QR",
   },
+  contentCard: {
+    explore: "استكشاف",
+    running: "قيد التشغيل",
+  },
 };
 
 export default ar;

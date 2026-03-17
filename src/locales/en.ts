@@ -343,6 +343,10 @@ const en = {
     where: "Where:",
     qrAlt: "QR Code",
   },
+  contentCard: {
+    explore: "Explore",
+    running: "Running",
+  },
 };
 
 export default en;

@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useRef, useState } from "react";
 import Slider from "react-slick";
 import { Box, Stack, Text } from "@chakra-ui/react";
 import "slick-carousel/slick/slick-theme.css";
@@ -21,6 +22,34 @@ const CardsSlider = ({
   dir = "ltr",
 }: CardsSliderProps) => {
   const isRTL = dir === "rtl";
+  const sliderRef = useRef<any>(null);
+  const [ready, setReady] = useState(false);
+
+  const displayData = useMemo(() => {
+    return isRTL ? [...data].reverse() : data;
+  }, [data, isRTL]);
+
+  useEffect(() => {
+    setReady(false);
+
+    const raf1 = requestAnimationFrame(() => {
+      const raf2 = requestAnimationFrame(() => {
+        setReady(true);
+
+        setTimeout(() => {
+          try {
+            sliderRef.current?.innerSlider?.onWindowResized?.();
+            sliderRef.current?.innerSlider?.resizeWindow?.();
+            sliderRef.current?.slickGoTo?.(0, true);
+          } catch {}
+        }, 0);
+      });
+
+      return () => cancelAnimationFrame(raf2);
+    });
+
+    return () => cancelAnimationFrame(raf1);
+  }, [dir, data.length]);
 
   const settings = {
     infinite: false,
@@ -28,14 +57,17 @@ const CardsSlider = ({
     speed: 500,
     slidesToShow: 1.2,
     slidesToScroll: 1,
-    rtl: isRTL,
+    rtl: false,
+    initialSlide: 0,
+    arrows: false,
     responsive: [
       {
         breakpoint: 1300,
         settings: {
           slidesToShow: 1.2,
           slidesToScroll: 1,
-          rtl: isRTL,
+          rtl: false,
+          initialSlide: 0,
         },
       },
       {
@@ -43,14 +75,31 @@ const CardsSlider = ({
         settings: {
           slidesToShow: 1.2,
           slidesToScroll: 1,
-          rtl: isRTL,
+          rtl: false,
+          initialSlide: 0,
         },
       },
     ],
   };
 
+  if (!ready) {
+    return (
+      <Box maxW="100%" overflow="hidden" mb="23px">
+        <Stack mb="24px">
+          <Text
+            fontSize={titleFontSize}
+            fontWeight="590"
+            textAlign={isRTL ? "right" : "left"}
+          >
+            {title}
+          </Text>
+        </Stack>
+      </Box>
+    );
+  }
+
   return (
-    <Box maxW="100%" overflowX="hidden" mb="23px" dir={dir}>
+    <Box maxW="100%" overflow="hidden" mb="23px">
       <Stack mb="24px">
         <Text
           fontSize={titleFontSize}
@@ -61,9 +110,16 @@ const CardsSlider = ({
         </Text>
       </Stack>
 
-      <Box className="product-slider-container" dir={dir}>
-        <Slider {...settings}>
-          {data.map((item: any, index: number) => (
+      <Box
+        className="product-slider-container"
+        sx={{
+          ".slick-list": { overflow: "hidden" },
+          ".slick-track": { display: "flex", marginLeft: 0, marginRight: 0 },
+          ".slick-slide > div": { height: "100%" },
+        }}
+      >
+        <Slider ref={sliderRef} {...settings}>
+          {displayData.map((item: any, index: number) => (
             <Box key={index} p={2} w="100%">
               {type === "ticket" ? (
                 <TicketCard {...item} dir={dir} />
