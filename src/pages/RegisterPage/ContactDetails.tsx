@@ -5,6 +5,8 @@ import { useState } from "react";
 import { FormField } from "../../components/formField/FormField";
 import type { FieldConfig } from "../../types/FormFieldTypes";
 import { AiFillExclamationCircle } from "react-icons/ai";
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 type Values = {
   email: string;
@@ -14,6 +16,9 @@ type Values = {
 
 const ContactDetails = () => {
   const nav = useNavigate();
+  const { language, isRTL } = useUser();
+  const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
 
   const [values, setValues] = useState<Values>({
     email: "",
@@ -28,30 +33,30 @@ const ContactDetails = () => {
   const emailField: FieldConfig[] = [
     {
       name: "email",
-      label: "Email Address",
+      label: t.contactDetails.emailAddress,
       type: "text",
       required: false,
-      placeholder: "Email",
+      placeholder: t.contactDetails.emailPlaceholder,
     },
   ];
 
   const firstNameField: FieldConfig[] = [
     {
       name: "firstName",
-      label: "First Name",
+      label: t.contactDetails.firstName,
       type: "text",
       required: false,
-      placeholder: "First name",
+      placeholder: t.contactDetails.firstNamePlaceholder,
     },
   ];
 
   const lastNameField: FieldConfig[] = [
     {
       name: "lastName",
-      label: "Last Name",
+      label: t.contactDetails.lastName,
       type: "text",
       required: false,
-      placeholder: "Last name",
+      placeholder: t.contactDetails.lastNamePlaceholder,
     },
   ];
 
@@ -63,12 +68,18 @@ const ContactDetails = () => {
       minH="100vh"
       pt="calc(env(safe-area-inset-top) + 50px)"
       pb="calc(env(safe-area-inset-bottom))"
-      pl={"32px"}
-      pr={"32px"}
+      pl="32px"
+      pr="32px"
       gap={6}
+      dir={dir}
     >
-      <Span fontSize="32px" lineHeight="40px" color="black">
-        Contact Details
+      <Span
+        fontSize="32px"
+        lineHeight="40px"
+        color="black"
+        textAlign={isRTL ? "right" : "left"}
+      >
+        {t.contactDetails.title}
       </Span>
 
       <Box>
@@ -76,21 +87,36 @@ const ContactDetails = () => {
           fields={emailField}
           values={values}
           setValue={setValue}
+          dir={dir}
+          translations={t.formField}
         />
 
-        <HStack mt={2} align="center" color="#525866">
+        <HStack
+          mt={2}
+          align="center"
+          color="#525866"
+          justify={isRTL ? "flex-end" : "flex-start"}
+        >
           <AiFillExclamationCircle />
-          <Text fontSize="12px" lineHeight="16px" m={0}>
-            We’ll ask for a confirmation later
+          <Text
+            fontSize="12px"
+            lineHeight="16px"
+            m={0}
+            textAlign={isRTL ? "right" : "left"}
+          >
+            {t.contactDetails.confirmationLater}
           </Text>
         </HStack>
       </Box>
-      <Flex gap={4}>
+
+      <Flex gap={4} direction={isRTL ? "row-reverse" : "row"}>
         <Flex flex={1}>
           <FormField<Values>
             fields={firstNameField}
             values={values}
             setValue={setValue}
+            dir={dir}
+            translations={t.formField}
           />
         </Flex>
 
@@ -99,6 +125,8 @@ const ContactDetails = () => {
             fields={lastNameField}
             values={values}
             setValue={setValue}
+            dir={dir}
+            translations={t.formField}
           />
         </Flex>
       </Flex>
@@ -109,7 +137,7 @@ const ContactDetails = () => {
         onClick={() => nav("/intrests")}
         isDisabled={isDisabled}
       >
-        Next
+        {t.contactDetails.next}
       </SbfButton>
     </Flex>
   );

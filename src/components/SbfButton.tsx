@@ -4,6 +4,7 @@ import * as React from "react";
 import { chakra, type HTMLChakraProps } from "@chakra-ui/react";
 import type { RecipeVariantProps } from "@chakra-ui/react";
 import { SbfButtonRecipe } from "../styles/recipes/shared-button.recipe";
+import { useUser } from "../context/UserContext";
 
 const StyledButton = chakra("button", SbfButtonRecipe);
 
@@ -19,6 +20,8 @@ export type SbfButtonProps = Omit<BaseProps, "disabled"> &
   };
 
 export function SbfButton(props: SbfButtonProps) {
+  const { isRTL } = useUser();
+
   const {
     leftIcon,
     children,
@@ -30,10 +33,12 @@ export function SbfButton(props: SbfButtonProps) {
   } = props;
 
   const disabled = Boolean(isDisabled || isLoading);
+  const dir = isRTL ? "rtl" : "ltr";
 
   return (
     <StyledButton
       {...rest}
+      dir={dir}
       disabled={disabled}
       aria-disabled={disabled || undefined}
       aria-busy={isLoading || undefined}
@@ -46,7 +51,15 @@ export function SbfButton(props: SbfButtonProps) {
       }}
     >
       {isLoading ? (
-        <>
+        <span
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "8px",
+            flexDirection: isRTL ? "row-reverse" : "row",
+          }}
+        >
           <span
             aria-hidden="true"
             style={{
@@ -61,12 +74,20 @@ export function SbfButton(props: SbfButtonProps) {
             }}
           />
           <span>{loadingText ?? children}</span>
-        </>
+        </span>
       ) : (
-        <>
+        <span
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "8px",
+            flexDirection: isRTL ? "row-reverse" : "row",
+          }}
+        >
           {leftIcon ? <span aria-hidden="true">{leftIcon}</span> : null}
           <span>{children}</span>
-        </>
+        </span>
       )}
 
       <style>{`

@@ -14,12 +14,19 @@ import type { FieldConfig } from "../../types/FormFieldTypes";
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 type Values = {
   phone: string;
 };
+
 const LetsGetStarted = () => {
   const navigate = useNavigate();
+  const { language, isRTL } = useUser();
+  const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
+
   const [values, setValues] = useState<Values>({ phone: "" });
 
   const setValue = <K extends keyof Values>(name: K, value: Values[K]) => {
@@ -36,7 +43,7 @@ const LetsGetStarted = () => {
       type: "phone",
       required: false,
       defaultCountry: "sa",
-      placeholder: "Enter phone number",
+      placeholder: t.letsGetStarted.phonePlaceholder,
     },
   ];
 
@@ -46,10 +53,10 @@ const LetsGetStarted = () => {
       minH="100vh"
       pt="calc(env(safe-area-inset-top))"
       pb="calc(env(safe-area-inset-bottom))"
-      pl={"32px"}
-      pr={"32px"}
+      pl="32px"
+      pr="32px"
+      dir={dir}
     >
-      {" "}
       <Flex justify="center">
         <Image
           src="splash.png"
@@ -59,108 +66,120 @@ const LetsGetStarted = () => {
           objectFit="contain"
         />
       </Flex>
+
       <Text
-        fontSize={"32px"}
-        textAlign={"center"}
+        fontSize="32px"
+        textAlign="center"
         pt={8}
-        color={"#2E2E2E"}
-        fontWeight={"500"}
+        color="#2E2E2E"
+        fontWeight="500"
       >
-        Let's Get Started
+        {t.letsGetStarted.title}
       </Text>
+
       <Box pt={5} pb={5}>
         <FormField<Values>
           fields={fields}
           values={values}
           setValue={setValue}
+          dir={dir}
+          translations={t.formField}
         />
       </Box>
+
       <SbfButton
-        variant={"primary"}
-        size={"lg"}
+        variant="primary"
+        size="lg"
         isDisabled={isEmpty}
         onClick={() => navigate("/otp")}
       >
-        Continue
+        {t.letsGetStarted.continue}
       </SbfButton>
+
       <HStack pt={5} pb={5}>
-        <Separator flex="1" borderColor={"#E1E4EA"} />
-        <Text flexShrink="0" color={"#717784"} fontSize={"11px"}>
-          OR
+        <Separator flex="1" borderColor="#E1E4EA" />
+        <Text flexShrink="0" color="#717784" fontSize="11px">
+          {t.letsGetStarted.or}
         </Text>
-        <Separator flex="1" borderColor={"#E1E4EA"} />
+        <Separator flex="1" borderColor="#E1E4EA" />
       </HStack>
-      <Flex flexDir={"column"} gap={3}>
-        <SbfButton variant={"secondary"} justify={"start"} size={"md"}>
-          Continue with National Id
+
+      <Flex flexDir="column" gap={3}>
+        <SbfButton variant="secondary" justify="start" size="md">
+          {t.letsGetStarted.continueWithNationalId}
         </SbfButton>
+
         <SbfButton
-          variant={"secondary"}
-          justify={"start"}
-          size={"md"}
+          variant="secondary"
+          justify="start"
+          size="md"
           leftIcon={<FcGoogle />}
         >
-          Continue with Google
+          {t.letsGetStarted.continueWithGoogle}
         </SbfButton>
+
         <SbfButton
-          variant={"secondary"}
-          justify={"start"}
-          size={"md"}
+          variant="secondary"
+          justify="start"
+          size="md"
           leftIcon={<FaApple />}
         >
-          Continue with Apple
+          {t.letsGetStarted.continueWithApple}
         </SbfButton>
       </Flex>
+
       <Flex
-        flexDir={"column"}
+        flexDir="column"
         gap={2}
-        justifyContent={"center"}
-        align={"center"}
+        justifyContent="center"
+        align="center"
         pt={10}
       >
-        <Text color={"#161616"} fontSize={"20px"} lineHeight={"20px"}>
-          Do you already have an account?
+        <Text color="#161616" fontSize="20px" lineHeight="20px">
+          {t.letsGetStarted.alreadyHaveAccount}
         </Text>
         <Text
-          color={"#0052CC"}
-          fontSize={"18px"}
-          lineHeight={"24px"}
+          color="#0052CC"
+          fontSize="18px"
+          lineHeight="24px"
           onClick={() => navigate("/home")}
+          cursor="pointer"
         >
-          Login
+          {t.letsGetStarted.login}
         </Text>
       </Flex>
+
       <Box mt="auto" pt={8}>
         <Text
           fontSize="12px"
           color="#525866"
           textAlign="center"
-          lineHeight={"16px"}
-          fontWeight={"400"}
+          lineHeight="16px"
+          fontWeight="400"
         >
-          By continuing, you agree to &Again’s{" "}
+          {t.letsGetStarted.termsPrefix}{" "}
           <Link
             href="/consumer-terms"
             color="blue.600"
             textDecoration="underline"
           >
-            Consumer Terms
+            {t.letsGetStarted.consumerTerms}
           </Link>{" "}
-          and{" "}
+          {t.letsGetStarted.and}{" "}
           <Link
             href="/usage-policy"
             color="blue.600"
             textDecoration="underline"
           >
-            Usage Policy
+            {t.letsGetStarted.usagePolicy}
           </Link>
-          , and acknowledge their{" "}
+          , {t.letsGetStarted.acknowledge}{" "}
           <Link
             href="/privacy-policy"
             color="blue.600"
             textDecoration="underline"
           >
-            Privacy Policy
+            {t.letsGetStarted.privacyPolicy}
           </Link>
           .
         </Text>

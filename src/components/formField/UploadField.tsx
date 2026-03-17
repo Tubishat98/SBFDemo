@@ -3,6 +3,11 @@ import { Box, Button, Flex, Input, Text, Icon } from "@chakra-ui/react";
 import { useColorModeValue } from "../ui/color-mode";
 import { FiUploadCloud } from "react-icons/fi";
 
+type UploadFieldTranslations = {
+  selectFile: string;
+  remove: string;
+};
+
 type Props = {
   value: File[];
   onChange: (files: File[]) => void;
@@ -10,6 +15,13 @@ type Props = {
   multiple?: boolean;
   disabled?: boolean;
   helperText?: string;
+  dir?: "ltr" | "rtl";
+  translations?: UploadFieldTranslations;
+};
+
+const defaultTranslations: UploadFieldTranslations = {
+  selectFile: "Select a file",
+  remove: "Remove",
 };
 
 export function UploadField({
@@ -19,6 +31,8 @@ export function UploadField({
   multiple = false,
   disabled = false,
   helperText = "JPG, PNG or PDF, file size no more than 10MB",
+  dir = "ltr",
+  translations = defaultTranslations,
 }: Props) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -43,7 +57,7 @@ export function UploadField({
   };
 
   return (
-    <Box w="full">
+    <Box w="full" dir={dir}>
       <Input
         ref={inputRef}
         type="file"
@@ -64,7 +78,10 @@ export function UploadField({
         onClick={pickFiles}
         onKeyDown={(e) => {
           if (disabled) return;
-          if (e.key === "Enter" || e.key === " ") pickFiles();
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            pickFiles();
+          }
         }}
         onDragEnter={(e) => {
           e.preventDefault();
@@ -110,12 +127,13 @@ export function UploadField({
           justify="center"
           h="full"
           gap="2"
+          textAlign="center"
         >
           <Icon as={FiUploadCloud} boxSize="8" color={textMuted} />
           <Text fontSize="lg" fontWeight="600" color={titleColor}>
-            Select a file
+            {translations.selectFile}
           </Text>
-          <Text fontSize="sm" color={textMuted} textAlign="center">
+          <Text fontSize="sm" color={textMuted}>
             {acceptLabel}
           </Text>
         </Flex>
@@ -131,9 +149,15 @@ export function UploadField({
               py="2"
               px="2"
               borderRadius="md"
+              direction={dir === "rtl" ? "row-reverse" : "row"}
               _hover={disabled ? undefined : { bg: fileRowHoverBg }}
             >
-              <Text fontSize="sm" maxLines={1} maxW="70%">
+              <Text
+                fontSize="sm"
+                maxLines={1}
+                maxW="70%"
+                textAlign={dir === "rtl" ? "right" : "left"}
+              >
                 {f.name}
               </Text>
               <Button
@@ -145,7 +169,7 @@ export function UploadField({
                   onChange(value.filter((_, i) => i !== idx));
                 }}
               >
-                Remove
+                {translations.remove}
               </Button>
             </Flex>
           ))}

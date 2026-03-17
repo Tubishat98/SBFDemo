@@ -1,5 +1,5 @@
 body {
-  background: #F5F5F5 !important;
+  background: #f5f5f5 !important;
   width: 100%;
   overflow-x: hidden;
 }
@@ -153,8 +153,10 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   border-radius: 999px;
-  padding: 0 12px;
+  padding-block: 0;
+  padding-inline: 12px;
   text-decoration: none;
   color: #444;
   transition:
@@ -170,6 +172,13 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+.bn-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .bn-ico svg {
@@ -177,10 +186,11 @@ body {
 }
 
 .bn-label {
-  margin-left: 10px;
   font-size: 16px;
   font-weight: 600;
   color: #111;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .bn-mutedColor {
@@ -200,6 +210,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .bn-avatar {
@@ -207,12 +218,22 @@ body {
   height: 30px;
   border-radius: 999px;
   object-fit: cover;
+  display: block;
 }
 
 .bn-avatar.ring {
   border: 2px solid #f2b400;
   padding: 2px;
   background: #fff;
+}
+
+/* RTL support */
+.bn-wrap[dir="rtl"] .bn-bar {
+  direction: rtl;
+}
+
+.bn-wrap[dir="rtl"] .bn-item {
+  direction: rtl;
 }
 
 /* src/styles/fonts.css */

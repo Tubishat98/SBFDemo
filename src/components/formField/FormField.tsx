@@ -4,17 +4,34 @@ import { PhoneField } from "./PhoneField";
 import { UploadField } from "./UploadField";
 import { MenuSelect } from "./MenuSelect";
 import { FaRegCalendarAlt } from "react-icons/fa";
+
+type FormFieldTranslations = {
+  selectPlaceholder: string;
+  datePlaceholder: string;
+  uploadField: {
+    selectFile: string;
+    remove: string;
+    helperText: string;
+  };
+};
+
+type Props<TValues extends Record<string, unknown>> = {
+  fields: FieldConfig[];
+  values: TValues;
+  setValue: <K extends keyof TValues>(name: K, value: TValues[K]) => void;
+  disabled?: boolean;
+  dir?: "ltr" | "rtl";
+  translations: FormFieldTranslations;
+};
+
 export function FormField<TValues extends Record<string, unknown>>({
   fields,
   values,
   setValue,
   disabled,
-}: {
-  fields: FieldConfig[];
-  values: TValues;
-  setValue: <K extends keyof TValues>(name: K, value: TValues[K]) => void;
-  disabled?: boolean;
-}) {
+  dir = "ltr",
+  translations,
+}: Props<TValues>) {
   function formatDDMMYYYY(iso?: string) {
     if (!iso) return "";
     const [y, m, d] = iso.split("-");
@@ -22,17 +39,21 @@ export function FormField<TValues extends Record<string, unknown>>({
     return `${d}/${m}/${y}`;
   }
 
+  const isRtl = dir === "rtl";
+
   return (
-    <Flex direction="column" gap="4" w="full">
+    <Flex direction="column" gap="4" w="full" dir={dir}>
       {fields.map((f) => {
         const key = f.name as keyof TValues;
         const v = values[key];
 
         return (
           <Box key={f.name} w="full">
-            <Text mb="1" fontWeight="510">
-              {f.label} {f.required ? "*" : ""}
+            <Text mb="1" fontWeight="510" textAlign={isRtl ? "right" : "left"}>
+              {f.label}
+              {f.required ? " *" : ""}
             </Text>
+
             {f.type === "text" && (
               <Input
                 value={(v as string | undefined) ?? ""}
@@ -41,10 +62,13 @@ export function FormField<TValues extends Record<string, unknown>>({
                 onChange={(e) =>
                   setValue(key, e.target.value as TValues[typeof key])
                 }
-                borderRadius={"12px"}
-                fontSize={"16px"}
+                borderRadius="12px"
+                fontSize="16px"
+                textAlign={isRtl ? "right" : "left"}
+                dir={dir}
               />
             )}
+
             {f.type === "textarea" && (
               <Textarea
                 value={(v as string | undefined) ?? ""}
@@ -53,13 +77,15 @@ export function FormField<TValues extends Record<string, unknown>>({
                 onChange={(e) =>
                   setValue(key, e.target.value as TValues[typeof key])
                 }
-                borderRadius={"12px"}
-                borderColor={"#E1E4EA"}
-                background={'#fff'}
-                 size="lg"
-                
+                borderRadius="12px"
+                borderColor="#E1E4EA"
+                background="#fff"
+                size="lg"
+                textAlign={isRtl ? "right" : "left"}
+                dir={dir}
               />
             )}
+
             {f.type === "phone" && (
               <PhoneField
                 value={(v as string | undefined) ?? ""}
@@ -69,12 +95,13 @@ export function FormField<TValues extends Record<string, unknown>>({
                 size="md"
               />
             )}
+
             {f.type === "select" && (
               <MenuSelect
                 value={(v as string | undefined) ?? ""}
                 onChange={(val) => setValue(key, val as TValues[typeof key])}
                 options={f.options ?? []}
-                placeholder={f.placeholder ?? "Select..."}
+                placeholder={f.placeholder ?? translations.selectPlaceholder}
                 disabled={disabled}
                 fullWidth
               />
@@ -90,10 +117,12 @@ export function FormField<TValues extends Record<string, unknown>>({
                     type="text"
                     readOnly
                     value={formatDDMMYYYY((v as string | undefined) ?? "")}
-                    placeholder="DD / MM / YYYY"
+                    placeholder={translations.datePlaceholder}
                     borderRadius="12px"
                     size="lg"
                     ps="44px"
+                    textAlign={isRtl ? "right" : "left"}
+                    dir={dir}
                   />
                 </InputGroup>
 
@@ -114,6 +143,7 @@ export function FormField<TValues extends Record<string, unknown>>({
                 />
               </Box>
             )}
+
             {f.type === "upload" && (
               <UploadField
                 value={(v as File[] | undefined) ?? []}
@@ -123,6 +153,9 @@ export function FormField<TValues extends Record<string, unknown>>({
                 accept={f.accept}
                 multiple={f.multiple}
                 disabled={disabled}
+                helperText={translations.uploadField.helperText}
+                translations={translations.uploadField}
+                dir={dir}
               />
             )}
           </Box>

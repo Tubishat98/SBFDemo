@@ -1,4 +1,6 @@
 import { Card, HStack, Image, Text, VStack, Box } from "@chakra-ui/react";
+import { useUser } from "../context/UserContext";
+import { translations } from "../locales";
 
 type TicketCardProps = {
   title: string;
@@ -17,6 +19,10 @@ const TicketCard = ({
   imageUrl,
   qrUrl,
 }: TicketCardProps) => {
+  const { language, isRTL } = useUser();
+  const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
+
   return (
     <Card.Root
       overflow="hidden"
@@ -26,6 +32,7 @@ const TicketCard = ({
       maxW="100%"
       border="none"
       outline="none"
+      dir={dir}
     >
       <Box position="relative" h="260px" w="full">
         <Image src={imageUrl} alt={title} w="full" h="full" objectFit="cover" />
@@ -38,7 +45,14 @@ const TicketCard = ({
           gradientTo="#344BAF"
         />
 
-        <Box position="absolute" bottom="6" left="6" right="6" color="white">
+        <Box
+          position="absolute"
+          bottom="6"
+          left="6"
+          right="6"
+          color="white"
+          textAlign={isRTL ? "right" : "left"}
+        >
           <Text fontSize="16px" fontWeight="800" lineHeight="24px">
             {title}
           </Text>
@@ -47,6 +61,7 @@ const TicketCard = ({
           </Text>
         </Box>
       </Box>
+
       <Box
         position="absolute"
         top="260px"
@@ -78,25 +93,48 @@ const TicketCard = ({
           px="5"
           py="5"
           gap="4"
+          flexDirection={isRTL ? "row-reverse" : "row"}
         >
-          <VStack align="start" gap="4" flex="1">
-            <Text fontSize="16px" fontWeight="700" color="black">
-              Event Pass
+          <VStack
+            align={isRTL ? "end" : "start"}
+            gap="4"
+            flex="1"
+          >
+            <Text
+              fontSize="16px"
+              fontWeight="700"
+              color="black"
+              textAlign={isRTL ? "right" : "left"}
+              w="100%"
+            >
+              {t.ticketCard.eventPass}
             </Text>
 
-            <VStack align="start" gap="2">
-              <Text fontSize="12px" lineHeight={"24px"} color="#2B2B2B">
+            <VStack align={isRTL ? "end" : "start"} gap="2" w="100%">
+              <Text
+                fontSize="12px"
+                lineHeight="24px"
+                color="#2B2B2B"
+                textAlign={isRTL ? "right" : "left"}
+                w="100%"
+              >
                 <Text as="span" fontWeight="700">
-                  When:
+                  {t.ticketCard.when}
                 </Text>{" "}
                 <Text as="span" fontWeight="400">
                   {date}
                 </Text>
               </Text>
 
-              <Text fontSize="12px" lineHeight={"24px"} color="#2B2B2B">
+              <Text
+                fontSize="12px"
+                lineHeight="24px"
+                color="#2B2B2B"
+                textAlign={isRTL ? "right" : "left"}
+                w="100%"
+              >
                 <Text as="span" fontWeight="700">
-                  Where:
+                  {t.ticketCard.where}
                 </Text>{" "}
                 <Text as="span" fontWeight="400">
                   {location}
@@ -115,7 +153,7 @@ const TicketCard = ({
           >
             <Image
               src={qrUrl}
-              alt="QR Code"
+              alt={t.ticketCard.qrAlt}
               w="92px"
               h="92px"
               objectFit="contain"

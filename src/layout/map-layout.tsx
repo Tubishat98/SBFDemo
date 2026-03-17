@@ -27,7 +27,8 @@ import { LuMinus, LuPlus } from "react-icons/lu";
 import { PiHandSwipeRight, PiHandTap } from "react-icons/pi";
 import DelayedRemove from "../components/DelayedRemove";
 import useDeferredValueWithDelay from "../utils/hooks/useDelayedValue";
-
+import { useUser } from "../context/UserContext";
+import translations from "../locales";
 const pointsOfInterests = {
   CoffeShop: {
     label: "Coffee Shop",
@@ -204,6 +205,8 @@ export default function MapLayout() {
 
   const navigate = useNavigate();
   const { area } = useParams();
+  const { language, isRTL } = useUser();
+  const t = translations[language];
   const deferredArea = useDeferredValueWithDelay(area, 50);
   console.log([deferredArea, area]);
   const zoomedInStyle = useMemo(() => {
@@ -265,7 +268,10 @@ export default function MapLayout() {
   const translX = 1000;
   const translY = -2000;
   return (
-    <div id="interactiveMap" style={{ height: "100%", width: "100%", position: "relative" }}>
+    <div
+      id="interactiveMap"
+      style={{ height: "100%", width: "100%", position: "relative" }}
+    >
       <MapContainer
         ref={mapRef}
         crs={L.CRS.Simple}
@@ -437,7 +443,13 @@ export default function MapLayout() {
         </DelayedRemove>
       ))}
 
-      <PoIDrawer open={open} onClose={onClose} poi={selectedPoi} />
+      <PoIDrawer
+        open={open}
+        onClose={onClose}
+        poi={selectedPoi}
+        dir={isRTL ? "rtl" : "ltr"}
+        translations={t.poiDrawer}
+      />{" "}
     </div>
   );
 }

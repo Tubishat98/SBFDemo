@@ -10,6 +10,7 @@ type ActivityItem = {
 type ActivityCardProps = {
   title?: string;
   items: ActivityItem[];
+  dir?: "ltr" | "rtl";
 };
 
 type ActivityRingsProps = {
@@ -65,6 +66,7 @@ const ActivityRings = ({
                 cy={center}
                 r={ring.radius}
                 fill="none"
+                stroke="#E6E6E6"
                 strokeWidth={stroke}
               />
               <circle
@@ -86,42 +88,66 @@ const ActivityRings = ({
   );
 };
 
-const ActivityCard = ({ title = "Activity", items }: ActivityCardProps) => {
+const ActivityCard = ({
+  title = "Activity",
+  items,
+  dir = "ltr",
+}: ActivityCardProps) => {
+  const isRTL = dir === "rtl";
+
   return (
     <Box
       bg="#F4F4F4"
       borderRadius="20px"
       px="5"
       pt="3"
-      h={"122px"}
+      h="122px"
       display="flex"
       flexDirection="column"
       justifyContent="space-between"
       boxShadow="0 6px 16px #0000001F"
+      dir={dir}
     >
       <Text
         color="#000000"
         fontSize="15px"
-        lineHeight={"22px"}
+        lineHeight="22px"
         fontWeight="600"
+        textAlign={isRTL ? "right" : "left"}
       >
         {title}
       </Text>
 
-      <HStack justify="space-between" align="center" gap={3} >
-        <HStack align="end" flex="1" flexWrap="wrap" gap={3}>
+      <HStack
+        justify="space-between"
+        align="center"
+        gap={3}
+        flexDirection={isRTL ? "row-reverse" : "row"}
+      >
+        <HStack
+          align="end"
+          flex="1"
+          flexWrap="wrap"
+          gap={3}
+          justify={isRTL ? "flex-end" : "flex-start"}
+        >
           {items.map((item, index) => (
-            <VStack key={index} align="start" gap="1">
+            <VStack key={index} align={isRTL ? "end" : "start"} gap="1">
               <Text
                 color="#525866"
                 fontSize="10px"
                 lineHeight="14px"
                 fontWeight="600"
+                textAlign={isRTL ? "right" : "left"}
               >
                 {item.label}
               </Text>
 
-              <HStack gap="1.5" align="end">
+              <HStack
+                gap="1.5"
+                align="end"
+                flexDirection={isRTL ? "row-reverse" : "row"}
+              >
                 <Text
                   color={item.color}
                   fontSize="32px"
@@ -133,7 +159,7 @@ const ActivityCard = ({ title = "Activity", items }: ActivityCardProps) => {
                 <Text
                   color="#525866"
                   fontSize="15px"
-                  lineHeight={"22px"}
+                  lineHeight="22px"
                   fontWeight="500"
                   mt="auto"
                 >
@@ -143,6 +169,7 @@ const ActivityCard = ({ title = "Activity", items }: ActivityCardProps) => {
             </VStack>
           ))}
         </HStack>
+
         <Box pb={3}>
           <ActivityRings
             move={Number(items[0]?.value ?? 0)}

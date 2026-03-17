@@ -7,32 +7,35 @@ import UserStatusCard from "./ProfileComponents/UserStatusCard";
 import HealthCards from "../../components/HealthCards";
 import StayInTouch from "../../components/StayInTouch";
 import { useUser } from "../../context/UserContext";
+import { translations } from "../../locales";
 
 const ProfilePage = () => {
-  const { user } = useUser()
+  const { user, language, isRTL } = useUser();
+  const t = translations[language];
+  const dir = isRTL ? "rtl" : "ltr";
 
   const tickets = [
     {
-      title: "Red Bull BC One Cypher",
-      subtitle: "Saudi Arabia 2025",
-      date: "October 10",
-      location: "Promenade",
+      title: t.profilePage.tickets[0].title,
+      subtitle: t.profilePage.tickets[0].subtitle,
+      date: t.profilePage.tickets[0].date,
+      location: t.profilePage.tickets[0].location,
       imageUrl: redbull,
       qrUrl: qrcode,
     },
     {
-      title: "Red Bull BC One Cypher",
-      subtitle: "Saudi Arabia 2025",
-      date: "October 10",
-      location: "Promenade",
+      title: t.profilePage.tickets[1].title,
+      subtitle: t.profilePage.tickets[1].subtitle,
+      date: t.profilePage.tickets[1].date,
+      location: t.profilePage.tickets[1].location,
       imageUrl: redbull,
       qrUrl: qrcode,
     },
     {
-      title: "Red Bull BC One Cypher",
-      subtitle: "Saudi Arabia 2025",
-      date: "October 10",
-      location: "Promenade",
+      title: t.profilePage.tickets[2].title,
+      subtitle: t.profilePage.tickets[2].subtitle,
+      date: t.profilePage.tickets[2].date,
+      location: t.profilePage.tickets[2].location,
       imageUrl: redbull,
       qrUrl: qrcode,
     },
@@ -40,17 +43,17 @@ const ProfilePage = () => {
 
   const stats = [
     {
-      title: "Steps",
+      title: t.profilePage.stats.steps.title,
       value: 3278,
-      unit: "Steps",
+      unit: t.profilePage.stats.steps.unit,
       bg: "#14B3C7",
       chartType: "steps" as const,
       bars: [38, 54, 32, 46, 58, 42, 50],
     },
     {
-      title: "Heart Rate",
+      title: t.profilePage.stats.heartRate.title,
       value: 99,
-      unit: "BPM",
+      unit: t.profilePage.stats.heartRate.unit,
       bg: "#F26D4F",
       chartType: "heart" as const,
       bars: [40, 62, 36, 24],
@@ -58,33 +61,54 @@ const ProfilePage = () => {
   ];
 
   const activityItems = [
-    { label: "Move", value: 450, unit: "cal", color: "#F36C52" },
-    { label: "Exercise", value: 11, unit: "min", color: "#51AA4F" },
-    { label: "Stand", value: 5, unit: "hr", color: "#00B6C9" },
+    {
+      label: t.profilePage.activityItems.move.label,
+      value: 450,
+      unit: t.profilePage.activityItems.move.unit,
+      color: "#F36C52",
+    },
+    {
+      label: t.profilePage.activityItems.exercise.label,
+      value: 11,
+      unit: t.profilePage.activityItems.exercise.unit,
+      color: "#51AA4F",
+    },
+    {
+      label: t.profilePage.activityItems.stand.label,
+      value: 5,
+      unit: t.profilePage.activityItems.stand.unit,
+      color: "#00B6C9",
+    },
   ];
-  return (
-    <>
-      <HeaderNavBar title={`${user?.firstName} ${user?.lastName}`} action="menu" mb={"29px"} />
 
-      <Box w={"100%"} px={"20px"} mb={"32px"}>
+  return (
+    <Box dir={dir}>
+      <HeaderNavBar
+        title={`${user?.firstName} ${user?.lastName ?? ""}`.trim()}
+        action="menu"
+        mb="29px"
+        dir={dir}
+      />
+
+      <Box w="100%" px="20px" mb="32px">
         <UserStatusCard user={user} />
       </Box>
 
-      <Box w={"100%"} ps={{ base: "20px", md: "100px" }}>
+      <Box w="100%" px={{ base: "20px", md: "100px" }}>
         <CardsSlider
-          title={"Your Tickets"}
-          type={"ticket"}
+          title={t.profilePage.yourTickets}
+          type="ticket"
           data={tickets}
-          titleFontSize={"20px"}
+          titleFontSize="20px"
+          dir={dir}
         />
       </Box>
-      <Box px={"20px"} py={2}>
-        <HealthCards stats={stats} activityItems={activityItems} />
 
-        {/* Stay in Touch  */}
+      <Box px="20px" py={2}>
+        <HealthCards stats={stats} activityItems={activityItems} dir={dir} />
         <StayInTouch />
       </Box>
-    </>
+    </Box>
   );
 };
 
