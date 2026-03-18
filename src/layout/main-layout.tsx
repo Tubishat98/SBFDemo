@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import NavBar from "../components/NavBar";
 import chatIcon from "../assets/images/chatIcon.svg";
 
@@ -11,7 +11,9 @@ declare global {
 
 function MainLayout() {
   const [chatReady, setChatReady] = useState(false);
-  const scriptLoadedRef = useRef(false);
+  const location = useLocation();
+
+  const hideChatbot = location.pathname.startsWith("/map");
 
   useEffect(() => {
     const handleReady = () => {
@@ -43,9 +45,8 @@ function MainLayout() {
       script.setAttribute("data-hide-chat-button", "true");
 
       document.body.appendChild(script);
-      scriptLoadedRef.current = true;
     } else {
-      scriptLoadedRef.current = true;
+      setChatReady(true);
     }
 
     return () => {
@@ -55,12 +56,15 @@ function MainLayout() {
 
   const openChat = () => {
     try {
-      if (!chatReady) {
-        console.log("Chat widget is not ready yet");
+      console.log("chatReady:", chatReady);
+      console.log("Microsoft:", window.Microsoft);
+
+      if (!window.Microsoft?.Omnichannel?.LiveChatWidget?.SDK) {
+        console.log("Chat SDK is not available yet");
         return;
       }
 
-      window.Microsoft?.Omnichannel?.LiveChatWidget?.SDK?.startChat();
+      window.Microsoft.Omnichannel.LiveChatWidget.SDK.startChat();
     } catch (error) {
       console.error("Failed to open chat:", error);
     }
@@ -81,31 +85,36 @@ function MainLayout() {
         <Outlet />
       </div>
 
-      <button
-        onClick={openChat}
-        style={{
-          position: "fixed",
-          right: "20px",
-          bottom: "100px",
-          width: "80px",
-          height: "80px",
-          border: "none",
-          background: "transparent",
-          padding: 0,
-          cursor: "pointer",
-          zIndex: 9999,
-        }}
-      >
-        <img
-          src={chatIcon}
-          alt="Open chat"
+      {!hideChatbot && (
+        <button
+          type="button"
+          onClick={openChat}
           style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "contain",
+            position: "fixed",
+            right: "20px",
+            bottom: "100px",
+            width: "80px",
+            height: "80px",
+            border: "none",
+            background: "transparent",
+            padding: 0,
+            cursor: "pointer",
+            zIndex: 99999,
+            pointerEvents: "auto",
           }}
-        />
-      </button>
+        >
+          <img
+            src={chatIcon}
+            alt="Open chat"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              pointerEvents: "none",
+            }}
+          />
+        </button>
+      )}
 
       <NavBar />
     </div>
