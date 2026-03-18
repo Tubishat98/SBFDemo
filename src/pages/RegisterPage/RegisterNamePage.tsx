@@ -15,8 +15,8 @@ const RegisterNamePage = () => {
     <Flex
       direction="column"
       minH="100vh"
-      pt="calc(env(safe-area-inset-top) + 50px)"
-      pb="calc(env(safe-area-inset-bottom))"
+      pt="calc(env(safe-area-inset-top, 0px) + 50px)"
+      pb="calc(env(safe-area-inset-bottom,0px) + 20px)"
       pl={"32px"}
       pr={"32px"}
       dir={isRTL ? "rtl" : "ltr"}

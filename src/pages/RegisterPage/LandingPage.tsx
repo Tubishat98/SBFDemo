@@ -16,7 +16,7 @@ const LandingPage = () => {
       minH="100vh"
       padding="32px"
       dir={isRTL ? "rtl" : "ltr"}
-      pt="calc(env(safe-area-inset-top))"
+      pb="calc(env(safe-area-inset-bottom,0px) + 20px)"
     >
       <Flex justify="flex-end" mb="8px">
         <SbfButton
