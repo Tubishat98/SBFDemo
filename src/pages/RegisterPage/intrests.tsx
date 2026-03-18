@@ -28,9 +28,9 @@ export default function ChooseInterestsPage() {
       direction="column"
       h="100dvh"
       bg="white"
-      pt="calc(env(safe-area-inset-top) + 40px)"
-      pb="calc(env(safe-area-inset-bottom) + 16px)"
-      px="20px"
+      pt="calc(env(safe-area-inset-top, 0px) + 50px)"
+      pb="calc(env(safe-area-inset-bottom,0px) + 20px)"
+      px="32px"
       dir={isRTL ? "rtl" : "ltr"}
     >
       <Text fontSize="26px" fontWeight="600" lineHeight="32px" color="black">
@@ -71,9 +71,7 @@ export default function ChooseInterestsPage() {
 
       <SbfButton
         variant="primary"
-        w="full"
-        h="56px"
-        borderRadius="16px"
+        mt="auto"
         onClick={() => nav("/home")}
         isDisabled={!canContinue}
       >
