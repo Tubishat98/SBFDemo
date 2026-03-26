@@ -1,5 +1,13 @@
+
+          # Docker
+# Build and push an image to Azure Container Registry
+# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+
 trigger:
-- main
+  - dev
+
+resources:
+  - repo: self
 
 variables:
   dockerRegistryServiceConnection: '6c3e4e65-db52-4817-92a8-0d5ebfbeb855'
@@ -7,21 +15,39 @@ variables:
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
   tag: '$(Build.BuildId)'
   vmImageName: 'ubuntu-latest'
+  branchName: "master"
+
+  # Agent VM image name
+  vmImageName: "ubuntu-latest"
 
 stages:
-- stage: BuildAndPush
-  jobs:
-  - job: Build
-    pool:
-      vmImage: $(vmImageName)
-    steps:
-    - task: Docker@2
-      displayName: Build and push
-      inputs:
-        command: buildAndPush
-        containerRegistry: $(dockerRegistryServiceConnection)
-        repository: $(imageRepository)
-        dockerfile: $(dockerfilePath)
-        tags: |
-          $(tag)
-          latest
+  - stage: Build
+    displayName: Build and push stage
+    jobs:
+      - job: Build
+        displayName: Build
+        pool:
+          vmImage: $(vmImageName)
+        steps:
+          - task: Docker@2
+            displayName: Build image
+            inputs:
+              command: build
+              repository: $(imageRepository)
+              dockerfile: $(dockerfilePath)
+              containerRegistry: $(dockerRegistryServiceConnection)
+              tags: |
+                $(tag)
+                latest
+              arguments: --build-arg branchName=$(branchName)
+
+          - task: Docker@2
+            displayName: Push image to container registry
+            inputs:
+              command: push
+              repository: $(imageRepository)
+              dockerfile: $(dockerfilePath)
+              containerRegistry: $(dockerRegistryServiceConnection)
+              tags: |
+                $(tag)
+                latest
