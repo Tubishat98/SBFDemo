@@ -13,7 +13,7 @@ const LandingPage = () => {
   return (
     <Flex
       direction="column"
-      minH="100vh"
+      minH="100dvh"
       padding="32px"
       dir={isRTL ? "rtl" : "ltr"}
       pb="calc(env(safe-area-inset-bottom,0px) + 20px)"
