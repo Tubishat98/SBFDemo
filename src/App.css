@@ -1,3 +1,7 @@
+html, body {
+  overscroll-behavior: none;
+}
+
 body {
   background: #f5f5f5 !important;
   width: 100%;
@@ -8,7 +12,7 @@ body {
   max-width: 500px;
   margin: auto;
   position: relative;
-  max-height: 100vh;
+  max-height: 100dvh;
 }
 
 /**********************/

@@ -11,7 +11,7 @@ export default function NotFoundPage() {
 
   return (
     <Flex
-      minH="100vh"
+      minH="100%"
       direction="column"
       align="center"
       justify="center"

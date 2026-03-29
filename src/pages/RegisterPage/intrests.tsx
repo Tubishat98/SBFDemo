@@ -26,7 +26,7 @@ export default function ChooseInterestsPage() {
   return (
     <Flex
       direction="column"
-      h="100dvh"
+      minH="100dvh"
       bg="white"
       pt="calc(env(safe-area-inset-top, 0px) + 50px)"
       pb="calc(env(safe-area-inset-bottom,0px) + 20px)"
