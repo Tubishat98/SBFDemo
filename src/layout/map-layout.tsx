@@ -6,14 +6,20 @@ import MapOutlineWadiHanifa1 from "../assets/images/map-page/map-outline-wadi-ha
 import MapOutlineWadiHanifa2 from "../assets/images/map-page/map-outline-wadi-hanifa-2.svg?react";
 import MapOutlineWadiHanifa3 from "../assets/images/map-page/map-outline-wadi-hanifa-3.svg?react";
 import AreaIconPromenade from "../assets/images/map-page/area-icon-promenade.png";
+import AreaIconPromenade64p from "../assets/images/map-page/area-icon-promenade-64p.png";
 import AreaIconUrbanWadi from "../assets/images/map-page/area-icon-urban-wadi.png";
+import AreaIconUrbanWadi64p from "../assets/images/map-page/area-icon-urban-wadi-64p.png";
 import AreaIconWadiHanifa from "../assets/images/map-page/area-icon-wadi-hanifa.png";
+import AreaIconWadiHanifa64p from "../assets/images/map-page/area-icon-wadi-hanifa-64p.png";
 import MarkerCoffee from "../assets/images/map-page/coffee-marker.svg";
 import MarkerResturant from "../assets/images/map-page/resturant-marker.svg";
 import MarkerRestroom from "../assets/images/map-page/restroom-marker.svg";
 import PoICostaCoffee from "../assets/images/map-page/poi-costa-coffee.png";
-import alromansiah from "../assets/images/map-page/alromansiah.png";
-import publicToilet from "../assets/images/map-page/public-toilet.png";
+import PoICostaCoffee64p from "../assets/images/map-page/poi-costa-coffee-64p.png";
+import PoIAlromansiah from "../assets/images/map-page/poi-alromansiah.png";
+import PoIAlromansiah64p from "../assets/images/map-page/poi-alromansiah-64p.png";
+import PoIPublicToilet from "../assets/images/map-page/poi-public-toilet.png";
+import PoIPublicToilet64p from "../assets/images/map-page/poi-public-toilet-64p.png";
 import { MapContainer, ImageOverlay, Marker, Popup } from "react-leaflet";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RatingGroup, useDisclosure } from "@chakra-ui/react";
@@ -50,6 +56,7 @@ type PoIType = {
   icon: any;
   displayName?: string;
   displayImage?: string;
+  displayImage64p?: string;
   stars: number;
   ratingCount?: string;
   type: string;
@@ -79,6 +86,7 @@ type AreaType = {
   zoomMult?: number;
   displayName?: string;
   displayImage?: string;
+  displayImage64p?: string;
   pointsOfInterest?: PoIType[];
   trails?: TrailType[];
 };
@@ -88,6 +96,7 @@ const AREAS: AreasType = {
   promenade: {
     displayName: "Promenade",
     displayImage: AreaIconPromenade,
+    displayImage64p: AreaIconPromenade64p,
     x: 82.126,
     y: 352.984,
     w: 538.363,
@@ -98,6 +107,7 @@ const AREAS: AreasType = {
   urbanWadi: {
     displayName: "Urban Wadi",
     displayImage: AreaIconUrbanWadi,
+    displayImage64p: AreaIconUrbanWadi64p,
     x: -10.269,
     y: 126.381,
     w: 413.33,
@@ -108,6 +118,7 @@ const AREAS: AreasType = {
   wadiHanifa: {
     displayName: "Wadi Hanifa",
     displayImage: AreaIconWadiHanifa,
+    displayImage64p: AreaIconWadiHanifa64p,
     x: 283.015,
     y: 170.381,
     w: 525.135,
@@ -156,6 +167,7 @@ const AREAS: AreasType = {
         icon: pointsOfInterests.CoffeShop.icon,
         displayName: "Costa Coffee",
         displayImage: PoICostaCoffee,
+        displayImage64p: PoICostaCoffee64p,
         stars: 4.5,
         ratingCount: "12",
         type: pointsOfInterests.CoffeShop.label,
@@ -170,7 +182,8 @@ const AREAS: AreasType = {
         y: 341.109,
         icon: pointsOfInterests.RestRoom.icon,
         displayName: "Public Toilet",
-        displayImage: publicToilet,
+        displayImage: PoIPublicToilet,
+        displayImage64p: PoIPublicToilet64p,
         stars: 4,
         ratingCount: "20",
         type: pointsOfInterests.RestRoom.label,
@@ -185,7 +198,8 @@ const AREAS: AreasType = {
         y: 299.158,
         icon: pointsOfInterests.Resturant.icon,
         displayName: "Al Romansiah",
-        displayImage: alromansiah,
+        displayImage: PoIAlromansiah,
+        displayImage64p: PoIAlromansiah64p,
         stars: 5,
         ratingCount: "32",
         type: pointsOfInterests.Resturant.label,
@@ -314,7 +328,7 @@ export default function MapLayout() {
                   className: `area-marker ${zoomedOutStyle}`,
                   html: `
                   <div class="poi-chip">
-                    <img class="poi-avatar" src="${areaData.displayImage}" />
+                    <img class="poi-avatar" src="${areaData.displayImage64p}" />
                     <span class="poi-text">${areaData.displayName}</span>
                   </div>`,
                   iconAnchor: [100, 40], // adjust to position the chip relative to the coordinate
@@ -354,7 +368,7 @@ export default function MapLayout() {
                         onOpen();
                       }}
                     >
-                      <img src={poi.displayImage} style={{ width: "3em", height: "3em", borderRadius: "8px" }} />
+                      <img src={poi.displayImage64p} style={{ width: "3em", height: "3em", borderRadius: "8px" }} />
                       <div>
                         <span style={{ whiteSpace: "nowrap" }}>{poi.displayName}</span>
                         <br />

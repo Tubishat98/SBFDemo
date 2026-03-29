@@ -92,7 +92,7 @@ body {
   .trails-list-wrapper {
     position: absolute;
     inset: 70% 0 0;
-    z-index: 2000;
+    z-index: 1100;
     overflow-y: auto;
     background: linear-gradient(to top, white, transparent);
     mask-image: linear-gradient(to top, black 95%, transparent);
@@ -115,7 +115,7 @@ body {
     bottom: 1rem;
     left: 1rem;
     right: 1rem;
-    z-index: 2000;
+    z-index: 1100;
     display: flex;
     gap: 1rem;
     transition: opacity 1s, bottom 0.75s;
