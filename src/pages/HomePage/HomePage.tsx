@@ -9,7 +9,7 @@ import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
 
 const HomePage = () => {
-  const { user, language, isRTL } = useUser();
+  const { data: user, language, isRTL } = useUser();
   const t = translations[language];
   const dir = isRTL ? "rtl" : "ltr";
 

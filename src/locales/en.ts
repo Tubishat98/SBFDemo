@@ -115,6 +115,7 @@ const en = {
   },
   profilePage: {
     yourTickets: "Your Tickets",
+    yourHealthData: "Your Health Data",
     tickets: [
       {
         title: "Red Bull BC One Cypher",

@@ -115,6 +115,7 @@ const ar = {
   },
   profilePage: {
     yourTickets: "تذاكرك",
+    yourHealthData: "بياناتك الصحية",
     tickets: [
       {
         title: "ريد بُل بي سي ون سايفر",

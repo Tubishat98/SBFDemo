@@ -222,7 +222,6 @@ export default function MapLayout() {
   const { language, isRTL } = useUser();
   const t = translations[language];
   const deferredArea = useDeferredValueWithDelay(area, 50);
-  console.log([deferredArea, area]);
   const zoomedInElementsState = useMemo(() => {
     if (area) {
       return deferredArea ? "entered" : "entering";
