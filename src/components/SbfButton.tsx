@@ -3,7 +3,7 @@
 import * as React from "react";
 import { chakra, type HTMLChakraProps } from "@chakra-ui/react";
 import type { RecipeVariantProps } from "@chakra-ui/react";
-import { SbfButtonRecipe } from "../styles/recipes/shared-button.recipe";
+import { SbfButtonRecipe } from "../styles/Recipes/shared-button.recipe";
 import { useUser } from "../context/UserContext";
 
 const StyledButton = chakra("button", SbfButtonRecipe);
