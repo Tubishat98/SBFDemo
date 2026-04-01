@@ -277,7 +277,9 @@ export default function MapLayout() {
   }, [area, bounds]);
 
   if (error) return <div>{error}</div>;
-  if (!bounds || !widerBounds) return <div>Loading map…</div>;
+  if (!bounds || !widerBounds) {
+    return <div style={{ height: "100%", width: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}>Loading map…</div>;
+  }
 
   const zoomIn = 10;
   const translX = 1000;
