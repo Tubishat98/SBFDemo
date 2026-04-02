@@ -10,89 +10,12 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
-import { useMemo } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLoaderData, useNavigate } from "react-router-dom";
 import { SbfButton } from "../../components/SbfButton";
 import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
-
-const mockActivities = [
-  {
-    id: 1,
-    title: "Sunrise Jog & Energize",
-    category: "Running",
-    difficulty: "Beginner Friendly",
-    location: "Boulevard Track, Riyadh",
-    date: "Friday, 7:00 AM",
-    duration: "45 mins",
-    distance: "4.2 km",
-    attendees: 38,
-    host: "Move Riyadh Club",
-    price: "Free",
-    rating: 4.8,
-    image:
-      "https://book.txsaudi.com//Images2/eXchange/3bb53bac-0d1b-422f-a649-b6ddb0be949b.jpg",
-    about:
-      "Start your morning with an energizing group jog through the Boulevard. This activity is designed for all fitness levels, with a comfortable pace, warm-up session, and a cool-down stretch at the end. It is a great way to stay active, meet people, and kick off the day with positive energy.",
-    highlights: [
-      "Guided warm-up and cool-down",
-      "Friendly group pace for all levels",
-      "Hydration station available",
-      "Great for meeting fellow runners",
-    ],
-    schedule: [
-      { time: "6:45 AM", title: "Check-in opens" },
-      { time: "7:00 AM", title: "Warm-up and briefing" },
-      { time: "7:10 AM", title: "Group jog begins" },
-      { time: "7:45 AM", title: "Stretching and wrap-up" },
-    ],
-    requirements: [
-      "Wear comfortable sportswear",
-      "Bring water or a reusable bottle",
-      "Arrive 10–15 minutes early",
-      "Suitable for ages 16+",
-    ],
-    meetingPoint:
-      "Main entrance of Boulevard Track, beside the information kiosk.",
-  },
-  {
-    id: 2,
-    title: "Evening Community Ride",
-    category: "Cycling",
-    difficulty: "Intermediate",
-    location: "Wadi Hanifah Trail",
-    date: "Saturday, 5:30 PM",
-    duration: "1 hour 15 mins",
-    distance: "12 km",
-    attendees: 21,
-    host: "City Riders",
-    price: "SAR 25",
-    rating: 4.6,
-    image:
-      "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?q=80&w=1400&auto=format&fit=crop",
-    about:
-      "A scenic evening cycling session along one of the city’s most loved outdoor routes. This guided ride is ideal for riders who are comfortable with moderate distances and want to enjoy an active sunset session with the community.",
-    highlights: [
-      "Scenic sunset trail",
-      "Moderate pace group ride",
-      "Experienced ride leader",
-      "Perfect weekend activity",
-    ],
-    schedule: [
-      { time: "5:10 PM", title: "Arrival and bike check" },
-      { time: "5:30 PM", title: "Ride briefing" },
-      { time: "5:40 PM", title: "Cycling session starts" },
-      { time: "6:45 PM", title: "Group cool-down" },
-    ],
-    requirements: [
-      "Bring your own bike",
-      "Helmet is required",
-      "Wear reflective gear if possible",
-      "Recommended for ages 18+",
-    ],
-    meetingPoint: "Wadi Hanifah visitor parking area, Gate B.",
-  },
-];
+import type { EventDetailsResponse } from "../../model/Events";
+import { useMemo } from "react";
 
 const infoCardStyle = {
   borderRadius: "16px",
@@ -104,16 +27,44 @@ const infoCardStyle = {
 };
 
 const ActivitiesPage = () => {
-  const { id } = useParams();
+  const event = useLoaderData<EventDetailsResponse>();
   const navigate = useNavigate();
   const { language, isRTL } = useUser();
   const t = translations[language];
 
   const activity = useMemo(() => {
-    return (
-      mockActivities.find((item) => item.id === Number(id)) || mockActivities[0]
-    );
-  }, [id]);
+    return {
+      ...event,
+      difficulty: "Beginner Friendly",
+      location: "Boulevard Track, Riyadh",
+      date: "Friday, 7:00 AM",
+      duration: "45 mins",
+      distance: "4.2 km",
+      attendees: 38,
+      host: "Move Riyadh Club",
+      price: "Free",
+      rating: 4.8,
+      highlights: [
+        "Guided warm-up and cool-down",
+        "Friendly group pace for all levels",
+        "Hydration station available",
+        "Great for meeting fellow runners",
+      ],
+      schedule: [
+        { time: "6:45 AM", title: "Check-in opens" },
+        { time: "7:00 AM", title: "Warm-up and briefing" },
+        { time: "7:10 AM", title: "Group jog begins" },
+        { time: "7:45 AM", title: "Stretching and wrap-up" },
+      ],
+      requirements: [
+        "Wear comfortable sportswear",
+        "Bring water or a reusable bottle",
+        "Arrive 10-15 minutes early",
+        "Suitable for ages 16+",
+      ],
+      meetingPoint: "Main entrance of Boulevard Track, beside the information kiosk.",
+    }
+  }, [event])
 
   return (
     <Box
@@ -151,8 +102,8 @@ const ActivitiesPage = () => {
             >
               <Box position="relative" h={{ base: "260px", md: "360px" }}>
                 <Image
-                  src={activity.image}
-                  alt={activity.title}
+                  src={activity.EventImageUrl}
+                  alt={activity.Name}
                   w="100%"
                   h="100%"
                   objectFit="cover"
@@ -179,7 +130,7 @@ const ActivitiesPage = () => {
                       py="4px"
                       borderRadius="full"
                     >
-                      {activity.category}
+                      {activity.EventType}
                     </Badge>
                     <Badge
                       bg="whiteAlpha.900"
@@ -207,7 +158,7 @@ const ActivitiesPage = () => {
                     fontSize={{ base: "26px", md: "36px" }}
                     lineHeight="1.15"
                   >
-                    {activity.title}
+                    {activity.Name}
                   </Text>
 
                   <Text
@@ -274,7 +225,7 @@ const ActivitiesPage = () => {
                       {t.activities.about}
                     </Text>
                     <Text color="#4A5568" lineHeight="1.8">
-                      {activity.about}
+                      {activity.Description}
                     </Text>
                   </Box>
 
@@ -375,7 +326,7 @@ const ActivitiesPage = () => {
                 <Stack gap="12px" mb="18px">
                   <Flex justify="space-between">
                     <Text color="#718096">{t.activities.category}</Text>
-                    <Text fontWeight="600">{activity.category}</Text>
+                    <Text fontWeight="600">{activity.EventType}</Text>
                   </Flex>
                   <Flex justify="space-between">
                     <Text color="#718096">{t.activities.difficulty}</Text>

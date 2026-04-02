@@ -1,15 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { User } from "../model/User";
+import type { EventDetailsResponse } from "../model/Events";
 
-const API_PROTOCOL: string = import.meta.env.BACKEND_API_PROTOCOL || 'http';
-const API_URL: string = import.meta.env.BACKEND_API_URL || 'localhost:3000/api';
+const API_PROTOCOL: string = import.meta.env.VITE_BACKEND_API_PROTOCOL || 'http';
+const API_URL: string = import.meta.env.VITE_BACKEND_API_URL || 'localhost:3000/api';
 export const API_BASE_URL = `${API_PROTOCOL}://${API_URL}`;
 
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 const fetchJSON = async <T>(url: string, init?: RequestInit): Promise<T> => {
   const res = await fetch(url, init);
   if (!res.ok) throw new Error(res.statusText);
-  return res.json();
+  const json = await res.json();
+  return json;
 };
 function useCrud<P, T>(
   key: string,
@@ -21,7 +23,7 @@ function useCrud<P, T>(
   const queryKey = [key, params];
 
   const query = useQuery({
-    queryKey,
+    queryKey: queryKey,
     queryFn: () => get(params),
     enabled: Boolean(params),
   });
@@ -43,6 +45,16 @@ function useCrud<P, T>(
     update: mutation.mutate,
     updateAsync: mutation.mutateAsync,
   };
+}
+
+export const getEvents = () => {
+  return fetchJSON<Array<EventDetailsResponse>>(`${API_BASE_URL}/API/Event/GetEvents`);
+}
+export const useEvents = () => {
+  return useQuery({
+    queryKey: ["useEvents"],
+    queryFn: () => getEvents(),
+  });
 }
 
 export const getUserData = async (id: string): Promise<User> => {

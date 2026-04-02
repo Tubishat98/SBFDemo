@@ -16,6 +16,7 @@ import NewCasePage from "../pages/Complaints&Cases/NewCasePage";
 import NotFoundPage from "../pages/NotFoundPage";
 import ProfilePage from "../pages/Profile/ProfilePage";
 import ActivitiesPage from "../pages/Activities/ActivitiesPage";
+import { API_BASE_URL } from "../services/backend-requests";
 
 export default function ApplicationRoutes() {
   const routes = createBrowserRouter([
@@ -67,6 +68,21 @@ export default function ApplicationRoutes() {
         {
           path: "/activities/:id",
           element: <ActivitiesPage />,
+          loader: async ({ params }) => {
+            const { id } = params;
+
+            if (!id) {
+              throw new Response("Not Found", { status: 404 });
+            }
+
+            const res = await fetch(`${API_BASE_URL}/API/Event/GetEventById?id=${id}`);
+
+            if (!res.ok) {
+              throw new Response(res.statusText, { status: res.status, statusText: res.statusText });
+            }
+
+            return res.json();
+          },
         },
         {
           path: "/map",
