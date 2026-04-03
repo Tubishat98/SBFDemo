@@ -15,6 +15,10 @@ body {
   max-height: 100dvh;
 }
 
+#chatbotButton {
+  transition: bottom 0.6s;
+}
+
 /**********************/
 /* Map Customizations */
 /**********************/

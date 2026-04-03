@@ -47,6 +47,7 @@ const ar = {
     description:
       "يرجى اختيار نوع القضية وشرحها بالتفصيل. أرفق أي مستندات أو صور تدعم طلبك كمرفقات.",
     caseType: "نوع القضية",
+    caseSubType: "نوع القضية",
     pleaseSelect: "يرجى الاختيار",
     refundRequested: "طلب استرداد",
     facilitiesNotClean: "المرافق غير نظيفة",
@@ -115,6 +116,7 @@ const ar = {
   },
   profilePage: {
     yourTickets: "تذاكرك",
+    yourHealthData: "بياناتك الصحية",
     tickets: [
       {
         title: "ريد بُل بي سي ون سايفر",

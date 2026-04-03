@@ -1,59 +1,21 @@
-import { createContext, useContext, useMemo, useState } from "react";
-import type { User } from "../model/User";
+import { createContext, useContext } from "react";
 import type { Language } from "../locales";
+import { useUserData } from "../services/backend-requests";
 
-type UserContextType = {
-  user: User | null;
-  setUser: (user: User | null) => void;
+type UserContextType = ReturnType<typeof useUserData> & {
   language: Language;
-  setLanguage: (language: Language) => void;
   isRTL: boolean;
-};
-
-const initUser: User = {
-  id: "12345",
-  firstName: "John",
-  lastName: "Doe",
-  email: "",
-  profileImage:
-    "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png",
-  profileCompletion: "60%",
-  nextStep: "Update contact details",
-  language: "en",
-  intrests: [
-    "Cycling",
-    "Running",
-    "Nutrition",
-    "Yoga & Stretching",
-    "Healthy Living",
-    "Tennis",
-    "Community Events",
-    "Group Activities",
-  ],
 };
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export function UserProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(initUser);
-  const [language, setLanguageState] = useState<Language>(
-    initUser.language || "en",
-  );
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    setUser((prev) => {
-      if (!prev) return prev;
-      return { ...prev, language: lang };
-    });
-  };
-
-  const isRTL = useMemo(() => language === "ar", [language]);
+  const userData = useUserData("12345");
+  const language = userData.data?.language || "en";
+  const isRTL = language === "ar";
 
   return (
-    <UserContext.Provider
-      value={{ user, setUser, language, setLanguage, isRTL }}
-    >
+    <UserContext.Provider value={{ ...userData, language, isRTL }}>
       {children}
     </UserContext.Provider>
   );

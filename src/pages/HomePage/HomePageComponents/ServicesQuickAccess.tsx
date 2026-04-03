@@ -15,7 +15,7 @@ const ServicesQuickAccess = () => {
     {
       id: 1,
       name: t.servicesQuickAccess.lostAndFound,
-      link: "Description for Service 1",
+      link: "/new-case-request?caseType=4e8aa3a4-ea1f-f111-88b1-6045bd07e2cb",
       image: lost,
     },
     {
