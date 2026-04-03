@@ -1,32 +1,28 @@
 import HeaderNavBar from "../../components/HeaderNavBar";
-import { useNavigate } from "react-router-dom";
+import { useLoaderData, useNavigate } from "react-router-dom";
 import { Box, SkeletonText } from "@chakra-ui/react";
 import ServiceDetails from "./ComplaintsComponents/ServiceDetails";
 import ListOfCases from "./ComplaintsComponents/ListOfCases";
 import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
+import type { CaseType } from "../../model/Cases";
+import { useMemo } from "react";
 
 const ComplaintsAndCasesPage = () => {
   const navigate = useNavigate();
   const { language, isRTL } = useUser();
   const t = language ? translations[language] : null;
-
-  const userCases = [
-    {
-      id: 1,
-      title: "Refund Requested",
-      description: "Description of case 1",
-      status: "Processing",
-      createdDate: "2024-06-01",
-    },
-    {
-      id: 2,
-      title: "Facilities Not Clean",
-      description: "Description of case 2",
-      status: "Resolved",
-      createdDate: "2024-06-01",
-    },
-  ];
+  
+  const cases = useLoaderData<CaseType[]>();
+  const userCases = useMemo(() => {
+    return cases.map((c, i) => ({
+      id: i,
+      title: c.Title,
+      description: c.Description,
+      status: c.Status,
+      createdDate: "2024-06-"+String(i+1).padStart(2, '0'),
+    }));
+  }, [cases]);
 
   const onAddNewCase = () => {
     navigate("/new-case-request");

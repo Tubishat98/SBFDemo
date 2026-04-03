@@ -1,32 +1,39 @@
 import HeaderNavBar from "../../components/HeaderNavBar";
 import { Text, Box, Stack, Flex } from "@chakra-ui/react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import type { FieldConfig } from "../../types/FormFieldTypes";
 import { FormField } from "../../components/formField/FormField";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LuClock3 } from "react-icons/lu";
 import { SbfButton } from "../../components/SbfButton";
 import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
+import { postCreateCase, useCaseCategories, useCaseSubcategories } from "../../services/backend-requests";
 
 type Values = {
   caseType: string;
+  caseSubType: string;
   caseDesc: string;
   caseFile: File[] | undefined;
 };
 
 const NewCasePage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [values, setValues] = useState<Values>({
-    caseType: "",
-    caseDesc: "",
+    caseType: searchParams.get("caseType") ?? "",
+    caseSubType: searchParams.get("caseSubType") ?? "",
+    caseDesc: searchParams.get("caseDesc") ?? "",
     caseFile: undefined,
   });
 
-  const { language } = useUser();
+  const { language, data: user } = useUser();
   const t = translations[language];
   const dir = language === "ar" ? "rtl" : "ltr";
 
-  const isDisabled = !values.caseType || !values.caseDesc;
+  const { data: categories } = useCaseCategories();
+  const { data: subCategoriesMap } = useCaseSubcategories(categories?.map(c => c.Id));
+
+  const isDisabled = !values.caseType || !values.caseSubType || !values.caseDesc;
 
   const setValue = <K extends keyof Values>(name: K, value: Values[K]) => {
     setValues((prev) => ({ ...prev, [name]: value }));
@@ -43,13 +50,18 @@ const NewCasePage = () => {
       name: "caseType",
       label: t.newCase.caseType,
       type: "select",
-      required: false,
+      required: true,
       placeholder: t.newCase.pleaseSelect,
-      options: [
-        { label: t.newCase.refundRequested, value: "1" },
-        { label: t.newCase.facilitiesNotClean, value: "2" },
-        { label: t.newCase.other, value: "3" },
-      ],
+      options: categories?.map(c => ({ label: c.Name, value: c.Id })) ?? [],
+    },
+    {
+      name: "caseSubType",
+      label: t.newCase.caseSubType,
+      type: "select",
+      required: true,
+      disabled: !values.caseType,
+      placeholder: t.newCase.pleaseSelect,
+      options: subCategoriesMap?.[values.caseType]?.map(c => ({ label: c.Name, value: c.Id })) ?? [],
     },
   ];
 
@@ -58,7 +70,7 @@ const NewCasePage = () => {
       name: "caseDesc",
       label: t.newCase.details,
       type: "textarea",
-      required: false,
+      required: true,
       placeholder: t.newCase.detailsPlaceholder,
     },
   ];
@@ -74,7 +86,14 @@ const NewCasePage = () => {
 
   const onCaseSubmitted = () => {
     console.log("Case submitted with values:", values);
-    onBack();
+    const response = postCreateCase({
+      customerId: user?.id ?? "",
+      categoryId: values.caseType,
+      subCategoryId: values.caseSubType,
+      description: values.caseDesc,
+    });
+    console.log(response);
+    //onBack();
   };
 
   return (

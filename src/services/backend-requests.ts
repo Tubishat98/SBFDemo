@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { User } from "../model/User";
 import type { EventDetailsResponse } from "../model/Events";
+import type { CaseCategoryType, CaseSubcategoryType, CreateCaseType } from "../model/Cases";
 
 const API_PROTOCOL: string = import.meta.env.VITE_BACKEND_API_PROTOCOL || 'http';
 const API_URL: string = import.meta.env.VITE_BACKEND_API_URL || 'localhost:3000/api';
@@ -57,15 +58,49 @@ export const useEvents = () => {
   });
 }
 
+export const postCreateCase = (caseData: CreateCaseType) => {
+  return fetchJSON<Array<EventDetailsResponse>>(`${API_BASE_URL}/API/Case/CreateCase`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(caseData),
+  });
+}
+export const getCaseCategories = () => {
+  return fetchJSON<Array<CaseCategoryType>>(`${API_BASE_URL}/API/Case/GetCaseCategories`);
+}
+export const useCaseCategories = () => {
+  return useQuery({
+    queryKey: ["useCaseCategories"],
+    queryFn: () => getCaseCategories(),
+  });
+}
+export const getCaseSubCategoriesByCategory = (categoryId: string) => {
+  return fetchJSON<Array<CaseSubcategoryType>>(`${API_BASE_URL}/API/Case/GetCaseSubCategoriesByCategory?categoryId=${categoryId}`);
+}
+export const useCaseSubcategories = (categoryIds?: string[]) => {
+  return useQuery({
+    queryKey: ["useCaseSubcategories", categoryIds],
+    queryFn: async () => {
+      if (!categoryIds) return null;
+      const promises = categoryIds.map(async (id): Promise<[string, CaseSubcategoryType[]]> => [id, await getCaseSubCategoriesByCategory(id)])
+      const values = await Promise.all(promises);
+      const ret = Object.fromEntries(values);
+      return ret;
+    },
+  });
+}
+
 export const getUserData = async (id: string): Promise<User> => {
   //return fetchJSON<any>(`${API_BASE_URL}/user`);
   console.log("Getting user...")
   await sleep(2000);
   return {
-    id: "12345",
-    firstName: "John",
-    lastName: "Doe",
-    email: "john.doe@pwc.com",
+    id: "ae09b397-a52e-f111-88b4-6045bd0107fe",
+    firstName: "Fahad",
+    lastName: "Al-Harbi",
+    email: "fahad.harbi@email.com",
     profileImage:
       "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png",
     profileCompletion: "60%",
