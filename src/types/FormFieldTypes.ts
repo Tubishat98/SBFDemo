@@ -14,6 +14,7 @@ export type FieldConfig = {
   type: FieldType;
   placeholder?: string;
   required?: boolean;
+  disabled?: boolean;
 
   options?: Option[];
   defaultCountry?: string;

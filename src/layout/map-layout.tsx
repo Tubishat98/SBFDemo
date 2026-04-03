@@ -222,15 +222,14 @@ export default function MapLayout() {
   const { language, isRTL } = useUser();
   const t = translations[language];
   const deferredArea = useDeferredValueWithDelay(area, 50);
-  console.log([deferredArea, area]);
-  const zoomedInStyle = useMemo(() => {
+  const zoomedInElementsState = useMemo(() => {
     if (area) {
       return deferredArea ? "entered" : "entering";
     } else {
       return deferredArea ? "exiting" : "exited";
     }
   }, [area, deferredArea]);
-  const zoomedOutStyle = useMemo(() => {
+  const zoomedOutElementsState = useMemo(() => {
     if (area) {
       return deferredArea ? "exited" : "exiting";
     } else {
@@ -277,7 +276,9 @@ export default function MapLayout() {
   }, [area, bounds]);
 
   if (error) return <div>{error}</div>;
-  if (!bounds || !widerBounds) return <div>Loading map…</div>;
+  if (!bounds || !widerBounds) {
+    return <div style={{ height: "100%", width: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}>Loading map…</div>;
+  }
 
   const zoomIn = 10;
   const translX = 1000;
@@ -315,7 +316,7 @@ export default function MapLayout() {
         })}
 
         {/* AREA MARKERS (when zoomed out) */}
-        <DelayedRemove visible={zoomedOutStyle !== "exited"} delayTimeMS={600}>
+        <DelayedRemove visible={zoomedOutElementsState !== "exited"} delayTimeMS={600}>
           {Object.entries(AREAS).map(([area, areaData]) => {
             return (
               <Marker
@@ -325,7 +326,7 @@ export default function MapLayout() {
                   areaData.x + areaData.w / 2,
                 ]} // [y, x]
                 icon={L.divIcon({
-                  className: `area-marker ${zoomedOutStyle}`,
+                  className: `area-marker ${zoomedOutElementsState}`,
                   html: `
                   <div class="poi-chip">
                     <img class="poi-avatar" src="${areaData.displayImage64p}" />
@@ -341,9 +342,9 @@ export default function MapLayout() {
 
         {/* AREA DETAILS (when zoomed in) */}
         {Object.entries(AREAS).map(([a, areaData]) => (
-          <DelayedRemove key={`area-${a}`} visible={(area === a || deferredArea === a) && zoomedInStyle !== "exited"} delayTimeMS={600}>
+          <DelayedRemove key={`area-${a}`} visible={(area === a || deferredArea === a) && zoomedInElementsState !== "exited"} delayTimeMS={600}>
             {areaData.trails?.map((subValue, i) => (
-              <LeafletSVG {...subValue} key={`trail-path-${a}-${i}`} className={`trail-path ${zoomedInStyle}`} canvasH={size?.h ?? 0} />
+              <LeafletSVG {...subValue} key={`trail-path-${a}-${i}`} className={`trail-path ${zoomedInElementsState}`} canvasH={size?.h ?? 0} />
             ))}
             {areaData.pointsOfInterest?.map((poi, i) => {
               // create a unique ID for showing the popup when clicked
@@ -357,7 +358,7 @@ export default function MapLayout() {
                     iconUrl: poi.icon,
                     iconSize: [30, 30],
                     popupAnchor: [0, -15],
-                    className: `point-of-interest ${zoomedInStyle}`
+                    className: `point-of-interest ${zoomedInElementsState}`
                   })}
                 >
                   <Popup>
@@ -395,8 +396,8 @@ export default function MapLayout() {
       </MapContainer>
 
       {/* OVERLAY (when zoomed out) */}
-      <DelayedRemove visible={zoomedOutStyle !== "exited"} delayTimeMS={600}>
-        <div className={`zoom-button-wrapper ${zoomedOutStyle}`}>
+      <DelayedRemove visible={zoomedOutElementsState !== "exited"} delayTimeMS={600}>
+        <div className={`zoom-button-wrapper ${zoomedOutElementsState}`}>
           <div className="tutorial-section" style={{ background: "white", borderRadius: "1em", flexGrow: 1, padding: "1em", boxShadow: "0px 6px 20px 0px #0000001F" }}>
             <p style={{ fontSize: "1.1em" }}>Welcome to the interactive map</p>
             <p><PiHandSwipeRight style={{ display: "inline-block" }} /> Use gestures to navigate </p>
@@ -422,8 +423,8 @@ export default function MapLayout() {
 
       {/* OVERLAY (when zoomed in) */}
       {Object.entries(AREAS).map(([a, areaData]) => (
-        <DelayedRemove key={`overlay-${a}`} visible={(area === a || deferredArea === a) && zoomedInStyle !== "exited"} delayTimeMS={1000}>
-          <div key="trails-list-wrapper" className={`trails-list-wrapper ${zoomedInStyle}`}>
+        <DelayedRemove key={`overlay-${a}`} visible={(area === a || deferredArea === a) && zoomedInElementsState !== "exited"} delayTimeMS={1000}>
+          <div key="trails-list-wrapper" className={`trails-list-wrapper ${zoomedInElementsState}`}>
             <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: "0.5em", margin: "1em" }}>
               {areaData.trails?.map((trail, i) => {
                 const pointsOfInterest = areaData.pointsOfInterest;

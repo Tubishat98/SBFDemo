@@ -65,7 +65,7 @@ const MapIcon = () => (
 );
 
 export default function NavBar() {
-  const { user, language, isRTL } = useUser();
+  const { data: user, language, isRTL } = useUser();
   const t = translations[language];
   const dir = isRTL ? "rtl" : "ltr";
 

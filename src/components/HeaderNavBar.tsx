@@ -1,4 +1,4 @@
-import { HStack, IconButton, Text } from "@chakra-ui/react";
+import { HStack, IconButton, SkeletonText, Text } from "@chakra-ui/react";
 import { LuChevronLeft, LuEllipsisVertical, LuPlus } from "react-icons/lu";
 
 interface HeaderNavBarProps {
@@ -36,16 +36,18 @@ const HeaderNavBar = ({
           </IconButton>
         )}
 
-        <Text
-          textAlign={isRTL ? "right" : "start"}
-          fontWeight="590"
-          fontSize="20px"
-          ps={onBack ? "0" : "8px"}
-          pe={onBack ? "0" : "8px"}
-          w="100%"
-        >
-          {title}
-        </Text>
+        <SkeletonText noOfLines={1} loading={!title} width="200px" height="25px">
+          <Text
+            textAlign={isRTL ? "right" : "start"}
+            fontWeight="590"
+            fontSize="20px"
+            ps={onBack ? "0" : "8px"}
+            pe={onBack ? "0" : "8px"}
+            w="100%"
+          >
+            {title}
+          </Text>
+        </SkeletonText>
       </HStack>
 
       <IconButton

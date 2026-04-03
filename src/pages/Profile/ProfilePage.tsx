@@ -1,4 +1,4 @@
-import { Box } from "@chakra-ui/react";
+import { Box, SkeletonText } from "@chakra-ui/react";
 import HeaderNavBar from "../../components/HeaderNavBar";
 import CardsSlider from "../../components/CardsSlider";
 import qrcode from "../../assets/images/qrcode.svg";
@@ -6,15 +6,18 @@ import redbull from "../../assets/images/redbull.png";
 import UserStatusCard from "./ProfileComponents/UserStatusCard";
 import HealthCards from "../../components/HealthCards";
 import StayInTouch from "../../components/StayInTouch";
-import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
+import { useUserData } from "../../services/backend-requests";
 
 const ProfilePage = () => {
-  const { user, language, isRTL } = useUser();
-  const t = translations[language];
+  const { data: user } = useUserData("12345");
+  const language = user?.language;
+  const isRTL = language === "ar";
   const dir = isRTL ? "rtl" : "ltr";
 
-  const tickets = [
+  const t = language ? translations[language] : null;
+
+  const tickets = t ? [
     {
       title: t.profilePage.tickets[0].title,
       subtitle: t.profilePage.tickets[0].subtitle,
@@ -39,9 +42,9 @@ const ProfilePage = () => {
       imageUrl: redbull,
       qrUrl: qrcode,
     },
-  ];
+  ] : undefined;
 
-  const stats = [
+  const stats = t ? [
     {
       title: t.profilePage.stats.steps.title,
       value: 3278,
@@ -58,9 +61,9 @@ const ProfilePage = () => {
       chartType: "heart" as const,
       bars: [40, 62, 36, 24],
     },
-  ];
+  ] : undefined;
 
-  const activityItems = [
+  const activityItems = t ? [
     {
       label: t.profilePage.activityItems.move.label,
       value: 450,
@@ -76,15 +79,15 @@ const ProfilePage = () => {
     {
       label: t.profilePage.activityItems.stand.label,
       value: 5,
-      unit: t.profilePage.activityItems.stand.unit,
+      unit: t.profilePage.activityItems?.stand?.unit,
       color: "#00B6C9",
     },
-  ];
+  ] : undefined;
 
   return (
     <Box dir={dir}>
       <HeaderNavBar
-        title={`${user?.firstName} ${user?.lastName ?? ""}`.trim()}
+        title={user ? `${user.firstName} ${user.lastName ?? ""}`.trim() : undefined}
         action="menu"
         mb="29px"
         dir={dir}
@@ -95,17 +98,20 @@ const ProfilePage = () => {
       </Box>
 
       <Box w="100%" px={{ base: "20px", md: "100px" }}>
-        <CardsSlider
-          title={t.profilePage.yourTickets}
-          type="ticket"
-          data={tickets}
-          titleFontSize="20px"
-          dir={dir}
-        />
+        {!t?.profilePage?.yourTickets && <SkeletonText noOfLines={1} width="200px" height="30px" mb="1em" />}
+        <SkeletonText noOfLines={1} loading={!t?.profilePage?.yourTickets} width={t ? undefined : "309px"} height={t ? undefined : "396px"} >
+          <CardsSlider
+            title={t?.profilePage?.yourTickets}
+            type="ticket"
+            data={tickets}
+            titleFontSize="20px"
+            dir={dir}
+          />
+        </SkeletonText>
       </Box>
 
       <Box px="20px" py={2}>
-        <HealthCards stats={stats} activityItems={activityItems} dir={dir} />
+        <HealthCards title={t?.profilePage?.yourHealthData} stats={stats} activityItems={activityItems} dir={dir} />
         <StayInTouch />
       </Box>
     </Box>

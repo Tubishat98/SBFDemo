@@ -1,4 +1,4 @@
-import { Box, HStack, Text, VStack } from "@chakra-ui/react";
+import { Box, HStack, SkeletonText, Text, VStack } from "@chakra-ui/react";
 
 type ActivityItem = {
   label: string;
@@ -140,7 +140,7 @@ const ActivityCard = ({
                 fontWeight="600"
                 textAlign={isRTL ? "right" : "left"}
               >
-                {item.label}
+                {item.label ?? <SkeletonText noOfLines={1} />}
               </Text>
 
               <HStack
@@ -163,7 +163,7 @@ const ActivityCard = ({
                   fontWeight="500"
                   mt="auto"
                 >
-                  {item.unit}
+                  {item.unit ?? <SkeletonText noOfLines={1} />}
                 </Text>
               </HStack>
             </VStack>
