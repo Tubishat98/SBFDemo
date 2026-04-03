@@ -58,7 +58,7 @@ export function FormField<TValues extends Record<string, unknown>>({
               <Input
                 value={(v as string | undefined) ?? ""}
                 placeholder={f.placeholder}
-                disabled={disabled}
+                disabled={disabled || f.disabled}
                 onChange={(e) =>
                   setValue(key, e.target.value as TValues[typeof key])
                 }
