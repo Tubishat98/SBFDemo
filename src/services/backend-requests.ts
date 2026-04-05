@@ -7,7 +7,7 @@ const API_PROTOCOL: string = import.meta.env.VITE_BACKEND_API_PROTOCOL || 'http'
 const API_URL: string = import.meta.env.VITE_BACKEND_API_URL || 'localhost:3000/api';
 export const API_BASE_URL = `${API_PROTOCOL}://${API_URL}`;
 
-const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
+export const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 const fetchJSON = async <T>(url: string, init?: RequestInit): Promise<T> => {
   const res = await fetch(url, init);
   if (!res.ok) throw new Error(res.statusText);
@@ -55,6 +55,41 @@ export const useEvents = () => {
   return useQuery({
     queryKey: ["useEvents"],
     queryFn: () => getEvents(),
+  });
+}
+
+export const getEventRegistered = async (userId: string | undefined, eventId: string | undefined): Promise<EventCheckRegistrationResponse> => {
+  if (!userId || !eventId) {
+    throw new Error("User and Event must be provided");
+  }
+  const response = await fetchJSON<EventCheckRegistrationResponse>(`${API_BASE_URL}/API/Event/CheckEventRegistration?contactId=${userId}&eventId=${eventId}`);
+  return response;
+}
+export const useEventRegistered = (userId: string | undefined, eventId: string | undefined) => {
+  return useQuery({
+    queryKey: ["useEventRegistered"],
+    queryFn: () => getEventRegistered(userId, eventId),
+  });
+}
+export const registerToEvent = async (userId: string, eventId: string): Promise<EventRegistrationResponse> => {
+  return fetchJSON<EventRegistrationResponse>(`${API_BASE_URL}/API/Event/RegisterEvent`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({contactId: userId, eventId: eventId}),
+    });
+}
+export const getAllEventsRegistered = async (userId: string | undefined) => {
+  const allEvents = await getEvents();
+  const allEventsWithReg = await Promise.all(allEvents.map(async (e) => ({
+    ...e,
+    isRegistered: await getEventRegistered(userId, e.EventId),
+  })));
+  return allEventsWithReg.filter(e => e.isRegistered);
+}
+export const useAllEventsRegistered = (userId: string | undefined) => {
+  return useQuery({
+    queryKey: ["useAllEventsRegistered"],
+    queryFn: () => getAllEventsRegistered(userId),
   });
 }
 
@@ -115,25 +150,4 @@ export const updateUserData = async (user: User): Promise<User> => {
 }
 export const useUserData = () => {
   return useCrud<string, User>("user-data", "ae09b397-a52e-f111-88b4-6045bd0107fe", getUserData, updateUserData);
-}
-
-export const getEventRegistered = async (userId: string | undefined, eventId: string | undefined): Promise<EventCheckRegistrationResponse> => {
-  if (!userId || !eventId) {
-    throw new Error("User and Event must be provided");
-  }
-  const response = await fetchJSON<EventCheckRegistrationResponse>(`${API_BASE_URL}/API/Event/CheckEventRegistration?contactId=${userId}&eventId=${eventId}`);
-  return response;
-}
-export const useEventRegistered = (userId: string | undefined, eventId: string | undefined) => {
-  return useQuery({
-    queryKey: ["useEventRegistered"],
-    queryFn: () => getEventRegistered(userId, eventId),
-  });
-}
-export const registerToEvent = async (userId: string, eventId: string): Promise<EventRegistrationResponse> => {
-  return fetchJSON<EventRegistrationResponse>(`${API_BASE_URL}/API/Event/RegisterEvent`, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({contactId: userId, eventId: eventId}),
-    });
 }
