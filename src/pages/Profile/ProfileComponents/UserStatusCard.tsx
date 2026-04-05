@@ -81,7 +81,7 @@ const UserStatusCard = (props: { user?: User }) => {
           justifyContent={"center"}
           mx={"32px"}
         >
-          {user?.intrests?.map((interest: any, index: number) => (
+          {user?.intrests?.map((interest, index) => (
             <Box
               key={index}
               background={"#E1E4EA"}
@@ -89,7 +89,7 @@ const UserStatusCard = (props: { user?: User }) => {
               px={"6px"}
               py={"4px"}
             >
-              <Text fontSize={"10px"}>{interest}</Text>
+              <Text fontSize={"10px"}>{interest.Name}</Text>
             </Box>
           ))}
         </Stack>

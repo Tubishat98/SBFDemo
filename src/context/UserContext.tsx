@@ -10,7 +10,7 @@ type UserContextType = ReturnType<typeof useUserData> & {
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export function UserProvider({ children }: { children: React.ReactNode }) {
-  const userData = useUserData("12345");
+  const userData = useUserData();
   const language = userData.data?.language || "en";
   const isRTL = language === "ar";
 

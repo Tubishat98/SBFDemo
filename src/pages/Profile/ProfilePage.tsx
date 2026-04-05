@@ -10,7 +10,7 @@ import { translations } from "../../locales";
 import { useUserData } from "../../services/backend-requests";
 
 const ProfilePage = () => {
-  const { data: user } = useUserData("12345");
+  const { data: user } = useUserData();
   const language = user?.language;
   const isRTL = language === "ar";
   const dir = isRTL ? "rtl" : "ltr";
