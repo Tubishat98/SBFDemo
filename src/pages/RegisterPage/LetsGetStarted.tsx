@@ -23,9 +23,8 @@ type Values = {
 
 const LetsGetStarted = () => {
   const navigate = useNavigate();
-  const { language, isRTL } = useUser();
+  const { language, dir } = useUser();
   const t = translations[language];
-  const dir = isRTL ? "rtl" : "ltr";
 
   const [values, setValues] = useState<Values>({ phone: "" });
 

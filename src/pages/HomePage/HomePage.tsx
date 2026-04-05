@@ -11,9 +11,8 @@ import { useEvents } from "../../services/backend-requests";
 import { useMemo } from "react";
 
 const HomePage = () => {
-  const { data: user, language, isRTL } = useUser();
+  const { data: user, language, dir } = useUser();
   const t = translations[language];
-  const dir = isRTL ? "rtl" : "ltr";
 
   const { data: events } = useEvents();
   const recommended = useMemo(() => {

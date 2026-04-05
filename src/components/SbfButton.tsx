@@ -20,7 +20,7 @@ export type SbfButtonProps = Omit<BaseProps, "disabled"> &
   };
 
 export function SbfButton(props: SbfButtonProps) {
-  const { isRTL } = useUser();
+  const { isRTL, dir } = useUser();
 
   const {
     leftIcon,
@@ -33,7 +33,6 @@ export function SbfButton(props: SbfButtonProps) {
   } = props;
 
   const disabled = Boolean(isDisabled || isLoading);
-  const dir = isRTL ? "rtl" : "ltr";
 
   return (
     <StyledButton
