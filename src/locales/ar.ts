@@ -21,6 +21,7 @@ const ar = {
     difficulty: "مستوى الصعوبة",
     location: "الموقع",
     joinActivity: "انضم إلى النشاط",
+    activityJoined: "تم الانضمام إلى النشاط",
     saveForLater: "احفظه لوقت لاحق",
     organizer: "الجهة المنظمة",
     organizerDescription:

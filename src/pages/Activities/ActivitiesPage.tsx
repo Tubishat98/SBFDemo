@@ -16,6 +16,8 @@ import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
 import type { EventDetailsResponse } from "../../model/Events";
 import { useMemo } from "react";
+import { registerToEvent, useEventRegistered } from "../../services/backend-requests";
+import { toaster } from "../../components/ui/toaster";
 
 const infoCardStyle = {
   borderRadius: "16px",
@@ -29,8 +31,9 @@ const infoCardStyle = {
 const ActivitiesPage = () => {
   const event = useLoaderData<EventDetailsResponse>();
   const navigate = useNavigate();
-  const { language, isRTL } = useUser();
+  const { language, isRTL, data: user } = useUser();
   const t = translations[language];
+  const { data: registration, refetch: refetchRegistration } = useEventRegistered(user?.id, event.EventId);
 
   const activity = useMemo(() => {
     return {
@@ -65,6 +68,27 @@ const ActivitiesPage = () => {
       meetingPoint: "Main entrance of Boulevard Track, beside the information kiosk.",
     }
   }, [event])
+
+  const registerToThisEvent = async () => {
+    if (!user?.id || !event.EventId) return;
+    try {
+      const result = await registerToEvent(user.id, event.EventId);
+      if (!result.Success) {
+        toaster.create({
+          title: "Error",
+          description: result.Message,
+          type: "error",
+        });
+      }
+    } catch(error: any) {
+      toaster.create({
+        title: "Error",
+        description: error.message,
+        type: "error",
+      });
+    }
+    refetchRegistration();
+  }
 
   return (
     <Box
@@ -344,15 +368,21 @@ const ActivitiesPage = () => {
                   </Flex>
                 </Stack>
 
-                <SbfButton width="100%" size="md">
-                  {t.activities.joinActivity}
-                </SbfButton>
+                {registration?.IsRegistered ? <>
+                  <SbfButton width="100%" size="md">
+                    {t.activities.joinActivity}
+                  </SbfButton>
 
-                <Box h="10px" />
+                  <Box h="10px" />
 
-                <SbfButton width="100%" size="md" variant="secondary">
-                  {t.activities.saveForLater}
-                </SbfButton>
+                  <SbfButton width="100%" size="md" variant="secondary">
+                    {t.activities.saveForLater}
+                  </SbfButton>
+                </> : <>
+                  <SbfButton width="100%" size="md" isDisabled={true} variant="secondary">
+                    {t.activities.activityJoined}
+                  </SbfButton>
+                </>}
               </Box>
 
               <Box {...infoCardStyle} p="20px">

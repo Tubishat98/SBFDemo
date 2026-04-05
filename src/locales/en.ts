@@ -21,6 +21,7 @@ const en = {
     difficulty: "Difficulty",
     location: "Location",
     joinActivity: "Join Activity",
+    activityJoined: "Activity Joined",
     saveForLater: "Save for Later",
     organizer: "Organizer",
     organizerDescription:

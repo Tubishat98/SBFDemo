@@ -8,3 +8,15 @@ export type EventDetailsResponse = {
     PrimaryGoal: string,
     ExpectedOutcome: string,
 }
+
+export type EventRegistrationResponse = {
+    Success: boolean,
+    Message: string,
+    EventRegistrationId: string,
+}
+
+export type EventCheckRegistrationResponse = {
+    Success: boolean,
+    IsRegistered: boolean,
+    Message: string,
+}

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { User, UserResponse } from "../model/User";
-import type { EventDetailsResponse } from "../model/Events";
+import type { EventCheckRegistrationResponse, EventDetailsResponse, EventRegistrationResponse } from "../model/Events";
 import type { CaseCategoryType, CaseSubcategoryType, CreateCaseType } from "../model/Cases";
 
 const API_PROTOCOL: string = import.meta.env.VITE_BACKEND_API_PROTOCOL || 'http';
@@ -115,4 +115,25 @@ export const updateUserData = async (user: User): Promise<User> => {
 }
 export const useUserData = () => {
   return useCrud<string, User>("user-data", "ae09b397-a52e-f111-88b4-6045bd0107fe", getUserData, updateUserData);
+}
+
+export const getEventRegistered = async (userId: string | undefined, eventId: string | undefined): Promise<EventCheckRegistrationResponse> => {
+  if (!userId || !eventId) {
+    throw new Error("User and Event must be provided");
+  }
+  const response = await fetchJSON<EventCheckRegistrationResponse>(`${API_BASE_URL}/API/Event/CheckEventRegistration?contactId=${userId}&eventId=${eventId}`);
+  return response;
+}
+export const useEventRegistered = (userId: string | undefined, eventId: string | undefined) => {
+  return useQuery({
+    queryKey: ["useEventRegistered"],
+    queryFn: () => getEventRegistered(userId, eventId),
+  });
+}
+export const registerToEvent = async (userId: string, eventId: string): Promise<EventRegistrationResponse> => {
+  return fetchJSON<EventRegistrationResponse>(`${API_BASE_URL}/API/Event/RegisterEvent`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({contactId: userId, eventId: eventId}),
+    });
 }
