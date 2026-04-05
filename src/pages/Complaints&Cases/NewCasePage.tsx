@@ -3,7 +3,7 @@ import { Text, Box, Stack, Flex } from "@chakra-ui/react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import type { FieldConfig } from "../../types/FormFieldTypes";
 import { FormField } from "../../components/formField/FormField";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { LuClock3 } from "react-icons/lu";
 import { SbfButton } from "../../components/SbfButton";
 import { useUser } from "../../context/UserContext";
@@ -18,13 +18,14 @@ type Values = {
 };
 
 const NewCasePage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, _] = useSearchParams();
   const [values, setValues] = useState<Values>({
     caseType: searchParams.get("caseType") ?? "",
     caseSubType: searchParams.get("caseSubType") ?? "",
     caseDesc: searchParams.get("caseDesc") ?? "",
     caseFile: undefined,
   });
+  const [loading, setLoading] = useState<boolean>(false);
 
   const { language, data: user, dir } = useUser();
   const t = translations[language];
@@ -83,16 +84,18 @@ const NewCasePage = () => {
     },
   ];
 
-  const onCaseSubmitted = () => {
+  const onCaseSubmitted = async () => {
     console.log("Case submitted with values:", values);
-    const response = postCreateCase({
+    setLoading(true);
+    const response = await postCreateCase({
       customerId: user?.id ?? "",
       categoryId: values.caseType,
       subCategoryId: values.caseSubType,
       description: values.caseDesc,
     });
     console.log(response);
-    //onBack();
+    setLoading(false);
+    onBack();
   };
 
   return (
@@ -122,6 +125,7 @@ const NewCasePage = () => {
               setValue={setValue}
               dir={dir}
               translations={t.formField}
+              disabled={loading}
             />
 
             <Stack
@@ -148,6 +152,7 @@ const NewCasePage = () => {
               setValue={setValue}
               dir={dir}
               translations={t.formField}
+              disabled={loading}
             />
           </Box>
 
@@ -157,6 +162,7 @@ const NewCasePage = () => {
             setValue={setValue}
             dir={dir}
             translations={t.formField}
+            disabled={loading}
           />
         </Box>
 
@@ -166,7 +172,8 @@ const NewCasePage = () => {
             variant="primary"
             mt="auto"
             onClick={onCaseSubmitted}
-            isDisabled={isDisabled}
+            isDisabled={isDisabled || loading}
+            isLoading={loading}
           >
             {t.newCase.createCase}
           </SbfButton>
