@@ -3,7 +3,7 @@ import { Text, Box, Stack, Flex } from "@chakra-ui/react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import type { FieldConfig } from "../../types/FormFieldTypes";
 import { FormField } from "../../components/formField/FormField";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { LuClock3 } from "react-icons/lu";
 import { SbfButton } from "../../components/SbfButton";
 import { useUser } from "../../context/UserContext";
@@ -18,7 +18,7 @@ type Values = {
 };
 
 const NewCasePage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, _] = useSearchParams();
   const [values, setValues] = useState<Values>({
     caseType: searchParams.get("caseType") ?? "",
     caseSubType: searchParams.get("caseSubType") ?? "",

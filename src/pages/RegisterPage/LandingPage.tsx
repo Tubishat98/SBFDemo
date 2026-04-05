@@ -3,12 +3,14 @@ import { SbfButton } from "../../components/SbfButton";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
+import { useState } from "react";
 
 const LandingPage = () => {
   const nav = useNavigate();
-  const { language, setLanguage, isRTL } = useUser();
-
+  const { language, isRTL } = useUser();
   const t = translations[language];
+
+  const [lang, setLang] = useState<"ar" | "en">();
 
   return (
     <Flex
@@ -22,9 +24,9 @@ const LandingPage = () => {
         <SbfButton
           size="sm"
           variant="secondary"
-          onClick={() => setLanguage(language === "en" ? "ar" : "en")}
+          onClick={() => setLang(language === "en" ? "ar" : "en")}
         >
-          {language === "en" ? "ع" : "E"}
+          {lang === "en" ? "ع" : "E"}
         </SbfButton>
       </Flex>
 
