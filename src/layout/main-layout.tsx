@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigation } from "react-router-dom";
 import NavBar from "../components/NavBar";
 import LoadingScreen from "../components/LoadingScreen";
 import chatIcon from "../assets/images/chatIcon.svg";
+import { useUser } from "../context/UserContext";
 
 declare global {
   interface Window {
@@ -13,7 +14,8 @@ declare global {
 function MainLayout() {
   const [chatReady, setChatReady] = useState(false);
   const location = useLocation();
-  
+  const { data: user } = useUser();
+
   const navigation = useNavigation();
   const isLoading = navigation.state === "loading";
 
@@ -67,12 +69,14 @@ function MainLayout() {
         return;
       }
 
-      window.Microsoft.Omnichannel.LiveChatWidget.SDK.setContextProvider(() => {
-        return {
-          fullName: "Saud Fatayerji",
-          emailAddress: "saud.fatayerji@pwc.com",
-        };
-      });
+      if (user) {
+        window.Microsoft.Omnichannel.LiveChatWidget.SDK.setContextProvider(() => {
+          return {
+            fullName: `${user.firstName} ${user.lastName}`,
+            emailAddress: user.email,
+          };
+        });
+      }
 
       setTimeout(() => {
         window.Microsoft.Omnichannel.LiveChatWidget.SDK.startChat();
