@@ -4,6 +4,7 @@ const ar = {
   language: "اللغة",
   english: "English",
   arabic: "العربية",
+  loading: "جارٍ التحميل...",
   activities: {
     back: "رجوع",
     dateTime: "التاريخ والوقت",

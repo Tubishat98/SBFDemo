@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, useNavigation } from "react-router-dom";
 import NavBar from "../components/NavBar";
+import LoadingScreen from "../components/LoadingScreen";
 import chatIcon from "../assets/images/chatIcon.svg";
 
 declare global {
@@ -12,6 +13,9 @@ declare global {
 function MainLayout() {
   const [chatReady, setChatReady] = useState(false);
   const location = useLocation();
+  
+  const navigation = useNavigation();
+  const isLoading = navigation.state === "loading";
 
   const chatbotIconPosition = useMemo(() => {
     if (location.pathname.startsWith("/map/")) {
@@ -90,7 +94,7 @@ function MainLayout() {
       }}
     >
       <div id="pageViewport" style={{ overflowY: "auto" }}>
-        <Outlet />
+        {isLoading ? <LoadingScreen /> : <Outlet />}
       </div>
 
       {!chatbotIconPosition.hidden && (
