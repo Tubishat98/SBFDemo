@@ -5,9 +5,8 @@ import { useUser } from "../context/UserContext";
 import { translations } from "../locales";
 
 const StayInTouch = () => {
-  const { language, isRTL } = useUser();
+  const { language, isRTL, dir } = useUser();
   const t = translations[language];
-  const dir = isRTL ? "rtl" : "ltr";
 
   return (
     <Card.Root

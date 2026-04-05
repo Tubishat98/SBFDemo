@@ -2,22 +2,31 @@ import { Box, SkeletonText } from "@chakra-ui/react";
 import HeaderNavBar from "../../components/HeaderNavBar";
 import CardsSlider from "../../components/CardsSlider";
 import qrcode from "../../assets/images/qrcode.svg";
-import redbull from "../../assets/images/redbull.png";
 import UserStatusCard from "./ProfileComponents/UserStatusCard";
 import HealthCards from "../../components/HealthCards";
 import StayInTouch from "../../components/StayInTouch";
 import { translations } from "../../locales";
-import { useUserData } from "../../services/backend-requests";
+import { useUser } from "../../context/UserContext";
+import { useMemo } from "react";
+import { useAllEventsRegistered } from "../../services/backend-requests";
 
 const ProfilePage = () => {
-  const { data: user } = useUserData("12345");
-  const language = user?.language;
-  const isRTL = language === "ar";
-  const dir = isRTL ? "rtl" : "ltr";
-
+  const { language, dir, data: user } = useUser();
   const t = language ? translations[language] : null;
 
-  const tickets = t ? [
+  const { data: registeredEvents } = useAllEventsRegistered(user?.id);
+  const tickets = useMemo(() => {
+    if (!registeredEvents || !t) return undefined;
+    return registeredEvents.map(e => ({
+      title: e.Name,
+      date: t.profilePage.tickets[0].date,
+      location: t.profilePage.tickets[0].location,
+      imageUrl: e.EventImageUrl,
+      qrUrl: qrcode,
+    }))
+  }, [registeredEvents])
+
+  /*const tickets = t ? [
     {
       title: t.profilePage.tickets[0].title,
       subtitle: t.profilePage.tickets[0].subtitle,
@@ -26,23 +35,7 @@ const ProfilePage = () => {
       imageUrl: redbull,
       qrUrl: qrcode,
     },
-    {
-      title: t.profilePage.tickets[1].title,
-      subtitle: t.profilePage.tickets[1].subtitle,
-      date: t.profilePage.tickets[1].date,
-      location: t.profilePage.tickets[1].location,
-      imageUrl: redbull,
-      qrUrl: qrcode,
-    },
-    {
-      title: t.profilePage.tickets[2].title,
-      subtitle: t.profilePage.tickets[2].subtitle,
-      date: t.profilePage.tickets[2].date,
-      location: t.profilePage.tickets[2].location,
-      imageUrl: redbull,
-      qrUrl: qrcode,
-    },
-  ] : undefined;
+  ] : undefined;*/
 
   const stats = t ? [
     {

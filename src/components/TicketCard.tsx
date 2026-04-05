@@ -19,9 +19,8 @@ const TicketCard = ({
   imageUrl,
   qrUrl,
 }: TicketCardProps) => {
-  const { language, isRTL } = useUser();
+  const { language, dir, isRTL } = useUser();
   const t = translations[language];
-  const dir = isRTL ? "rtl" : "ltr";
 
   return (
     <Card.Root
@@ -41,16 +40,16 @@ const TicketCard = ({
           position="absolute"
           inset={0}
           bgGradient="to-b"
-          gradientFrom="#374CBF1A"
-          gradientTo="#344BAF"
+          gradientFrom="#00c9a100 25%"
+          gradientTo="#00c9a178"
         />
 
         <Box
           position="absolute"
-          bottom="6"
+          bottom="4"
           left="6"
           right="6"
-          color="white"
+          color="black"
           textAlign={isRTL ? "right" : "left"}
         >
           <Text fontSize="16px" fontWeight="800" lineHeight="24px">

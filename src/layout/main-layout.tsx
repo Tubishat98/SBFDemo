@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, useNavigation } from "react-router-dom";
 import NavBar from "../components/NavBar";
+import LoadingScreen from "../components/LoadingScreen";
 import chatIcon from "../assets/images/chatIcon.svg";
+import { useUser } from "../context/UserContext";
 
 declare global {
   interface Window {
@@ -12,6 +14,10 @@ declare global {
 function MainLayout() {
   const [chatReady, setChatReady] = useState(false);
   const location = useLocation();
+  const { data: user } = useUser();
+
+  const navigation = useNavigation();
+  const isLoading = navigation.state === "loading";
 
   const chatbotIconPosition = useMemo(() => {
     if (location.pathname.startsWith("/map/")) {
@@ -63,12 +69,14 @@ function MainLayout() {
         return;
       }
 
-      window.Microsoft.Omnichannel.LiveChatWidget.SDK.setContextProvider(() => {
-        return {
-          fullName: "Saud Fatayerji",
-          emailAddress: "saud.fatayerji@pwc.com",
-        };
-      });
+      if (user) {
+        window.Microsoft.Omnichannel.LiveChatWidget.SDK.setContextProvider(() => {
+          return {
+            fullName: `${user.firstName} ${user.lastName}`,
+            emailAddress: user.email,
+          };
+        });
+      }
 
       setTimeout(() => {
         window.Microsoft.Omnichannel.LiveChatWidget.SDK.startChat();
@@ -90,7 +98,7 @@ function MainLayout() {
       }}
     >
       <div id="pageViewport" style={{ overflowY: "auto" }}>
-        <Outlet />
+        {isLoading ? <LoadingScreen /> : <Outlet />}
       </div>
 
       {!chatbotIconPosition.hidden && (

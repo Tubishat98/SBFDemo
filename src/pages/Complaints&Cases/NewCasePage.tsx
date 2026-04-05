@@ -26,9 +26,8 @@ const NewCasePage = () => {
     caseFile: undefined,
   });
 
-  const { language, data: user } = useUser();
+  const { language, data: user, dir } = useUser();
   const t = translations[language];
-  const dir = language === "ar" ? "rtl" : "ltr";
 
   const { data: categories } = useCaseCategories();
   const { data: subCategoriesMap } = useCaseSubcategories(categories?.map(c => c.Id));

@@ -14,9 +14,8 @@ type Values = {
 
 const DobGenderPage = () => {
   const nav = useNavigate();
-  const { language, isRTL } = useUser();
+  const { language, isRTL, dir } = useUser();
   const t = translations[language];
-  const dir = isRTL ? "rtl" : "ltr";
 
   const [values, setValues] = useState<Values>({ dob: "", gender: "" });
 

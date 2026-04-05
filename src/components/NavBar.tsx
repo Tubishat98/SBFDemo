@@ -65,9 +65,8 @@ const MapIcon = () => (
 );
 
 export default function NavBar() {
-  const { data: user, language, isRTL } = useUser();
+  const { data: user, language, dir } = useUser();
   const t = translations[language];
-  const dir = isRTL ? "rtl" : "ltr";
 
   return (
     <nav className="bn-wrap" dir={dir}>
