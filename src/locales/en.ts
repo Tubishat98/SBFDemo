@@ -48,8 +48,8 @@ const en = {
     title: "New Case",
     description:
       "Please select a case type and describe your case in detail. Provide any documents, and photos that support your claim as attachments.",
-    caseType: "Case Type",
-    caseSubType: "Case Subtype",
+    caseType: "Case Category",
+    caseSubType: "Case Sub Category",
     pleaseSelect: "Please select",
     refundRequested: "Refund Requested",
     facilitiesNotClean: "Facilities Not Clean",

@@ -369,7 +369,7 @@ const ActivitiesPage = () => {
                 </Stack>
 
                 {registration?.IsRegistered ? <>
-                  <SbfButton width="100%" size="md">
+                  <SbfButton width="100%" size="md" onClick={() => registerToThisEvent()}>
                     {t.activities.joinActivity}
                   </SbfButton>
 

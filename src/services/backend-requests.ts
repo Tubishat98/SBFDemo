@@ -145,7 +145,7 @@ export const getUserData = async (): Promise<User> => {
 }
 export const updateUserData = async (user: User): Promise<User> => {
   //return fetchJSON<any>(`${API_BASE_URL}/user`);
-  console.log("Updating user...")
+  console.log("Updating user...", user)
   return getUserData();
 }
 export const useUserData = () => {
