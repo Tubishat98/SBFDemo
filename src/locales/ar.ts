@@ -48,8 +48,8 @@ const ar = {
     title: "قضية جديدة",
     description:
       "يرجى اختيار نوع القضية وشرحها بالتفصيل. أرفق أي مستندات أو صور تدعم طلبك كمرفقات.",
-    caseType: "نوع القضية",
-    caseSubType: "نوع القضية",
+    caseType: "فئة الحالة",
+    caseSubType: "فئة فرعية للحالة",
     pleaseSelect: "يرجى الاختيار",
     refundRequested: "طلب استرداد",
     facilitiesNotClean: "المرافق غير نظيفة",
