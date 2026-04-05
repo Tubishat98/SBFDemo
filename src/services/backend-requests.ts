@@ -1,13 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { User } from "../model/User";
-import type { EventDetailsResponse } from "../model/Events";
+import type { User, UserResponse } from "../model/User";
+import type { EventCheckRegistrationResponse, EventDetailsResponse, EventRegistrationResponse } from "../model/Events";
 import type { CaseCategoryType, CaseSubcategoryType, CreateCaseType } from "../model/Cases";
 
 const API_PROTOCOL: string = import.meta.env.VITE_BACKEND_API_PROTOCOL || 'http';
 const API_URL: string = import.meta.env.VITE_BACKEND_API_URL || 'localhost:3000/api';
 export const API_BASE_URL = `${API_PROTOCOL}://${API_URL}`;
 
-const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
+export const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 const fetchJSON = async <T>(url: string, init?: RequestInit): Promise<T> => {
   const res = await fetch(url, init);
   if (!res.ok) throw new Error(res.statusText);
@@ -58,6 +58,41 @@ export const useEvents = () => {
   });
 }
 
+export const getEventRegistered = async (userId: string | undefined, eventId: string | undefined): Promise<EventCheckRegistrationResponse> => {
+  if (!userId || !eventId) {
+    throw new Error("User and Event must be provided");
+  }
+  const response = await fetchJSON<EventCheckRegistrationResponse>(`${API_BASE_URL}/API/Event/CheckEventRegistration?contactId=${userId}&eventId=${eventId}`);
+  return response;
+}
+export const useEventRegistered = (userId: string | undefined, eventId: string | undefined) => {
+  return useQuery({
+    queryKey: ["useEventRegistered"],
+    queryFn: () => getEventRegistered(userId, eventId),
+  });
+}
+export const registerToEvent = async (userId: string, eventId: string): Promise<EventRegistrationResponse> => {
+  return fetchJSON<EventRegistrationResponse>(`${API_BASE_URL}/API/Event/RegisterEvent`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({contactId: userId, eventId: eventId}),
+    });
+}
+export const getAllEventsRegistered = async (userId: string | undefined) => {
+  const allEvents = await getEvents();
+  const allEventsWithReg = await Promise.all(allEvents.map(async (e) => ({
+    ...e,
+    isRegistered: await getEventRegistered(userId, e.EventId),
+  })));
+  return allEventsWithReg.filter(e => e.isRegistered);
+}
+export const useAllEventsRegistered = (userId: string | undefined) => {
+  return useQuery({
+    queryKey: ["useAllEventsRegistered"],
+    queryFn: () => getAllEventsRegistered(userId),
+  });
+}
+
 export const postCreateCase = (caseData: CreateCaseType) => {
   return fetchJSON<Array<EventDetailsResponse>>(`${API_BASE_URL}/API/Case/CreateCase`, {
     method: "POST",
@@ -92,58 +127,27 @@ export const useCaseSubcategories = (categoryIds?: string[]) => {
   });
 }
 
-export const getUserData = async (id: string): Promise<User> => {
-  //return fetchJSON<any>(`${API_BASE_URL}/user`);
+export const getUserData = async (): Promise<User> => {
   console.log("Getting user...")
-  await sleep(2000);
+  const response = await fetchJSON<UserResponse>(`${API_BASE_URL}/API/Contact/GetContactById?id=ae09b397-a52e-f111-88b4-6045bd0107fe`);
   return {
-    id: "ae09b397-a52e-f111-88b4-6045bd0107fe",
-    firstName: "Fahad",
-    lastName: "Al-Harbi",
-    email: "fahad.harbi@email.com",
-    profileImage:
-      "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png",
+    id: response.ContactId,
+    firstName: response.FirstName,
+    lastName: response.LastName,
+    email: response.EmailAddress1,
+    profileImage: "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png",
     profileCompletion: "60%",
     nextStep: "Update contact details",
     language: "en",
-    intrests: [
-      "Cycling",
-      "Running",
-      "Nutrition",
-      "Yoga & Stretching",
-      "Healthy Living",
-      "Tennis",
-      "Community Events",
-      "Group Activities",
-    ],
-  };
+    intrests: response.PwcCustomerInterests,
+  }
+
 }
 export const updateUserData = async (user: User): Promise<User> => {
   //return fetchJSON<any>(`${API_BASE_URL}/user`);
   console.log("Updating user...")
-  await sleep(2000);
-  return {
-    id: "12345",
-    firstName: "John",
-    lastName: "Doe",
-    email: "john.doe@pwc.com",
-    profileImage:
-      "https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png",
-    profileCompletion: "60%",
-    nextStep: "Update contact details",
-    language: "en",
-    intrests: [
-      "Cycling",
-      "Running",
-      "Nutrition",
-      "Yoga & Stretching",
-      "Healthy Living",
-      "Tennis",
-      "Community Events",
-      "Group Activities",
-    ],
-  };
+  return getUserData();
 }
-export const useUserData = (id: string) => {
-  return useCrud<string, User>("user-data", id, getUserData, updateUserData);
+export const useUserData = () => {
+  return useCrud<string, User>("user-data", "ae09b397-a52e-f111-88b4-6045bd0107fe", getUserData, updateUserData);
 }

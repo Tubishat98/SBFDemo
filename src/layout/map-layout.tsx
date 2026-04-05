@@ -35,6 +35,7 @@ import DelayedRemove from "../components/DelayedRemove";
 import useDeferredValueWithDelay from "../utils/hooks/useDelayedValue";
 import { useUser } from "../context/UserContext";
 import translations from "../locales";
+import LoadingScreen from "../components/LoadingScreen";
 const pointsOfInterests = {
   CoffeShop: {
     label: "Coffee Shop",
@@ -277,7 +278,7 @@ export default function MapLayout() {
 
   if (error) return <div>{error}</div>;
   if (!bounds || !widerBounds) {
-    return <div style={{ height: "100%", width: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}>Loading map…</div>;
+    return <LoadingScreen />;
   }
 
   const zoomIn = 10;

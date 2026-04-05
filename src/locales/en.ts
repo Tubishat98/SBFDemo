@@ -4,6 +4,7 @@ const en = {
   language: "Language",
   english: "English",
   arabic: "Arabic",
+  loading: "Loading...",
   activities: {
     back: "Back",
     dateTime: "Date & Time",
@@ -21,6 +22,7 @@ const en = {
     difficulty: "Difficulty",
     location: "Location",
     joinActivity: "Join Activity",
+    activityJoined: "Activity Joined",
     saveForLater: "Save for Later",
     organizer: "Organizer",
     organizerDescription:
