@@ -100,7 +100,7 @@ const CardsSlider = ({
 
   return (
     <Box maxW="100%" overflow="hidden" mb="23px">
-      <Stack mb="24px">
+      <Stack px={{ base: "20px", md: "100px" }}>
         <Text
           fontSize={titleFontSize}
           fontWeight="590"
@@ -118,9 +118,9 @@ const CardsSlider = ({
           ".slick-slide > div": { height: "100%" },
         }}
       >
-        <Slider ref={sliderRef} {...settings}>
+        <Slider className="card-slider-wrapper" ref={sliderRef} {...settings}>
           {displayData.map((item: any, index: number) => (
-            <Box key={index} p={2} w="100%">
+            <Box className="slider-card" key={index} p="5" w="100%">
               {type === "ticket" ? (
                 <TicketCard {...item} dir={dir} />
               ) : (

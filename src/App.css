@@ -15,6 +15,13 @@ body {
   max-height: 100dvh;
 }
 
+.card-slider-wrapper .slick-slide:not(:first-child) .slider-card {
+  padding-left: 10px;
+}
+.card-slider-wrapper .slick-slide:not(:last-child) .slider-card {
+  padding-right: 10px;
+}
+
 #chatbotButton {
   transition: bottom 0.6s, translate 0.6s;
 }

@@ -48,6 +48,7 @@ const HomePage = () => {
     ],
   };
 
+  const recommendedLoading = !t?.home?.recommendedForYou || !recommended;
   return (
     <Box dir={dir}>
       <HeaderCard
@@ -57,9 +58,16 @@ const HomePage = () => {
         dir={dir}
       />
 
-      <Box w="100%" px={{ base: "20px", md: "100px" }}>
-        {!t?.home?.recommendedForYou && <SkeletonText noOfLines={1} width="200px" height="30px" mb="1em" />}
-        <SkeletonText noOfLines={1} loading={!t?.home?.recommendedForYou || !recommended} width={t ? undefined : "309px"} height={t ? undefined : "329px"} >
+      <Box w="100%">
+        {recommendedLoading && <SkeletonText noOfLines={1} width="200px" height="30px" mx="5" mb="1em" />}
+        <SkeletonText
+          noOfLines={1}
+          loading={recommendedLoading}
+          width={!recommendedLoading ? undefined : "309px"}
+          height={!recommendedLoading ? undefined : "329px"}
+          mx={!recommendedLoading ? undefined : "5"}
+          marginBottom="20px"
+        >
           <CardsSlider
             title={t.home.recommendedForYou}
             data={recommended}

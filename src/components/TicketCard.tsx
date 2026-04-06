@@ -88,7 +88,7 @@ const TicketCard = ({
         <HStack
           align="center"
           justify="space-between"
-          bg="#F8F8F8"
+          bg="#FFFFFF"
           px="5"
           py="5"
           gap="4"
