@@ -22,7 +22,7 @@ import PoIPublicToilet from "../assets/images/map-page/poi-public-toilet.png";
 import PoIPublicToilet64p from "../assets/images/map-page/poi-public-toilet-64p.png";
 import { MapContainer, ImageOverlay, Marker, Popup } from "react-leaflet";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RatingGroup, useDisclosure } from "@chakra-ui/react";
+import { IconButton, RatingGroup, useDisclosure } from "@chakra-ui/react";
 import PoIDrawer from "../components/PoiDrawer";
 import L, { type LatLngBoundsExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -37,6 +37,7 @@ import { useUser } from "../context/UserContext";
 import translations from "../locales";
 import LoadingScreen from "../components/LoadingScreen";
 import type { AreasType, PoIType } from "../model/map/Areas";
+import { MdArrowBackIos } from "react-icons/md";
 const pointsOfInterests = {
   CoffeShop: {
     label: "Coffee Shop",
@@ -185,6 +186,7 @@ export default function MapLayout() {
   const { area } = useParams();
   const { language, isRTL } = useUser();
   const t = translations[language];
+
   const deferredArea = useDeferredValueWithDelay(area, 50);
   const zoomedInElementsState = useMemo(() => {
     if (area) {
@@ -386,6 +388,18 @@ export default function MapLayout() {
       </DelayedRemove>
 
       {/* OVERLAY (when zoomed in) */}
+      <IconButton
+        key="overlay-back-button"
+        display={zoomedInElementsState === "entered" ? undefined : "none"}
+        top={1}
+        left={3}
+        position={"absolute"}
+        variant="ghost"
+        zIndex={1100}
+        onClick={() => navigate(-1)}
+      >
+        <MdArrowBackIos />
+      </IconButton>
       {Object.entries(AREAS).map(([a, areaData]) => (
         <DelayedRemove key={`overlay-${a}`} visible={(area === a || deferredArea === a) && zoomedInElementsState !== "exited"} delayTimeMS={1000}>
           <div key="trails-list-wrapper" className={`trails-list-wrapper ${zoomedInElementsState}`}>
