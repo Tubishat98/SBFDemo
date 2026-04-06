@@ -177,6 +177,10 @@ export default function MapLayout() {
   const { open, onOpen, onClose } = useDisclosure();
   const [selectedPoi, setSelectedPoi] = useState<PoIType | null>(null);
 
+  useEffect(() => {
+    document.body.style.background = "#dddddd";
+  }, []);
+
   const navigate = useNavigate();
   const { area } = useParams();
   const { language, isRTL } = useUser();

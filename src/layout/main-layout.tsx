@@ -19,6 +19,10 @@ function MainLayout() {
   const navigation = useNavigation();
   const isLoading = navigation.state === "loading";
 
+  useEffect(() => {
+    document.body.style.background = "#F5F5F5";
+  }, []);
+
   const chatbotIconPosition = useMemo(() => {
     if (location.pathname.startsWith("/map/")) {
       return { hidden: false, bottom: "calc(30% + 55px)" };
