@@ -117,6 +117,7 @@ function MainLayout() {
             cursor: "pointer",
             zIndex: 1400,
             pointerEvents: "auto",
+            display: chatReady ? undefined : "none",
           }}
         >
           <img

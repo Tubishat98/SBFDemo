@@ -16,7 +16,13 @@ body {
 }
 
 #chatbotButton {
-  transition: bottom 0.6s;
+  transition: bottom 0.6s, translate 0.6s;
+}
+
+@starting-style {
+  #chatbotButton {
+    translate: 100px 0;
+  }
 }
 
 /**********************/
