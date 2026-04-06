@@ -52,7 +52,7 @@ const LandingPage = () => {
             {t.landingPage.getStarted}
           </SbfButton>
 
-          <SbfButton variant="text" size="lg">
+          <SbfButton variant="text" size="lg" onClick={() => nav("/home")}>
             {t.landingPage.alreadyHaveAccount}
           </SbfButton>
         </Flex>
