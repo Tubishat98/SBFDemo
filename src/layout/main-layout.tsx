@@ -24,12 +24,15 @@ function MainLayout() {
   }, []);
 
   const chatbotIconPosition = useMemo(() => {
+    const isFullscreen = window.matchMedia('(display-mode: fullscreen)').matches;
+    const isIOS = true;
+    const vMod = isFullscreen && isIOS ? 30 : 0;
     if (location.pathname.startsWith("/map/")) {
-      return { hidden: false, bottom: "calc(30% + 55px)" };
+      return { hidden: false, bottom: `calc(30% + ${55+vMod}px)` };
     } else if (location.pathname.startsWith("/map")) {
-      return { hidden: false, bottom: "213px" };
+      return { hidden: false, bottom: `${213+vMod}px` };
     } else {
-      return { hidden: false, bottom: "75px" };
+      return { hidden: false, bottom: `${75+vMod}px` };
     }
   }, [location.pathname])
 
