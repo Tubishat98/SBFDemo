@@ -12,6 +12,7 @@ import {
 import { useRef } from "react";
 import { SbfButton } from "./SbfButton";
 import { MdOutlineDirections } from "react-icons/md";
+import type { PoIType } from "../model/map/Areas";
 
 type PoIDrawerTranslations = {
   overview: string;
@@ -28,17 +29,7 @@ type PoIDrawerProps = {
   onClose: () => void;
   dir?: "ltr" | "rtl";
   translations: PoIDrawerTranslations;
-  poi?: {
-    displayName?: string;
-    displayImage?: string;
-    stars: number;
-    price?: string;
-    type?: string;
-    overview?: string;
-    hours?: string;
-    phone?: string;
-    ratingCount?: string;
-  } | null;
+  poi?: PoIType | null;
 };
 
 export default function PoIDrawer({
@@ -201,9 +192,11 @@ export default function PoIDrawer({
                   </HStack>
                 </Flex>
 
-                <SbfButton variant="primary" leftIcon={<MdOutlineDirections />}>
-                  {translations.getDirections}
-                </SbfButton>
+                <a href={`https://www.google.com/maps/dir/?api=1&destination=${poi?.mapsTarget}`} target="_self" >
+                  <SbfButton variant="primary" leftIcon={<MdOutlineDirections />} width="100%">
+                    {translations.getDirections}
+                  </SbfButton>
+                </a>
               </VStack>
             </Drawer.Body>
           </Drawer.Content>
