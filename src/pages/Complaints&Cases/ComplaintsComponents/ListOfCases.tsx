@@ -8,13 +8,20 @@ const ListOfCases = ({ cases }: { cases: any[] }) => {
   const t = translations[language];
 
   const tagStatusColor = (status: string) => {
+    /* 
+      In Progress, On Hold, Waiting for Details, Researching, Draft, Submitted,
+      Application Settled, Applicant Informed, Pending with Expert, Expert Appointment Set,
+      Completion Period Notified by Expert, Reviewed by Expert, FR Completed,
+      Pending Investigation, Pending HOS Review, Action Completed, Problem Solved,
+      Pending Legal Review, Information Provided, Cancelled, Merged
+    */
     switch (status.toLowerCase()) {
-      case "open":
-        return "#EEE";
-      case "processing":
-        return "#D7C152";
-      case "resolved":
+      case "draft":
+        return "#9599ae";
+      case "in progress":
         return "#00B6C9";
+      case "problem solved":
+        return "#62ce90";
       default:
         return "#E0E0E0";
     }
