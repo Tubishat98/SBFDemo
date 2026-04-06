@@ -5,6 +5,7 @@ const ar = {
   english: "English",
   arabic: "العربية",
   loading: "جارٍ التحميل...",
+  underConstruction: "هذه الصفحة قيد التطوير",
   activities: {
     back: "رجوع",
     dateTime: "التاريخ والوقت",

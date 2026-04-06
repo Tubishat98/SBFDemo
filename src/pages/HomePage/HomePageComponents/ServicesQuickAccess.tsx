@@ -27,7 +27,7 @@ const ServicesQuickAccess = () => {
     {
       id: 3,
       name: t.servicesQuickAccess.boulevardGuide,
-      link: "Description for Service 3",
+      link: "/boulevard-guide",
       image: guide,
     },
   ];

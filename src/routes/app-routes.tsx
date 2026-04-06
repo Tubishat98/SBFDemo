@@ -18,6 +18,7 @@ import ProfilePage from "../pages/Profile/ProfilePage";
 import ActivitiesPage from "../pages/Activities/ActivitiesPage";
 import { API_BASE_URL } from "../services/backend-requests";
 import { useUser } from "../context/UserContext";
+import ConstructionPage from "../pages/ConstructionPage";
 
 export default function ApplicationRoutes() {
   const { data: user } = useUser();
@@ -107,6 +108,30 @@ export default function ApplicationRoutes() {
             { index: true, element: <></> },
             { path: ":area", element: <></> },
           ],
+        },
+        {
+          path: "/messages",
+          element: <ConstructionPage />,
+        },
+        {
+          path: "/files",
+          element: <ConstructionPage />,
+        },
+        {
+          path: "/boulevard-guide",
+          element: <ConstructionPage />,
+        },
+        {
+          path: "/activity-tracking",
+          element: <ConstructionPage />,
+        },
+        {
+          path: "/all-destinations",
+          element: <ConstructionPage />,
+        },
+        {
+          path: "/stay-in-touch",
+          element: <ConstructionPage />,
         },
         {
           path: "/profile",

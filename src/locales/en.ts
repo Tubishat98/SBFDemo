@@ -5,6 +5,7 @@ const en = {
   english: "English",
   arabic: "Arabic",
   loading: "Loading...",
+  underConstruction: "This page is still under construction",
   activities: {
     back: "Back",
     dateTime: "Date & Time",
