@@ -41,7 +41,7 @@ const TicketCard = ({
           inset={0}
           bgGradient="to-b"
           gradientFrom="#00c9a100 25%"
-          gradientTo="#00c9a178"
+          gradientTo="#bababa78"
         />
 
         <Box
