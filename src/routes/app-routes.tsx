@@ -17,12 +17,9 @@ import NotFoundPage from "../pages/NotFoundPage";
 import ProfilePage from "../pages/Profile/ProfilePage";
 import ActivitiesPage from "../pages/Activities/ActivitiesPage";
 import { API_BASE_URL } from "../services/backend-requests";
-import { useUser } from "../context/UserContext";
 import ConstructionPage from "../pages/ConstructionPage";
 
 export default function ApplicationRoutes() {
-  const { data: user } = useUser();
-
   const routes = createBrowserRouter([
     {
       element: <AuthLayout />,
@@ -64,19 +61,6 @@ export default function ApplicationRoutes() {
         {
           path: "/complaints-and-cases",
           element: <ComplaintsAndCasesPage />,
-          loader: async () => {
-            if (!user) {
-              throw new Response("Access not permitted", { status: 403 });
-            }
-
-            const res = await fetch(`${API_BASE_URL}/API/Case/GetCases?customerId=${user.id}`);
-
-            if (!res.ok) {
-              throw new Response(res.statusText, { status: res.status, statusText: res.statusText });
-            }
-
-            return res.json();
-          },
         },
         {
           path: "/new-case-request",
