@@ -10,6 +10,10 @@ import { translations } from "../../locales";
 import { useEvents } from "../../services/backend-requests";
 import { useMemo } from "react";
 
+import WadiHanifa from "../../assets/images/wadi-hanifa.png";
+import Promenade from "../../assets/images/promenade.png";
+import UrbanWadi from "../../assets/images/urban-wadi.png";
+
 const HomePage = () => {
   const { data: user, language, dir } = useUser();
   const t = translations[language];
@@ -31,19 +35,19 @@ const HomePage = () => {
         id: 1,
         title: t.home.destinationsData[0].title,
         desc: t.home.destinationsData[0].desc,
-        imgSrc: "https://book.txsaudi.com//Images2/eXchange/e9c687b0-a097-4dc1-84ea-6021e4ea2033.jpg",
+        imgSrc: WadiHanifa,
       },
       {
         id: 2,
         title: t.home.destinationsData[1].title,
         desc: t.home.destinationsData[1].desc,
-        imgSrc: "https://book.txsaudi.com//Images2/eXchange/e9c687b0-a097-4dc1-84ea-6021e4ea2033.jpg",
+        imgSrc: Promenade,
       },
       {
         id: 3,
         title: t.home.destinationsData[2].title,
         desc: t.home.destinationsData[2].desc,
-        imgSrc: "https://book.txsaudi.com//Images2/eXchange/e9c687b0-a097-4dc1-84ea-6021e4ea2033.jpg",
+        imgSrc: UrbanWadi,
       },
     ],
   };
