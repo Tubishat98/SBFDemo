@@ -3,8 +3,10 @@ import { SbfButton } from "../../../components/SbfButton";
 import rightImg from "../../../assets/images/rightArt.svg";
 import { useUser } from "../../../context/UserContext";
 import { translations } from "../../../locales";
+import { useNavigate } from "react-router-dom";
 
 const EnableActivityTracking = () => {
+  const navigate = useNavigate();
   const { language, isRTL } = useUser();
   const t = translations[language];
 
@@ -30,7 +32,7 @@ const EnableActivityTracking = () => {
             {t.enableActivityTracking.description}
           </Box>
 
-          <SbfButton p="2px 13px" borderRadius="12px" boxShadow="none">
+          <SbfButton p="2px 13px" borderRadius="12px" boxShadow="none" onClick={() => navigate("/activity-tracking")}>
             {t.enableActivityTracking.learnMore}
           </SbfButton>
         </Box>

@@ -10,6 +10,10 @@ import { translations } from "../../locales";
 import { useEvents } from "../../services/backend-requests";
 import { useMemo } from "react";
 
+import WadiHanifa from "../../assets/images/wadi-hanifa.png";
+import Promenade from "../../assets/images/promenade.png";
+import UrbanWadi from "../../assets/images/urban-wadi.png";
+
 const HomePage = () => {
   const { data: user, language, dir } = useUser();
   const t = translations[language];
@@ -31,23 +35,24 @@ const HomePage = () => {
         id: 1,
         title: t.home.destinationsData[0].title,
         desc: t.home.destinationsData[0].desc,
-        imgSrc: "https://book.txsaudi.com//Images2/eXchange/e9c687b0-a097-4dc1-84ea-6021e4ea2033.jpg",
+        imgSrc: WadiHanifa,
       },
       {
         id: 2,
         title: t.home.destinationsData[1].title,
         desc: t.home.destinationsData[1].desc,
-        imgSrc: "https://book.txsaudi.com//Images2/eXchange/e9c687b0-a097-4dc1-84ea-6021e4ea2033.jpg",
+        imgSrc: Promenade,
       },
       {
         id: 3,
         title: t.home.destinationsData[2].title,
         desc: t.home.destinationsData[2].desc,
-        imgSrc: "https://book.txsaudi.com//Images2/eXchange/e9c687b0-a097-4dc1-84ea-6021e4ea2033.jpg",
+        imgSrc: UrbanWadi,
       },
     ],
   };
 
+  const recommendedLoading = !t?.home?.recommendedForYou || !recommended;
   return (
     <Box dir={dir}>
       <HeaderCard
@@ -57,9 +62,16 @@ const HomePage = () => {
         dir={dir}
       />
 
-      <Box w="100%" px={{ base: "20px", md: "100px" }}>
-        {!t?.home?.recommendedForYou && <SkeletonText noOfLines={1} width="200px" height="30px" mb="1em" />}
-        <SkeletonText noOfLines={1} loading={!t?.home?.recommendedForYou || !recommended} width={t ? undefined : "309px"} height={t ? undefined : "329px"} >
+      <Box w="100%">
+        {recommendedLoading && <SkeletonText noOfLines={1} width="200px" height="30px" mx="5" mb="1em" />}
+        <SkeletonText
+          noOfLines={1}
+          loading={recommendedLoading}
+          width={!recommendedLoading ? undefined : "309px"}
+          height={!recommendedLoading ? undefined : "329px"}
+          mx={!recommendedLoading ? undefined : "5"}
+          marginBottom="20px"
+        >
           <CardsSlider
             title={t.home.recommendedForYou}
             data={recommended}

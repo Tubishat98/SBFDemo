@@ -1,4 +1,4 @@
-import { Card, Image, Box, Badge, Text } from "@chakra-ui/react";
+import { Card, Image, Box, Badge, Text, Flex } from "@chakra-ui/react";
 import { SbfButton } from "./SbfButton";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../context/UserContext";
@@ -54,7 +54,7 @@ const ContentCard = (props: any) => {
           </Badge>
         </Box>
 
-        <Box p="12px" textAlign={isRTL ? "right" : "left"}>
+        <Flex flexDir="column" alignItems="start" justify="space-between" p="12px" h="192px" textAlign={isRTL ? "right" : "left"}>
           <Text fontSize="16px" fontWeight="590">
             {data.title}
           </Text>
@@ -63,10 +63,12 @@ const ContentCard = (props: any) => {
             {data.desc}
           </Text>
 
+          <Box flexGrow="1"></Box>
+
           <SbfButton size="sm" onClick={handleExplore}>
             {t.contentCard?.explore || "Explore"}
           </SbfButton>
-        </Box>
+        </Flex>
       </Card.Body>
     </Card.Root>
   );

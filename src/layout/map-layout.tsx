@@ -22,7 +22,7 @@ import PoIPublicToilet from "../assets/images/map-page/poi-public-toilet.png";
 import PoIPublicToilet64p from "../assets/images/map-page/poi-public-toilet-64p.png";
 import { MapContainer, ImageOverlay, Marker, Popup } from "react-leaflet";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RatingGroup, useDisclosure } from "@chakra-ui/react";
+import { IconButton, RatingGroup, useDisclosure } from "@chakra-ui/react";
 import PoIDrawer from "../components/PoiDrawer";
 import L, { type LatLngBoundsExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -36,6 +36,8 @@ import useDeferredValueWithDelay from "../utils/hooks/useDelayedValue";
 import { useUser } from "../context/UserContext";
 import translations from "../locales";
 import LoadingScreen from "../components/LoadingScreen";
+import type { AreasType, PoIType } from "../model/map/Areas";
+import { MdArrowBackIos } from "react-icons/md";
 const pointsOfInterests = {
   CoffeShop: {
     label: "Coffee Shop",
@@ -50,48 +52,6 @@ const pointsOfInterests = {
     icon: MarkerRestroom,
   },
 } as const;
-
-type PoIType = {
-  x: number;
-  y: number;
-  icon: any;
-  displayName?: string;
-  displayImage?: string;
-  displayImage64p?: string;
-  stars: number;
-  ratingCount?: string;
-  type: string;
-  price?: string;
-  overview?: string;
-  hours?: string;
-  phone?: string;
-};
-type TrailType = {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  svg: any;
-  displayName?: string;
-  displayColor?: string;
-  lengthInM?: number;
-  facilities?: number[];
-};
-
-type AreaType = {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  svg: any;
-  zoomMult?: number;
-  displayName?: string;
-  displayImage?: string;
-  displayImage64p?: string;
-  pointsOfInterest?: PoIType[];
-  trails?: TrailType[];
-};
-type AreasType = Record<string, AreaType>;
 
 const AREAS: AreasType = {
   promenade: {
@@ -169,12 +129,12 @@ const AREAS: AreasType = {
         displayName: "Costa Coffee",
         displayImage: PoICostaCoffee,
         displayImage64p: PoICostaCoffee64p,
+        mapsTarget: "Costa Coffee, Britich Council, Al Safarat, Riyadh 12512",
         stars: 4.5,
         ratingCount: "12",
         type: pointsOfInterests.CoffeShop.label,
         price: "SAR 20 - 40",
-        overview:
-          "Costa Coffee is a relaxing stop for drinks and light snacks with a comfortable seating area.",
+        overview: "Costa Coffee is a relaxing stop for drinks and light snacks with a comfortable seating area.",
         hours: "8:00 AM - 12:00 AM",
         phone: "+966 12 652 7923",
       },
@@ -185,12 +145,12 @@ const AREAS: AreasType = {
         displayName: "Public Toilet",
         displayImage: PoIPublicToilet,
         displayImage64p: PoIPublicToilet64p,
+        mapsTarget: "Wadi Hanifah Park W.C",
         stars: 4,
         ratingCount: "20",
         type: pointsOfInterests.RestRoom.label,
         price: "Free",
-        overview:
-          "Clean public restroom located near the main walking path for quick and convenient access.",
+        overview: "Clean public restroom located near the main walking path for quick and convenient access.",
         hours: "Open 24 Hours",
         phone: "",
       },
@@ -201,12 +161,12 @@ const AREAS: AreasType = {
         displayName: "Al Romansiah",
         displayImage: PoIAlromansiah,
         displayImage64p: PoIAlromansiah64p,
+        mapsTarget: "Al Romansiah, مخرج 33, Dhahrat Laban, Riyadh 13782",
         stars: 5,
         ratingCount: "32",
         type: pointsOfInterests.Resturant.label,
         price: "SAR 5 - 50",
-        overview:
-          "Traditional dining spot offering a local menu and indoor seating for families and groups.",
+        overview: "Traditional dining spot offering a local menu and indoor seating for families and groups.",
         hours: "10:30 AM - 1:30 AM",
         phone: "+966 56 910 2300",
       },
@@ -218,10 +178,15 @@ export default function MapLayout() {
   const { open, onOpen, onClose } = useDisclosure();
   const [selectedPoi, setSelectedPoi] = useState<PoIType | null>(null);
 
+  useEffect(() => {
+    document.body.style.background = "#dddddd";
+  }, []);
+
   const navigate = useNavigate();
   const { area } = useParams();
   const { language, isRTL } = useUser();
   const t = translations[language];
+
   const deferredArea = useDeferredValueWithDelay(area, 50);
   const zoomedInElementsState = useMemo(() => {
     if (area) {
@@ -312,7 +277,7 @@ export default function MapLayout() {
         {/* AREA OUTLINES (all when zoomed out, or 1 when zoomed in) */}
         {Object.entries(AREAS).filter(([a]) => !area || a === area).map(([a, value]) => {
           return (
-            <LeafletSVG {...value} key={`${a}-outline`} canvasH={size?.h ?? 0} onClick={() => {if (a !== area) navigate(`/map/${a}`)}} />
+            <LeafletSVG {...value} key={`${a}-outline`} canvasH={size?.h ?? 0} onClick={() => { if (a !== area) navigate(`/map/${a}`) }} />
           );
         })}
 
@@ -423,6 +388,18 @@ export default function MapLayout() {
       </DelayedRemove>
 
       {/* OVERLAY (when zoomed in) */}
+      <IconButton
+        key="overlay-back-button"
+        display={zoomedInElementsState === "entered" ? undefined : "none"}
+        top={1}
+        left={3}
+        position={"absolute"}
+        variant="ghost"
+        zIndex={1100}
+        onClick={() => navigate(-1)}
+      >
+        <MdArrowBackIos />
+      </IconButton>
       {Object.entries(AREAS).map(([a, areaData]) => (
         <DelayedRemove key={`overlay-${a}`} visible={(area === a || deferredArea === a) && zoomedInElementsState !== "exited"} delayTimeMS={1000}>
           <div key="trails-list-wrapper" className={`trails-list-wrapper ${zoomedInElementsState}`}>
