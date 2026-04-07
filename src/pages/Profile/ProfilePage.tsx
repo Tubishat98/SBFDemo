@@ -77,6 +77,7 @@ const ProfilePage = () => {
     },
   ] : undefined;
 
+  const ticketsLoading = !t?.profilePage?.yourTickets || !tickets;
   return (
     <Box dir={dir}>
       <HeaderNavBar
@@ -90,9 +91,17 @@ const ProfilePage = () => {
         <UserStatusCard user={user} />
       </Box>
 
-      <Box w="100%" px={{ base: "20px", md: "100px" }}>
-        {!t?.profilePage?.yourTickets && <SkeletonText noOfLines={1} width="200px" height="30px" mb="1em" />}
-        <SkeletonText noOfLines={1} loading={!t?.profilePage?.yourTickets} width={t ? undefined : "309px"} height={t ? undefined : "396px"} >
+      <Box w="100%">
+        {ticketsLoading && <SkeletonText key="title" noOfLines={1} width="200px" height="30px" mx="5" mb="1em" />}
+        <SkeletonText
+          key="body"
+          noOfLines={1}
+          loading={ticketsLoading}
+          width={!ticketsLoading ? undefined : "309px"}
+          height={!ticketsLoading ? undefined : "396px"}
+          mx={!ticketsLoading ? undefined : "5"}
+          mb="5"
+        >
           <CardsSlider
             title={t?.profilePage?.yourTickets}
             type="ticket"

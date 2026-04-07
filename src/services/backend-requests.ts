@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { User, UserResponse } from "../model/User";
 import type { EventCheckRegistrationResponse, EventDetailsResponse, EventRegistrationResponse } from "../model/Events";
-import type { CaseCategoryType, CaseSubcategoryType, CreateCaseType } from "../model/Cases";
+import type { CaseCategoryType, CaseSubcategoryType, CaseType, CreateCaseType } from "../model/Cases";
 
 const API_PROTOCOL: string = import.meta.env.VITE_BACKEND_API_PROTOCOL || 'http';
 const API_URL: string = import.meta.env.VITE_BACKEND_API_URL || 'localhost:3000/api';
@@ -73,10 +73,10 @@ export const useEventRegistered = (userId: string | undefined, eventId: string |
 }
 export const registerToEvent = async (userId: string, eventId: string): Promise<EventRegistrationResponse> => {
   return fetchJSON<EventRegistrationResponse>(`${API_BASE_URL}/API/Event/RegisterEvent`, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({contactId: userId, eventId: eventId}),
-    });
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contactId: userId, eventId: eventId }),
+  });
 }
 export const getAllEventsRegistered = async (userId: string | undefined) => {
   const allEvents = await getEvents();
@@ -124,6 +124,18 @@ export const useCaseSubcategories = (categoryIds?: string[]) => {
       const ret = Object.fromEntries(values);
       return ret;
     },
+  });
+}
+export const getUserCases = (userId: string | undefined) => {
+  if (!userId) {
+    throw new Error("userId must be provided");
+  }
+  return fetchJSON<CaseType[]>(`${API_BASE_URL}/API/Case/GetCases?customerId=${userId}`);
+}
+export const useUserCases = (userId: string | undefined) => {
+  return useQuery({
+    queryKey: ["useUserCases", userId],
+    queryFn: () => getUserCases(userId),
   });
 }
 

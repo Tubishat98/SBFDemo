@@ -41,7 +41,7 @@ const TicketCard = ({
           inset={0}
           bgGradient="to-b"
           gradientFrom="#00c9a100 25%"
-          gradientTo="#00c9a178"
+          gradientTo="#bababa78"
         />
 
         <Box
@@ -88,7 +88,7 @@ const TicketCard = ({
         <HStack
           align="center"
           justify="space-between"
-          bg="#F8F8F8"
+          bg="#FFFFFF"
           px="5"
           py="5"
           gap="4"

@@ -1,6 +1,7 @@
 import { Box, Stack, Text } from "@chakra-ui/react";
 import HorizontalCard from "./HorizontalCard";
 import { SbfButton } from "./SbfButton";
+import { useNavigate } from "react-router-dom";
 
 type HCardItem = {
   id: string | number;
@@ -26,6 +27,7 @@ const HCardList = ({
   cardFallbackTitle = "WADI HANIFAH",
   cardFallbackDescription = "It covers a distance of 13.4 km from Al-Olab Dam (north) to Jeddah Road",
 }: HCardListProps) => {
+  const navigate = useNavigate();
   const isRTL = dir === "rtl";
 
   const bgColors = [
@@ -74,6 +76,7 @@ const HCardList = ({
         mb="32px"
         variant="secondary"
         borderColor="#161616"
+        onClick={() => navigate("/all-destinations")}
       >
         {exploreAllLabel}
       </SbfButton>

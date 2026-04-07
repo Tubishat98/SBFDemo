@@ -3,7 +3,7 @@ html, body {
 }
 
 body {
-  background: #f5f5f5 !important;
+  background: #FFFFFF;
   width: 100%;
   overflow-x: hidden;
 }
@@ -15,8 +15,21 @@ body {
   max-height: 100dvh;
 }
 
+.card-slider-wrapper .slick-slide:not(:first-child) .slider-card {
+  padding-left: 10px;
+}
+.card-slider-wrapper .slick-slide:not(:last-child) .slider-card {
+  padding-right: 10px;
+}
+
 #chatbotButton {
-  transition: bottom 0.6s;
+  transition: bottom 0.6s, translate 0.6s;
+}
+
+@starting-style {
+  #chatbotButton {
+    translate: 100px 0;
+  }
 }
 
 /**********************/

@@ -12,7 +12,7 @@ export default function ChooseInterestsPage() {
   const { language, isRTL } = useUser();
   const t = translations[language];
 
-  const INTERESTS = t.chooseInterests.interests;
+  const INTERESTS = Object.values(t.chooseInterests.interests);
 
   const [selected, setSelected] = useState<string[]>([]);
   const canContinue = selected.length >= MIN_SELECTION;
@@ -50,10 +50,10 @@ export default function ChooseInterestsPage() {
               <WrapItem key={label}>
                 <Button
                   onClick={() => toggle(label)}
-                  px={7}
-                  h="60px"
+                  px={5}
+                  h="50px"
                   borderRadius="14px"
-                  fontSize="18px"
+                  fontSize="16px"
                   fontWeight="600"
                   bg={isOn ? "#D9EAF7" : "#E6EAEE"}
                   color="black"
