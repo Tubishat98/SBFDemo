@@ -6,11 +6,18 @@ import profile from "../../../assets/images/user.png";
 import { useUser } from "../../../context/UserContext";
 import { translations } from "../../../locales";
 import type { User } from "../../../model/User";
+import { MdOutlineEdit } from "react-icons/md";
+import { useNavigate } from "react-router-dom";
 
 const UserStatusCard = (props: { user?: User }) => {
+  const nav = useNavigate();
   const { user } = props;
   const { language, isRTL } = useUser();
   const t = translations[language];
+
+  function onEditProfile() {
+    nav("/profile/edit-interests");
+  }
 
   return (
     <Box
@@ -39,6 +46,8 @@ const UserStatusCard = (props: { user?: User }) => {
             <Image src={icon3} />
           </HStack>
         </Stack>
+
+        <MdOutlineEdit color="#999999" size="20px" onClick={onEditProfile}/>
       </Stack>
 
       <Box background={"#F6F6F6"} borderRadius={"12px"} p={"10px"}>

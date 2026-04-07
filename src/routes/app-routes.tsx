@@ -18,6 +18,7 @@ import ProfilePage from "../pages/Profile/ProfilePage";
 import ActivitiesPage from "../pages/Activities/ActivitiesPage";
 import { API_BASE_URL } from "../services/backend-requests";
 import ConstructionPage from "../pages/ConstructionPage";
+import EditInterestsPage from "../pages/Profile/EditInterestsPage";
 
 export default function ApplicationRoutes() {
   const routes = createBrowserRouter([
@@ -120,6 +121,10 @@ export default function ApplicationRoutes() {
         {
           path: "/profile",
           element: <ProfilePage />,
+        },
+        {
+          path: "/profile/edit-interests",
+          element: <EditInterestsPage />,
         },
         { path: "*", element: <NotFoundPage /> },
       ],

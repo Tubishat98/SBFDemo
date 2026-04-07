@@ -12,7 +12,7 @@ export default function ChooseInterestsPage() {
   const { language, isRTL } = useUser();
   const t = translations[language];
 
-  const INTERESTS = t.chooseInterests.interests;
+  const INTERESTS = Object.values(t.chooseInterests.interests);
 
   const [selected, setSelected] = useState<string[]>([]);
   const canContinue = selected.length >= MIN_SELECTION;
