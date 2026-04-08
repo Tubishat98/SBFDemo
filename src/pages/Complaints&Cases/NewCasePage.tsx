@@ -3,7 +3,7 @@ import { Text, Box, Stack, Flex } from "@chakra-ui/react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import type { FieldConfig } from "../../types/FormFieldTypes";
 import { FormField } from "../../components/formField/FormField";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LuClock3 } from "react-icons/lu";
 import { SbfButton } from "../../components/SbfButton";
 import { useUser } from "../../context/UserContext";
@@ -32,6 +32,13 @@ const NewCasePage = () => {
 
   const { data: categories } = useCaseCategories();
   const { data: subCategoriesMap } = useCaseSubcategories(categories?.map(c => c.Id));
+
+  useEffect(() => {
+    const viewport = document.getElementById("pageViewport");
+    if (viewport) {
+      viewport.scrollTop = 0;
+    }
+  }, []);
 
   const isDisabled = !values.caseType || !values.caseSubType || !values.caseDesc;
 

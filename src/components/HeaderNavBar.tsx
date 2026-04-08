@@ -24,7 +24,7 @@ const HeaderNavBar = ({
     <HStack
       w="100%"
       justifyContent="space-between"
-      pt="60px"
+      pt="30px"
       px="12px"
       mb={mb}
       dir={dir}
