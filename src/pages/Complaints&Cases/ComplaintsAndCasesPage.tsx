@@ -10,6 +10,8 @@ import { useUserCases } from "../../services/backend-requests";
 import LoadingScreen from "../../components/LoadingScreen";
 
 const ComplaintsAndCasesPage = () => {
+  document.body.style.background = "#F5F5F5";
+  
   const navigate = useNavigate();
   const { data: user, language, isRTL, isLoading: userIsLoading } = useUser();
   const t = language ? translations[language] : null;

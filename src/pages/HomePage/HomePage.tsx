@@ -15,6 +15,8 @@ import Promenade from "../../assets/images/promenade.png";
 import UrbanWadi from "../../assets/images/urban-wadi.png";
 
 const HomePage = () => {
+  document.body.style.background = "#F5F5F5";
+  
   const { data: user, language, dir } = useUser();
   const t = translations[language];
 

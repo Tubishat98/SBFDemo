@@ -6,6 +6,8 @@ import { SbfButton } from "../components/SbfButton";
 import { useNavigate } from "react-router-dom";
 
 export default function ConstructionPage() {
+  document.body.style.background = "#F5F5F5";
+  
   const navigate = useNavigate();
   const { language } = useUser();
   const t = translations[language];

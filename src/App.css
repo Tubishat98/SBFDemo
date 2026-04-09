@@ -117,7 +117,7 @@ body {
     overflow-y: auto;
     background: linear-gradient(to top, white, transparent);
     mask-image: linear-gradient(to top, black 95%, transparent);
-    transition: opacity 1s, translate 0.75s;
+    transition: opacity 1s, translate 0.70s;
 
     &.entering, &.exiting, &.exited {
       opacity: 0;
@@ -139,17 +139,25 @@ body {
     z-index: 1100;
     display: flex;
     gap: 1rem;
-    transition: opacity 1s, bottom 0.75s;
+    transition: opacity 1s, bottom 0.6s;
 
     &.entering, &.exiting, &.exited {
       opacity: 0;
       bottom: -7em;
     }
     &.entering, &.entered {
-      transition-delay: 0.4s;
+      transition-delay: 0.1s;
     }
     &.exiting, &.exited {
       z-index: 1000;
+    }
+  }
+  .zoom-button-wrapper.first-enter {
+    transition-delay: 0s !important;
+  }
+  @starting-style {
+    .zoom-button-wrapper {
+      bottom: calc(-5rem - 40px);
     }
   }
 

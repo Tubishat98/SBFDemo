@@ -23,9 +23,9 @@ const en = {
     category: "Category",
     difficulty: "Difficulty",
     location: "Location",
-    joinActivity: "Join Activity",
-    activityJoined: "Activity Joined",
-    saveForLater: "Save for Later",
+    joinActivity: "Register",
+    activityJoined: "Registered",
+    saveForLater: "Set As favorite",
     organizer: "Organizer",
     organizerDescription:
       "A local fitness community that organizes beginner-friendly and social outdoor activities across the city every week.",

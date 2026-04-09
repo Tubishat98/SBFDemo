@@ -5,14 +5,12 @@ import icon3 from "../../../assets/images/hudrationChampion3.svg";
 import profile from "../../../assets/images/user.png";
 import { useUser } from "../../../context/UserContext";
 import { translations } from "../../../locales";
-import type { User } from "../../../model/User";
 import { MdOutlineEdit } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 
-const UserStatusCard = (props: { user?: User }) => {
+const UserStatusCard = () => {
   const nav = useNavigate();
-  const { user } = props;
-  const { language, isRTL } = useUser();
+  const { language, isRTL, data: user, isLoading: userIsLoading } = useUser();
   const t = translations[language];
 
   function onEditProfile() {
@@ -47,7 +45,7 @@ const UserStatusCard = (props: { user?: User }) => {
           </HStack>
         </Stack>
 
-        <MdOutlineEdit color="#999999" size="20px" onClick={onEditProfile}/>
+        <MdOutlineEdit color="#999999" size="20px" onClick={onEditProfile} />
       </Stack>
 
       <Box background={"#F6F6F6"} borderRadius={"12px"} p={"10px"}>
@@ -82,7 +80,7 @@ const UserStatusCard = (props: { user?: User }) => {
 
       <Separator my={"16px"} />
 
-      <SkeletonText noOfLines={3} loading={!user}>
+      <SkeletonText noOfLines={3} loading={userIsLoading}>
         <Stack
           direction={"row"}
           gap={"8px"}
@@ -90,17 +88,21 @@ const UserStatusCard = (props: { user?: User }) => {
           justifyContent={"center"}
           mx={"32px"}
         >
-          {user?.intrests?.map((interest, index) => (
-            <Box
-              key={index}
-              background={"#E1E4EA"}
-              borderRadius={"8px"}
-              px={"6px"}
-              py={"4px"}
-            >
-              <Text fontSize={"10px"}>{interest.Name}</Text>
-            </Box>
-          ))}
+          {user?.intrests?.length ? (
+            user.intrests.map((interest, index) => (
+              <Box
+                key={index}
+                background={"#E1E4EA"}
+                borderRadius={"8px"}
+                px={"6px"}
+                py={"4px"}
+              >
+                <Text fontSize={"10px"}>{interest.Name}</Text>
+              </Box>
+            ))
+          ) : (
+            <Text fontSize={"10px"}>No interests selected</Text>
+          )}
         </Stack>
       </SkeletonText>
     </Box>
