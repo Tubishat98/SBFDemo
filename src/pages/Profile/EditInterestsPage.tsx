@@ -1,4 +1,4 @@
-import { Box, Button, Flex, Text, Wrap, WrapItem } from "@chakra-ui/react";
+import { Box, Button, Flex, IconButton, Text, Wrap, WrapItem } from "@chakra-ui/react";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { SbfButton } from "../../components/SbfButton";
@@ -6,16 +6,18 @@ import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
 import LoadingScreen from "../../components/LoadingScreen";
 import { updateUserInterests } from "../../services/backend-requests";
+import { MdArrowBackIos } from "react-icons/md";
 
 const MIN_SELECTION = 3;
 
 const EditInterestsPage = () => {
-document.body.style.background = "#ffffff";
+  document.body.style.background = "#ffffff";
 
   const nav = useNavigate();
   const { data: user, isLoading: userIsLoading, refetch: refetchUser, language, isRTL } = useUser();
   const t = translations[language];
 
+  const [selectionChanged, setSelectionChanged] = useState<boolean>(false);
   const [formSubmitting, setFormSubmitting] = useState<boolean>(false);
 
   const INTERESTS = useMemo(() => Object.entries(t.chooseInterests.interests), [t.chooseInterests.interests]);
@@ -29,6 +31,7 @@ document.body.style.background = "#ffffff";
     setSelected((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
+    setSelectionChanged(true);
   };
 
   const handleSave = async () => {
@@ -46,11 +49,16 @@ document.body.style.background = "#ffffff";
       direction="column"
       minH="100%"
       bg="white"
-      pt="calc(env(safe-area-inset-top, 0px) + 50px)"
-      pb="calc(env(safe-area-inset-bottom,0px) + 20px)"
+      pt="calc(env(safe-area-inset-top, 0px) + 20px)"
+      pb="calc(env(safe-area-inset-bottom,0px))"
       px="32px"
+      gap="12px"
       dir={isRTL ? "rtl" : "ltr"}
     >
+      <IconButton variant="ghost" width="100%" justifyContent="start" mb="10px" onClick={() => nav(-1)}>
+        <MdArrowBackIos />
+      </IconButton>
+
       <Text fontSize="26px" fontWeight="600" lineHeight="32px" color="black">
         {t.chooseInterests.updateInterests}
       </Text>
@@ -96,6 +104,7 @@ document.body.style.background = "#ffffff";
         mt="auto"
         onClick={handleSave}
         isLoading={formSubmitting}
+        isDisabled={!selectionChanged}
       >
         {t.saveChanges}
       </SbfButton>

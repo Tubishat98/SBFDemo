@@ -1,27 +1,39 @@
 import { Box, Button, Flex, Text, Wrap, WrapItem } from "@chakra-ui/react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { SbfButton } from "../../components/SbfButton";
 import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
+import { updateUserInterests } from "../../services/backend-requests";
 
 const MIN_SELECTION = 3;
 
 export default function ChooseInterestsPage() {
   const nav = useNavigate();
-  const { language, isRTL } = useUser();
+  const { refetch: refetchUser, language, isRTL } = useUser();
   const t = translations[language];
 
-  const INTERESTS = Object.values(t.chooseInterests.interests);
+  const [formSubmitting, setFormSubmitting] = useState<boolean>(false);
 
+  const INTERESTS = useMemo(() => Object.entries(t.chooseInterests.interests), [t.chooseInterests.interests]);
   const [selected, setSelected] = useState<string[]>([]);
   const canContinue = selected.length >= MIN_SELECTION;
 
-  const toggle = (label: string) => {
+  const toggle = (id: string) => {
     setSelected((prev) =>
-      prev.includes(label) ? prev.filter((x) => x !== label) : [...prev, label],
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
   };
+
+  const handleSave = async () => {
+    setFormSubmitting(true);
+    const interestIds = selected.map(id => Number(id));
+    console.log("saving", selected);
+    await updateUserInterests(interestIds);
+    refetchUser();
+    setFormSubmitting(false);
+    nav("/home");
+  }
 
   return (
     <Flex
@@ -43,13 +55,13 @@ export default function ChooseInterestsPage() {
 
       <Box mt={5} flex="1">
         <Wrap spaceX="8px" justify="center">
-          {INTERESTS.map((label) => {
-            const isOn = selected.includes(label);
+          {INTERESTS.map(([id, label]) => {
+            const isOn = selected.includes(id);
 
             return (
               <WrapItem key={label}>
                 <Button
-                  onClick={() => toggle(label)}
+                  onClick={() => toggle(id)}
                   px={5}
                   h="50px"
                   borderRadius="14px"
@@ -72,7 +84,8 @@ export default function ChooseInterestsPage() {
       <SbfButton
         variant="primary"
         mt="auto"
-        onClick={() => nav("/home")}
+        onClick={handleSave}
+        isLoading={formSubmitting}
         isDisabled={!canContinue}
       >
         {t.chooseInterests.next}
