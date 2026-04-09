@@ -5,6 +5,8 @@ import { useUser } from "../context/UserContext";
 import { translations } from "../locales";
 
 export default function NotFoundPage() {
+  document.body.style.background = "#F5F5F5";
+  
   const nav = useNavigate();
   const { language, isRTL } = useUser();
   const t = translations[language];

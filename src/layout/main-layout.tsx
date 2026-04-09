@@ -21,10 +21,6 @@ function MainLayout() {
   const navigation = useNavigation();
   const isLoading = navigation.state === "loading";
 
-  useEffect(() => {
-    document.body.style.background = "#F5F5F5";
-  }, []);
-
   const chatbotIconPosition = useMemo(() => {
     const isFullscreen = window.matchMedia('(display-mode: fullscreen)').matches;
     const isIOS = true;

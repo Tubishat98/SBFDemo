@@ -175,12 +175,13 @@ const AREAS: AreasType = {
 };
 
 export default function MapLayout() {
+  document.body.style.background = "#F5F5F5";
+
   const { open, onOpen, onClose } = useDisclosure();
   const [selectedPoi, setSelectedPoi] = useState<PoIType | null>(null);
   const [firstEnter, setFirstEnter] = useState<boolean>(true);
 
   useEffect(() => {
-    document.body.style.background = "#dddddd";
     setTimeout(() => setFirstEnter(false), 600);
   }, []);
 
@@ -263,7 +264,7 @@ export default function MapLayout() {
           [0 - zoomIn + translY, 0 - zoomIn + translX],
           [850 + zoomIn + translY, 786 + zoomIn + translX],
         ]}
-        style={{ height: "100%", width: "100%" }}
+        style={{ height: "100%", width: "100%", background: "#F5F5F5" }}
         maxBounds={widerBounds}
         attributionControl={false}
         maxBoundsViscosity={1.0}

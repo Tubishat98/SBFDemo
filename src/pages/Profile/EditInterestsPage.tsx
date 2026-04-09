@@ -10,6 +10,8 @@ import { updateUserInterests } from "../../services/backend-requests";
 const MIN_SELECTION = 3;
 
 const EditInterestsPage = () => {
+document.body.style.background = "#ffffff";
+
   const nav = useNavigate();
   const { data: user, isLoading: userIsLoading, refetch: refetchUser, language, isRTL } = useUser();
   const t = translations[language];

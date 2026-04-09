@@ -11,6 +11,8 @@ import { useMemo } from "react";
 import { useAllEventsRegistered } from "../../services/backend-requests";
 
 const ProfilePage = () => {
+document.body.style.background = "#F5F5F5";
+  
   const { language, dir, data: user } = useUser();
   const t = language ? translations[language] : null;
 

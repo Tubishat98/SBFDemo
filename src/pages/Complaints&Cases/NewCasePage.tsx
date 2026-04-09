@@ -18,6 +18,8 @@ type Values = {
 };
 
 const NewCasePage = () => {
+  document.body.style.background = "#F5F5F5";
+  
   const [searchParams, _] = useSearchParams();
   const [values, setValues] = useState<Values>({
     caseType: searchParams.get("caseType") ?? "",
