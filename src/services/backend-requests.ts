@@ -67,7 +67,7 @@ export const getEventRegistered = async (userId: string | undefined, eventId: st
 }
 export const useEventRegistered = (userId: string | undefined, eventId: string | undefined) => {
   return useQuery({
-    queryKey: ["useEventRegistered"],
+    queryKey: ["useEventRegistered", userId, eventId],
     queryFn: () => getEventRegistered(userId, eventId),
   });
 }
@@ -159,6 +159,13 @@ export const updateUserData = async (user: User): Promise<User> => {
   //return fetchJSON<any>(`${API_BASE_URL}/user`);
   console.log("Updating user...", user)
   return getUserData();
+}
+export const updateUserInterests = async (interestIds: number[]): Promise<void> => {
+  await fetchJSON<void>(`${API_BASE_URL}/API/Contact/EditCustomerInterest`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(interestIds),
+  });
 }
 export const useUserData = () => {
   return useCrud<string, User>("user-data", "ae09b397-a52e-f111-88b4-6045bd0107fe", getUserData, updateUserData);

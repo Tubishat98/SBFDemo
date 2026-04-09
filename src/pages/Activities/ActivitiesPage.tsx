@@ -29,6 +29,8 @@ const infoCardStyle = {
 };
 
 const ActivitiesPage = () => {
+  document.body.style.background = "#F7FAFC";
+  
   const event = useLoaderData<EventDetailsResponse>();
   const navigate = useNavigate();
   const { language, isRTL, data: user } = useUser();
@@ -368,7 +370,7 @@ const ActivitiesPage = () => {
                   </Flex>
                 </Stack>
 
-                {registration?.IsRegistered ? <>
+                {!registration?.IsRegistered ? <>
                   <SbfButton width="100%" size="md" onClick={() => registerToThisEvent()}>
                     {t.activities.joinActivity}
                   </SbfButton>

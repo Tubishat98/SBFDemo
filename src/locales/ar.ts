@@ -23,9 +23,9 @@ const ar = {
     category: "الفئة",
     difficulty: "مستوى الصعوبة",
     location: "الموقع",
-    joinActivity: "انضم إلى النشاط",
-    activityJoined: "تم الانضمام إلى النشاط",
-    saveForLater: "احفظه لوقت لاحق",
+    joinActivity: "تسجيل",
+    activityJoined: "تم التسجيل",
+    saveForLater: "تعيين كمفضلة",
     organizer: "الجهة المنظمة",
     organizerDescription:
       "مجتمع رياضي محلي ينظم أنشطة خارجية اجتماعية ومناسبة للمبتدئين في أنحاء المدينة كل أسبوع.",
