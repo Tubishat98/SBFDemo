@@ -5,15 +5,15 @@ import { SbfButton } from "../../components/SbfButton";
 import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
 import LoadingScreen from "../../components/LoadingScreen";
-import { sleep } from "../../services/backend-requests";
+import { updateUserInterests } from "../../services/backend-requests";
 
 const MIN_SELECTION = 3;
 
 const EditInterestsPage = () => {
   const nav = useNavigate();
-  const { data: user, isLoading: userIsLoading, language, isRTL } = useUser();
+  const { data: user, isLoading: userIsLoading, refetch: refetchUser, language, isRTL } = useUser();
   const t = translations[language];
-  
+
   const [formSubmitting, setFormSubmitting] = useState<boolean>(false);
 
   const INTERESTS = useMemo(() => Object.entries(t.chooseInterests.interests), [t.chooseInterests.interests]);
@@ -31,8 +31,10 @@ const EditInterestsPage = () => {
 
   const handleSave = async () => {
     setFormSubmitting(true);
+    const interestIds = selected.map(id => Number(id));
     console.log("saving", selected);
-    await sleep(2000);
+    await updateUserInterests(interestIds);
+    refetchUser();
     setFormSubmitting(false);
     nav(-1);
   }
