@@ -67,7 +67,7 @@ export const getEventRegistered = async (userId: string | undefined, eventId: st
 }
 export const useEventRegistered = (userId: string | undefined, eventId: string | undefined) => {
   return useQuery({
-    queryKey: ["useEventRegistered"],
+    queryKey: ["useEventRegistered", userId, eventId],
     queryFn: () => getEventRegistered(userId, eventId),
   });
 }
