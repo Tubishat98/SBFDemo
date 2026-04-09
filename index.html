@@ -11,16 +11,34 @@
     <meta
       http-equiv="Content-Security-Policy"
       content="
-    default-src 'self' capacitor: localhost https: data: blob:;
-    img-src 'self' data: blob: https: http: https://YOUR-IMAGE-DOMAIN.com;
-    style-src 'self' 'unsafe-inline';
-    script-src 'self' 'unsafe-inline' 'unsafe-eval' https:;
-    connect-src 'self' https: http:;
-  "
+        default-src 'self' capacitor: localhost https: data: blob:;
+        img-src 'self' data: blob: https: http: https://YOUR-IMAGE-DOMAIN.com;
+        style-src 'self' 'unsafe-inline';
+        script-src 'self' 'unsafe-inline' 'unsafe-eval' https:;
+        connect-src 'self' https: http:;
+      "
     />
     <title>sbf-demo-portal</title>
   </head>
   <body>
+    <script>
+      /**
+       * Live Chat Widget 2.0 customization callback.
+       * Microsoft supports connecting the OOB widget to a JS function via data-customization-callback,
+       * once widget v2 mode is enabled. [1](https://learn.microsoft.com/en-us/dynamics365/customer-service/develop/develop-live-chat-widget)
+       */
+      function sbfLcwCustomization() {
+        return {
+          loadingPaneProps: {
+            controlProps: {
+              titleText: "Welcome to",
+              subtitleText: "SBF Live Chat Support"
+            }
+          }
+        };
+      }
+    </script>
+    
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
