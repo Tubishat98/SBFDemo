@@ -8,25 +8,30 @@ import StayInTouch from "../../components/StayInTouch";
 import { translations } from "../../locales";
 import { useUser } from "../../context/UserContext";
 import { useMemo } from "react";
-import { useAllEventsRegistered } from "../../services/backend-requests";
+import { useEvents } from "../../services/backend-requests";
 
 const ProfilePage = () => {
   document.body.style.background = "#F5F5F5";
-  
+
   const { language, dir, data: user } = useUser();
   const t = language ? translations[language] : null;
 
-  const { data: registeredEvents } = useAllEventsRegistered(user?.id);
+  const { data: allEvents, refetch: refetchEvents } = useEvents();
   const tickets = useMemo(() => {
-    if (!registeredEvents || !t) return undefined;
-    return registeredEvents.map(e => ({
-      title: e.Name,
-      date: t.profilePage.tickets[0].date,
-      location: t.profilePage.tickets[0].location,
-      imageUrl: e.EventImageUrl,
-      qrUrl: qrcode,
-    }))
-  }, [registeredEvents])
+    if (!allEvents || !t) return undefined;
+    return allEvents.filter(e => e.EventRegistrationId)
+      .map(e => ({
+        title: e.Name,
+        eventId: e.EventId,
+        registrationId: e.EventRegistrationId,
+        checkInId: e.EventCheckInId,
+        date: t.profilePage.tickets[0].date,
+        location: t.profilePage.tickets[0].location,
+        imageUrl: e.EventImageUrl,
+        qrUrl: qrcode,
+        refetchEvents: () => refetchEvents(),
+      }));
+  }, [allEvents])
 
   /*const tickets = t ? [
     {

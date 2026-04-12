@@ -78,18 +78,11 @@ export const registerToEvent = async (userId: string, eventId: string): Promise<
     body: JSON.stringify({ contactId: userId, eventId: eventId }),
   });
 }
-export const getAllEventsRegistered = async (userId: string | undefined) => {
-  const allEvents = await getEvents();
-  const allEventsWithReg = await Promise.all(allEvents.map(async (e) => ({
-    ...e,
-    isRegistered: await getEventRegistered(userId, e.EventId),
-  })));
-  return allEventsWithReg.filter(e => e.isRegistered);
-}
-export const useAllEventsRegistered = (userId: string | undefined) => {
-  return useQuery({
-    queryKey: ["useAllEventsRegistered"],
-    queryFn: () => getAllEventsRegistered(userId),
+export const checkInToEvent = async (userId: string, eventId: string, regId: string): Promise<EventRegistrationResponse> => {
+  return fetchJSON<EventRegistrationResponse>(`${API_BASE_URL}/API/Event/CheckInEvent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contactId: userId, eventId: eventId, eventRegestrationId: regId }),
   });
 }
 

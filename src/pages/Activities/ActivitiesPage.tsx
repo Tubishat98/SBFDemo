@@ -15,7 +15,7 @@ import { SbfButton } from "../../components/SbfButton";
 import { useUser } from "../../context/UserContext";
 import { translations } from "../../locales";
 import type { EventDetailsResponse } from "../../model/Events";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { registerToEvent, useEventRegistered } from "../../services/backend-requests";
 import { toaster } from "../../components/ui/toaster";
 
@@ -36,6 +36,7 @@ const ActivitiesPage = () => {
   const { language, isRTL, data: user } = useUser();
   const t = translations[language];
   const { data: registration, refetch: refetchRegistration } = useEventRegistered(user?.id, event.EventId);
+  const [isRegistering, setIsRegistering] = useState(false);
 
   const activity = useMemo(() => {
     return {
@@ -73,6 +74,7 @@ const ActivitiesPage = () => {
 
   const registerToThisEvent = async () => {
     if (!user?.id || !event.EventId) return;
+    setIsRegistering(true);
     try {
       const result = await registerToEvent(user.id, event.EventId);
       if (!result.Success) {
@@ -83,13 +85,15 @@ const ActivitiesPage = () => {
         });
       }
     } catch(error: any) {
+      setIsRegistering(false);
       toaster.create({
         title: "Error",
         description: error.message,
         type: "error",
       });
     }
-    refetchRegistration();
+    await refetchRegistration();
+    setIsRegistering(false);
   }
 
   return (
@@ -371,7 +375,7 @@ const ActivitiesPage = () => {
                 </Stack>
 
                 {!registration?.IsRegistered ? <>
-                  <SbfButton width="100%" size="md" onClick={() => registerToThisEvent()}>
+                  <SbfButton width="100%" size="md" isLoading={isRegistering} onClick={() => registerToThisEvent()}>
                     {t.activities.joinActivity}
                   </SbfButton>
 

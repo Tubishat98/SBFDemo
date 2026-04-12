@@ -7,6 +7,12 @@ export type EventDetailsResponse = {
     EventType: string,
     PrimaryGoal: string,
     ExpectedOutcome: string,
+    EventStartDate?: string,
+    EventEndDate?: string,
+    MaximumEventCapacity?: string,
+    Duration?: string
+    EventRegistrationId?: string,
+    EventCheckInId?: string,
 }
 
 export type EventRegistrationResponse = {
