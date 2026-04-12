@@ -118,17 +118,21 @@ const CardsSlider = ({
           ".slick-slide > div": { height: "100%" },
         }}
       >
-        <Slider className="card-slider-wrapper" ref={sliderRef} {...settings}>
-          {displayData.map((item: any, index: number) => (
-            <Box className="slider-card" key={index} p="5" w="100%">
-              {type === "ticket" ? (
-                <TicketCard {...item} dir={dir} />
-              ) : (
-                <ContentCard data={item} dir={dir} />
-              )}
-            </Box>
-          ))}
-        </Slider>
+        {displayData.length ? (
+          <Slider className="card-slider-wrapper" ref={sliderRef} {...settings}>
+            {displayData.map((item: any, index: number) => (
+              <Box className="slider-card" key={index} p="5" w="100%">
+                {type === "ticket" ? (
+                  <TicketCard {...item} dir={dir} />
+                ) : (
+                  <ContentCard data={item} dir={dir} />
+                )}
+              </Box>
+            ))}
+          </Slider>
+        ) : (
+          <Text textAlign="center" pt="30px">No results to show</Text>
+        )}
       </Box>
     </Box>
   );
