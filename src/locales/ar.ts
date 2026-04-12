@@ -26,6 +26,8 @@ const ar = {
     joinActivity: "تسجيل",
     activityJoined: "تم التسجيل",
     saveForLater: "تعيين كمفضلة",
+    checkIn: "تسجيل الدخول",
+    checkedIn: "تم تسجيل الدخول",
     organizer: "الجهة المنظمة",
     organizerDescription:
       "مجتمع رياضي محلي ينظم أنشطة خارجية اجتماعية ومناسبة للمبتدئين في أنحاء المدينة كل أسبوع.",
