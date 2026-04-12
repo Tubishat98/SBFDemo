@@ -26,6 +26,8 @@ const en = {
     joinActivity: "Register",
     activityJoined: "Registered",
     saveForLater: "Set As favorite",
+    checkIn: "Check In",
+    checkedIn: "Checked In",
     organizer: "Organizer",
     organizerDescription:
       "A local fitness community that organizes beginner-friendly and social outdoor activities across the city every week.",

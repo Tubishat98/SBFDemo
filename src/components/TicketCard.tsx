@@ -1,26 +1,65 @@
-import { Card, HStack, Image, Text, VStack, Box } from "@chakra-ui/react";
+import { Card, HStack, Image, Text, VStack, Box, Button } from "@chakra-ui/react";
 import { useUser } from "../context/UserContext";
 import { translations } from "../locales";
+import { useState } from "react";
+import { checkInToEvent } from "../services/backend-requests";
+import { toaster } from "./ui/toaster";
 
 type TicketCardProps = {
   title: string;
+  eventId: string;
+  registrationId: string;
+  checkInId: string;
   subtitle: string;
   date: string;
   location: string;
   imageUrl: string;
   qrUrl: string;
+  refetchEvents: () => Promise<void>;
 };
 
 const TicketCard = ({
   title,
+  eventId,
+  registrationId,
+  checkInId,
   subtitle,
   date,
   location,
   imageUrl,
   qrUrl,
+  refetchEvents,
 }: TicketCardProps) => {
-  const { language, dir, isRTL } = useUser();
+  const { data: user, language, dir, isRTL } = useUser();
   const t = translations[language];
+
+  const [isCheckingIn, setIsCheckingIn] = useState(false);
+  const isCheckedIn = Boolean(checkInId);
+
+  const checkInToThisEvent = async () => {
+    if (!user?.id || !eventId || !registrationId) return;
+    setIsCheckingIn(true);
+    try {
+      const result = await checkInToEvent(user.id, eventId, registrationId);
+      debugger;
+      if (!result.Success) {
+        toaster.create({
+          title: "Error",
+          description: result.Message,
+          type: "error",
+        });
+      }
+    } catch(error: any) {
+      setIsCheckingIn(false);
+      toaster.create({
+        title: "Error",
+        description: error.message,
+        type: "error",
+      });
+    }
+    await refetchEvents();
+    setIsCheckingIn(false);
+  }
 
   return (
     <Card.Root
@@ -96,7 +135,7 @@ const TicketCard = ({
         >
           <VStack
             align={isRTL ? "end" : "start"}
-            gap="4"
+            gap="3"
             flex="1"
           >
             <Text
@@ -109,13 +148,14 @@ const TicketCard = ({
               {t.ticketCard.eventPass}
             </Text>
 
-            <VStack align={isRTL ? "end" : "start"} gap="2" w="100%">
+            <VStack align={isRTL ? "end" : "start"} gap="0" w="100%">
               <Text
                 fontSize="12px"
                 lineHeight="24px"
                 color="#2B2B2B"
                 textAlign={isRTL ? "right" : "left"}
                 w="100%"
+                pl="2px"
               >
                 <Text as="span" fontWeight="700">
                   {t.ticketCard.when}
@@ -131,6 +171,7 @@ const TicketCard = ({
                 color="#2B2B2B"
                 textAlign={isRTL ? "right" : "left"}
                 w="100%"
+                pl="2px"
               >
                 <Text as="span" fontWeight="700">
                   {t.ticketCard.where}
@@ -140,12 +181,23 @@ const TicketCard = ({
                 </Text>
               </Text>
             </VStack>
+            
+            <Button
+              width="75%"
+              size="sm"
+              variant={isCheckedIn ? "subtle" : "solid"}
+              loading={isCheckingIn}
+              disabled={isCheckedIn}
+              onClick={checkInToThisEvent}
+            >
+              {isCheckedIn ? t.activities.checkedIn : t.activities.checkIn}
+            </Button>
           </VStack>
 
           <Box
             flexShrink={0}
-            w="92px"
-            h="92px"
+            w="110px"
+            h="110px"
             display="flex"
             alignItems="center"
             justifyContent="center"
@@ -153,8 +205,8 @@ const TicketCard = ({
             <Image
               src={qrUrl}
               alt={t.ticketCard.qrAlt}
-              w="92px"
-              h="92px"
+              w="110px"
+              h="110px"
               objectFit="contain"
             />
           </Box>
